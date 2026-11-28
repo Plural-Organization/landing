@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Service" updated={LEGAL.updated}>
+    <LegalPage title="Terms of Service" updated={LEGAL.termsUpdated}>
       <Section title="Agreement">
         <p>These terms apply when you use the Plural website (plrl.host), the Plural web client and the Plural accounts service (together, the &quot;Service&quot;), operated by the Plural Organization. By using the Service you agree to them. If you do not agree, do not use it.</p>
       </Section>
