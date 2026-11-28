@@ -24,9 +24,10 @@ export default function Privacy() {
         <p>We do not collect your Google contacts, files, calendar, mail, or any other Google data.</p>
       </Section>
 
-      <Section title="Website analytics">
-        <p>On the pages of this website we use PostHog, hosted in the European Union, to learn which pages are read and whether people copy the install command. It records the page visited, when it was opened and left, the referring page, campaign tags in the address, your browser, operating system, screen size and language, and the text of a command you copy with a Copy button. Query strings and fragments are removed from the addresses it records.</p>
-        <p>It sets no cookies and stores nothing in your browser. To count visitors, PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. We do not record your screen, clicks or typing, we do not link these visits to your account, and nothing is collected if your browser sends Do Not Track or Global Privacy Control. The web client and the Plural command line tools do not include this analytics. We do not use advertising trackers.</p>
+      <Section title="Analytics">
+        <p>On this website and in the web client at plrl.host we use PostHog, hosted in the European Union, to learn which pages are read, whether people copy the install command and how rooms are used. It records the page visited, when it was opened and left, the referring page, campaign tags in the address, your browser, operating system, screen size and language, and the text of a command you copy with a Copy button on this website. Query strings and fragments are removed from the addresses it records.</p>
+        <p>In the web client it also records that something happened: opening the page, signing in, linking or finding a computer, copying setup instructions, starting or joining a room, sending a message or a prompt, answering a request, creating an invite, changing the permission mode, sharing a preview, creating or joining a team and closing the tour. With these go only your role in the room, the choice made and how many people were connected. Message and prompt text, file names, commands, your name, room identifiers and links are never sent.</p>
+        <p>It sets no cookies and stores nothing in your browser. To count visitors, PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. We do not record your screen, clicks or typing, we do not link these visits to your account, and nothing is collected if your browser sends Do Not Track or Global Privacy Control. Copies of the web client served from other addresses, and the Plural command line tools, do not include this analytics. We also count how often release files are downloaded from GitHub, as totals only. We do not use advertising trackers.</p>
       </Section>
 
       <Section title="How we use it">
@@ -47,7 +48,7 @@ export default function Privacy() {
       </Section>
 
       <Section title="Who handles the data">
-        <p>The accounts service runs on our own server. The website and web client are hosted on Vercel, which processes ordinary request logs such as IP addresses. Website analytics is processed by PostHog on its servers in the European Union. Sign-in itself happens at Google, under Google&apos;s privacy policy.</p>
+        <p>The accounts service runs on our own server. The website and web client are hosted on Vercel, which processes ordinary request logs such as IP addresses. Analytics is processed by PostHog on its servers in the European Union. Sign-in itself happens at Google, under Google&apos;s privacy policy.</p>
       </Section>
 
       <Section title="Retention and deletion">
