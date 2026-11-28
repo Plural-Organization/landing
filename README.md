@@ -39,6 +39,10 @@ Deployed on Vercel, which detects Next.js with no config. The page is prerendere
 
 `WEB_CLIENT` in `src/data/site.ts` points to the web client. It links to the client's source until the web client has its own address.
 
+## Analytics
+
+PostHog (EU), set up in `src/lib/analytics.ts`: no cookies, page visits and copied commands only. It runs only in a build that has `NEXT_PUBLIC_POSTHOG_KEY`; without it nothing is sent. The PostHog project must have cookieless server hash mode on, or it drops every event. A change to what is collected also changes `/privacy`.
+
 ## License
 
 Apache 2.0. (Plural itself is GPL-3.0-or-later.)

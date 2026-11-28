@@ -23,6 +23,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "next": "^16.4.6",
     "postcss": "^8.5.32",
+    "posthog-js": "^1.455.4",
     "react": "^19.3.1",
     "react-aria": "^3.53.1",
     "react-aria-components": "^1.22.1",

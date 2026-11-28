@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" updated={LEGAL.updated}>
+    <LegalPage title="Privacy Policy" updated={LEGAL.privacyUpdated}>
       <Section title="Who we are">
         <p>Plural is an open source team layer for coding agents, built by the Plural Organization. This policy covers this website (plrl.host), the Plural web client, and the Plural accounts service at accounts.plrl.host. The source code of all of it is public under GPL-3.0-or-later at <a href={REPO}>github.com/Plural-Organization</a>.</p>
       </Section>
@@ -21,7 +21,12 @@ export default function Privacy() {
           <li>for each computer you link: its <strong>public key</strong>, when it was linked and when it was last seen. The private key never leaves your computer;</li>
           <li>a <strong>session cookie</strong> that keeps you signed in. We store only a hash of its token.</li>
         </ul>
-        <p>We do not collect your Google contacts, files, calendar, mail, or any other Google data. We do not use advertising or analytics trackers.</p>
+        <p>We do not collect your Google contacts, files, calendar, mail, or any other Google data.</p>
+      </Section>
+
+      <Section title="Website analytics">
+        <p>On the pages of this website we use PostHog, hosted in the European Union, to learn which pages are read and whether people copy the install command. It records the page visited, when it was opened and left, the referring page, campaign tags in the address, your browser, operating system, screen size and language, and the text of a command you copy with a Copy button. Query strings and fragments are removed from the addresses it records.</p>
+        <p>It sets no cookies and stores nothing in your browser. To count visitors, PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. We do not record your screen, clicks or typing, we do not link these visits to your account, and nothing is collected if your browser sends Do Not Track or Global Privacy Control. The web client and the Plural command line tools do not include this analytics. We do not use advertising trackers.</p>
       </Section>
 
       <Section title="How we use it">
@@ -42,7 +47,7 @@ export default function Privacy() {
       </Section>
 
       <Section title="Who handles the data">
-        <p>The accounts service runs on our own server. The website and web client are hosted on Vercel, which processes ordinary request logs such as IP addresses. Sign-in itself happens at Google, under Google&apos;s privacy policy.</p>
+        <p>The accounts service runs on our own server. The website and web client are hosted on Vercel, which processes ordinary request logs such as IP addresses. Website analytics is processed by PostHog on its servers in the European Union. Sign-in itself happens at Google, under Google&apos;s privacy policy.</p>
       </Section>
 
       <Section title="Retention and deletion">

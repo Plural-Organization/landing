@@ -3,6 +3,7 @@
 import { Button } from "@heroui/react";
 import { Check, Copy } from "@phosphor-icons/react";
 import { useState } from "react";
+import { track } from "../lib/analytics";
 
 export default function CopyButton({ text, label = "Copy install command" }: { text: string; label?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -11,6 +12,7 @@ export default function CopyButton({ text, label = "Copy install command" }: { t
     try {
       await navigator.clipboard.writeText(text);
       setState("copied");
+      track("command_copied", { command: text });
     } catch {
       setState("failed");
     }

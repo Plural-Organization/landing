@@ -8,4 +8,4 @@ export const LINKS = {
   releases: `${REPO}/releases`,
 };
 
-export const LEGAL = { updated: "November 11, 2026", email: "frichaplay@gmail.com", license: `${REPO}/blob/main/LICENSE` };
+export const LEGAL = { privacyUpdated: "November 29, 2026", termsUpdated: "November 11, 2026", email: "frichaplay@gmail.com", license: `${REPO}/blob/main/LICENSE` };
