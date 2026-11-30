@@ -3,9 +3,9 @@
 import { Button } from "@heroui/react";
 import { Check, Copy } from "@phosphor-icons/react";
 import { useState } from "react";
-import { track } from "../lib/analytics";
+import { track, type CtaLocation } from "../lib/analytics";
 
-export default function CopyButton({ text, label = "Copy install command" }: { text: string; label?: string }) {
+export default function CopyButton({ text, location, label = "Copy install command" }: { text: string; location?: CtaLocation; label?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   const copy = async () => {
@@ -13,6 +13,8 @@ export default function CopyButton({ text, label = "Copy install command" }: { t
       await navigator.clipboard.writeText(text);
       setState("copied");
       track("command_copied", { command: text });
+      // The install command is a call to action; other commands (plural update) are not.
+      if (location) track("cta_clicked", { cta: "copy_curl", location });
     } catch {
       setState("failed");
     }

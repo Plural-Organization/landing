@@ -376,3 +376,12 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .upd-term-ok { color: oklch(0.85 0.1 165); }
 .upd-term-caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: oklch(0.88 0.005 286); }
 @media (prefers-reduced-motion: no-preference) { .upd-term-caret { animation: upd-blink 1.1s steps(1) infinite; } @keyframes upd-blink { 50% { opacity: 0; } } }
+
+/* Which download options lead. An inline script in the layout sets data-os on <html> before the first paint, so a
+   visitor on Windows, Linux or a phone never sees the Mac download flash first. Without it, the Mac layout shows. */
+html[data-os="other"] .os-mac { display: none !important; }
+html:not([data-os="other"]) .os-other { display: none !important; }
+
+/* Quiet text links beside a call to action ("Intel Mac?", "For the terminal"). */
+.aside-link { color: var(--muted); text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--muted) 40%, transparent); text-underline-offset: 4px; transition: color .15s; }
+.aside-link:hover { color: var(--foreground); }
