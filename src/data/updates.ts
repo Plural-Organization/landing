@@ -15,6 +15,40 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.3.1",
+    date: "2026-11-30",
+    title: "The host starts again",
+    summary: "0.3.0's host from the installer stopped as soon as it started. This one starts, with code mode on.",
+    changes: {
+      fixed: [
+        "plural-host from install.sh or plural update starts again. In 0.3.0 it stopped with an error about code mode; PLURAL_CODE_MODE=0 was the way around it, and is no longer needed.",
+        "If the code sandbox cannot start on a computer, the agent keeps its usual file tools instead of the host stopping.",
+      ],
+    },
+  },
+  {
+    version: "0.3.0",
+    date: "2026-11-29",
+    title: "Your computer in your pocket",
+    summary: "Run your sessions from a phone, talk to them from Telegram and Discord, hand the host's seat to someone else, and let the agent ask the people in the room.",
+    changes: {
+      new: [
+        "Control your computer from your phone or any browser: see what runs, continue a saved session, start one in a shared folder, and send a teammate its room link. Pair a device once with a link from My computers; the computer asks you before it lets a device in, turns remote access on or shares a folder. No port is opened.",
+        "Talk to a session from Telegram or Discord. Pair the bot with a code, follow your session from a private chat, add it to a group, and answer the agent's requests or stop a run from the chat.",
+        "Hand the host's seat to someone in the room: their computer takes the session with all of its history, and you stay on as a participant.",
+        "Approvers: the host can name people who may let the agent run a command once, or refuse it.",
+        "The agent can ask the room a question and wait for the answer, hand a task to a teammate who lends their agent, and ask another session of your team what it knows.",
+        "The host picks whose agent answers guests, and turns sub-agents on and off.",
+      ],
+      improved: [
+        "Code mode is on: the agent reads, searches and edits many files in one step, inside a sandbox, and every call it makes still asks for approval. PLURAL_CODE_MODE=0 gives the plain tools.",
+        "One host per session: continuing a session that already runs opens it instead of starting a second host, and plural rm refuses a session that is running.",
+        "Secrets are masked in the agent's streamed text and in every field of every event, not only in tool output.",
+        "After the relay restarts, a stale connection gets a clear reconnect instead of a token error.",
+      ],
+    },
+  },
+  {
     version: "0.2.31",
     date: "2026-11-25",
     title: "Shown around",
