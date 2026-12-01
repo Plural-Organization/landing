@@ -15,6 +15,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.3.2",
+    date: "2026-12-01",
+    title: "Start like the desktop app",
+    summary: "The web client lists your projects with their sessions, and a new session opens straight into the chat. No form on the way.",
+    changes: {
+      new: [
+        "Projects on the left: the folders your computer works in, each with its sessions. A green dot marks one that is running.",
+        "New session, or + on a project, starts a session there and opens it as a chat. Picking a stopped session continues it.",
+        "With no session open, the page greets you as the desktop app does: open a project folder, or join with a link.",
+        "Hand the host's seat to someone in the room from the browser, and choose the folder when you take one over.",
+      ],
+      improved: [
+        "The last step of the setup fits on one screen: start in one of your projects, another folder, or pick up a recent session. Room name, team and relay are under More options.",
+        "A line under the message box says when a message goes to the room only and the agent will read it but not answer.",
+        "People's colours spread over the whole colour wheel, so two people rarely look alike.",
+      ],
+      fixed: [
+        "Esc no longer stops the agent's run; it leaves the message box. Stop with the Stop button or /abort.",
+        "A message written while the room reconnects stays in the box instead of being lost.",
+        "Rooms you were in come back in the list after a reload.",
+      ],
+    },
+  },
+  {
     version: "0.3.1",
     date: "2026-11-30",
     title: "The host starts again",
