@@ -1,6 +1,10 @@
 import { LEGAL, LINKS, REPO, WEB_CLIENT } from "../data/site";
+import CtaLink from "../islands/CtaLink";
 import { FIGURES } from "../lib/logo";
 import LogoMark from "./LogoMark";
+
+// Calls to action among the links are counted, as cta_clicked with location "footer".
+const CTA: Record<string, "docs" | "github" | "open_web"> = { [LINKS.docs]: "docs", [REPO]: "github", [WEB_CLIENT]: "open_web" };
 
 const LINK_LIST: [string, string][] = [
   ["Documentation", LINKS.docs],
@@ -8,7 +12,7 @@ const LINK_LIST: [string, string][] = [
   ["Updates", "/updates"],
   ["Releases", LINKS.releases],
   ["Threat model", LINKS.threatModel],
-  ["Join from browser", WEB_CLIENT],
+  ["Open the web client", WEB_CLIENT],
   ["Privacy Policy", "/privacy"],
   ["Terms of Service", "/terms"],
 ];
@@ -82,9 +86,13 @@ export default function Footer() {
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 -translate-y-full bg-[linear-gradient(90deg,var(--background)_50%,transparent_50%)] [background-size:12px_100%] opacity-80" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-4 py-8 text-sm sm:px-6">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-1">
-            {LINK_LIST.map(([label, href]) => (
-              <a key={label} href={href} className="inline-flex min-h-6 items-center text-muted no-underline hover:text-foreground">{label}</a>
-            ))}
+            {LINK_LIST.map(([label, href]) => {
+              const className = "inline-flex min-h-6 items-center text-muted no-underline hover:text-foreground";
+              const cta = CTA[href];
+              return cta
+                ? <CtaLink key={label} href={href} cta={cta} location="footer" className={className}>{label}</CtaLink>
+                : <a key={label} href={href} className={className}>{label}</a>;
+            })}
           </nav>
           <span className="flex items-center gap-3 text-xs text-muted md:ml-auto">
             <span>© 2026 Plural</span>
