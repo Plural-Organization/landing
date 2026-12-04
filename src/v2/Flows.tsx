@@ -3,7 +3,6 @@
 import { Chip, SearchField, Tabs } from "@heroui/react";
 import { Door, Fire, Hash, Robot, ShieldCheck, Stack, Tray } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
-import ButtonLink from "../components/ButtonLink";
 import SectionHeading from "../components/SectionHeading";
 import { CATEGORIES, DOCS, DOWNLOAD, type Flow, FLOWS } from "./content";
 
@@ -18,15 +17,15 @@ function Row({ f }: { f: Flow }) {
       <div className="flex flex-col">
         <h4 className="flex items-center gap-2 text-lg font-medium tracking-tight">
           {f.title}
-          {f.isNew && <Chip size="sm" variant="soft" color="accent">New</Chip>}
+          {f.isNew && <span className="sticker text-[11px]">New</span>}
         </h4>
         <p className="mt-1.5 max-w-[56ch] text-[15px] leading-relaxed text-muted text-pretty">{f.text}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {f.tags.map((t) => <Chip key={t} size="sm" variant="secondary">{t}</Chip>)}
         </div>
         <div className="mt-auto flex gap-2 pt-4">
-          <ButtonLink href={DOWNLOAD} size="sm">Try now</ButtonLink>
-          <ButtonLink href={DOCS} size="sm" variant="ghost">Learn more</ButtonLink>
+          <a href={DOWNLOAD} className="raised raised-light inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-semibold no-underline">Try now</a>
+          <a href={DOCS} className="raised raised-dark inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-medium no-underline">Learn more</a>
         </div>
       </div>
     </article>

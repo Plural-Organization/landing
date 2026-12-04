@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Archivo, Geist_Mono, IBM_Plex_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 // heroui.com sets body text in Inter and headlines in Britti Sans, a commercial face. Headlines here use Satoshi
 // (Fontshare, free for commercial use), the closest open match; with a Britti Sans licence, swap it in globals.css.
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Heavy narrow caps for the game-like headlines.
+const caps = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-caps" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 // The terminal capture in the product demo was drawn in Plex Mono; it keeps it so the cells line up.
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex" });
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`dark ${sans.variable} ${mono.variable} ${plex.variable}`} data-theme="dark">
+    <html lang="en" className={`dark ${caps.variable} ${sans.variable} ${mono.variable} ${plex.variable}`} data-theme="dark">
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
