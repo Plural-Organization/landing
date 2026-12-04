@@ -3,6 +3,10 @@
 import { Check, Gift, Minus, Plus } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { COMPARE, type Plan, PLANS } from "./content";
+import { PEOPLE_COLORS, PixelPerson } from "./Pixel";
+
+const CREW = [PEOPLE_COLORS.alia, PEOPLE_COLORS.bek, PEOPLE_COLORS.cleo, PEOPLE_COLORS.host];
+const SHOWN = 12;
 
 const FREE_SEATS = 3;
 const PRO_SEAT = 20;
@@ -34,23 +38,33 @@ function SeatCounter() {
   const set = (v: number) => setSeats(Math.max(1, Math.min(99, v)));
   return (
     <div className="flex flex-col items-center gap-6 text-center">
-      <p className="caps text-[2.4rem] sm:text-6xl md:text-[4.2rem]">
+      <p className="caps text-[1.9rem] sm:text-5xl md:text-[3.4rem]">
         Your crew of <span className="sticker align-middle text-[.8em]">3</span> plays free
       </p>
+      {/* The team, one pixel person per seat; the first three stand on the free tile. */}
+      <div aria-hidden="true" className="flex min-h-[64px] flex-wrap items-end justify-center gap-x-2 gap-y-3">
+        {Array.from({ length: Math.min(seats, SHOWN) }, (_, k) => (
+          <span key={k} className={`flex flex-col items-center ${k === FREE_SEATS ? "ml-4" : ""}`}>
+            <PixelPerson color={CREW[k % CREW.length]!} size={44} bob delay={k * 0.17} />
+            <span className={`mt-1 h-1.5 w-8 rounded-full ${k < FREE_SEATS ? "bg-[oklch(0.78_0.13_165)]" : "bg-white/15"}`} />
+          </span>
+        ))}
+        {seats > SHOWN && <span className="caps mb-3 text-2xl text-muted">+{seats - SHOWN}</span>}
+      </div>
       <div className="raised-dark flex items-center gap-3 rounded-2xl px-3 py-2.5 sm:gap-4 sm:px-4">
         <span className="hidden text-xs font-semibold uppercase tracking-[.18em] text-muted sm:inline">Team size</span>
-        <button onClick={() => set(seats - 1)} aria-label="Fewer people" className="raised raised-dark grid size-10 place-items-center rounded-xl">
+        <button onClick={() => set(seats - 1)} aria-label="Fewer people" className="raised raised-dark grid size-10 place-items-center rounded-full">
           <Minus size={16} weight="bold" />
         </button>
         <span className="caps text-[2.6rem]" aria-live="polite" aria-label={`${seats} people`}>
           <Flaps text={String(seats).padStart(2, "0")} />
         </span>
-        <button onClick={() => set(seats + 1)} aria-label="More people" className="raised raised-dark grid size-10 place-items-center rounded-xl">
+        <button onClick={() => set(seats + 1)} aria-label="More people" className="raised raised-dark grid size-10 place-items-center rounded-full">
           <Plus size={16} weight="bold" />
         </button>
         <span className="hidden text-xs font-semibold uppercase tracking-[.18em] text-muted sm:inline">people</span>
       </div>
-      <p className="raised-light caps rounded-2xl px-5 py-2.5 text-[1.7rem] sm:text-[2.4rem]">
+      <p className="raised-light caps rounded-full px-6 py-3 text-[1.2rem] sm:text-[1.8rem]">
         {free ? "$0 · Team Free covers you" : <>${seats * PRO_SEAT} a month on Team Pro</>}
       </p>
     </div>
@@ -73,15 +87,15 @@ function PlanCard({ plan }: { plan: Plan }) {
         {kind === "enterprise" && <><Gift size={15} weight="fill" style={{ color: BLUE }} /> <span style={{ color: BLUE }}>Security first</span></>}
       </p>
       <div className={`rounded-[26px] p-5 ${SHELL[kind]}`}>
-        <h3 className="caps text-[2.6rem]">{plan.name}</h3>
+        <h3 className="caps text-[1.7rem]">{plan.name}</h3>
         <p className={`mt-1 text-[15px] ${sub}`}>{plan.blurb}</p>
-        <p className="mt-5 flex items-baseline gap-2">
-          <span className="caps text-[3rem]">{plan.price}</span>
+        <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
+          <span className="caps text-[2.4rem]">{plan.price}</span>
           <span className={`text-sm leading-tight ${sub}`}>{plan.unit}</span>
         </p>
         <a
           href={plan.href}
-          className={`raised mt-5 flex h-12 items-center justify-center rounded-xl font-semibold no-underline ${kind === "featured" ? "bg-[oklch(0.16_0_0)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/.15),0_3px_0_oklch(0.05_0_0)]" : "raised-light"}`}
+          className={`raised mt-5 flex h-12 items-center justify-center rounded-full font-semibold no-underline ${kind === "featured" ? "bg-[oklch(0.16_0_0)] text-white shadow-[inset_0_1px_0_oklch(1_0_0/.15),0_3px_0_oklch(0.05_0_0)]" : "raised-light"}`}
         >
           {plan.cta}
         </a>
@@ -127,7 +141,7 @@ export default function Pricing() {
 
           <div className="mt-20 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 id="pricing-title" className="caps text-5xl md:text-6xl">All plans</h2>
+              <h2 id="pricing-title" className="caps text-4xl md:text-5xl">All plans</h2>
               <p className="mt-2 text-lg text-muted">For one person, a crew of three, or the whole company. You bring the model.</p>
             </div>
             <p className="raised-dark inline-flex h-10 items-center gap-2 self-start rounded-xl px-3.5 text-sm md:self-auto">
@@ -144,7 +158,7 @@ export default function Pricing() {
               <thead>
                 <tr className="border-b border-separator">
                   <th className="p-5 text-sm font-medium text-muted">Compare plans</th>
-                  {PLANS.map((p) => <th key={p.id} className="caps p-5 text-center text-xl">{p.name}</th>)}
+                  {PLANS.map((p) => <th key={p.id} className="caps p-5 text-center text-sm">{p.name}</th>)}
                 </tr>
               </thead>
               {COMPARE.map((g) => (

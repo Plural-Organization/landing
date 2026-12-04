@@ -9,7 +9,6 @@ const LINKS = [
   { href: "#rooms", label: "Product" },
   { href: "#features", label: "Features" },
   { href: "#context", label: "Context" },
-  { href: "#pricing", label: "Pricing" },
   { href: "/updates", label: "Updates" },
   { href: DOCS, label: "Docs" },
 ];
@@ -46,21 +45,21 @@ export default function Header({ surfaces, surface, onSurface }: { surfaces: Sur
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <a href={REPO} className="raised raised-dark hidden h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium no-underline sm:inline-flex">
+          <a href={REPO} className="raised raised-dark hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium no-underline sm:inline-flex">
             <GithubLogo size={17} weight="fill" /> GitHub
           </a>
-          <a href="#pricing" className="raised raised-dark relative hidden h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-medium no-underline sm:inline-flex">
+          <a href="#pricing" aria-label="Pricing, first 3 seats free" className="raised raised-dark relative hidden h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium no-underline sm:inline-flex">
             <span className="size-2 rounded-full bg-[oklch(0.7_0.17_35)]" aria-hidden="true" />
             Pricing
-            <span className="sticker absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] [--sticker:oklch(0.7_0.17_35)]">3 seats free</span>
+            <span aria-hidden="true" className="sticker absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] [--sticker:oklch(0.7_0.17_35)]">3 seats free</span>
           </a>
-          <a href={DOWNLOAD} className="raised raised-light inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold no-underline">Download</a>
+          <a href={DOWNLOAD} className="raised raised-light inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold no-underline">Download</a>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="raised raised-dark grid size-10 place-items-center rounded-xl lg:hidden"
+            className="raised raised-dark grid size-10 place-items-center rounded-full lg:hidden"
           >
             {open ? <X size={18} /> : <List size={18} />}
           </button>

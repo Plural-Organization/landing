@@ -1,6 +1,6 @@
 "use client";
 
-import { Chip, SearchField, Tabs } from "@heroui/react";
+import { Chip, I18nProvider, SearchField, Tabs } from "@heroui/react";
 import { Door, Fire, Hash, Robot, ShieldCheck, Stack, Tray } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import SectionHeading from "../components/SectionHeading";
@@ -24,8 +24,8 @@ function Row({ f }: { f: Flow }) {
           {f.tags.map((t) => <Chip key={t} size="sm" variant="secondary">{t}</Chip>)}
         </div>
         <div className="mt-auto flex gap-2 pt-4">
-          <a href={DOWNLOAD} className="raised raised-light inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-semibold no-underline">Try now</a>
-          <a href={DOCS} className="raised raised-dark inline-flex h-9 items-center rounded-xl px-3.5 text-sm font-medium no-underline">Learn more</a>
+          <a href={DOWNLOAD} className="raised raised-light inline-flex h-9 items-center rounded-full px-3.5 text-sm font-semibold no-underline">Try now</a>
+          <a href={DOCS} className="raised raised-dark inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium no-underline">Learn more</a>
         </div>
       </div>
     </article>
@@ -57,7 +57,8 @@ export default function Flows() {
       </SectionHeading>
 
       <div className="mt-12 grid gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
-        <div className="md:sticky md:top-24 md:self-start">
+        <div className="min-w-0 md:sticky md:top-32 md:self-start">
+          <I18nProvider locale="en-US">
           <SearchField aria-label="Search features" value={q} onChange={setQ} className="w-full">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -65,6 +66,7 @@ export default function Flows() {
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
+          </I18nProvider>
           <Tabs
             orientation="vertical"
             variant="secondary"
@@ -97,7 +99,7 @@ export default function Flows() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="mb-6 text-sm text-muted">
             {needle ? `Results for “${q.trim()}”` : CATEGORIES.find((c) => c.id === cat)!.label} · {shown.length}
           </p>

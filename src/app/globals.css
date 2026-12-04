@@ -4,8 +4,8 @@
 @import "./demo-dark.css";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Satoshi", var(--font-inter), sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -380,7 +380,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 /* ---- Workspaces page: game-like pieces in the site's own colours. ---- */
 
 /* Heavy narrow caps, for the few lines that should hit hard. */
-.caps { font-family: var(--font-caps), sans-serif; font-stretch: 66%; font-weight: 850; text-transform: uppercase; letter-spacing: -0.01em; line-height: .96; }
+.caps { font-family: var(--font-caps), sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.04; }
 
 /* Raised controls, from the desktop app: a lit top edge, a solid ledge under the bottom, a press that sinks onto it. */
 .raised { position: relative; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
@@ -396,7 +396,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 
 /* A sticker: a small tilted label stuck on a button or a headline. */
 .sticker { display: inline-block; rotate: -4deg; padding: .08em .38em .1em; border-radius: .22em; background: var(--sticker, oklch(0.97 0 0)); color: oklch(0.14 0 0);
-  font-family: var(--font-caps), sans-serif; font-stretch: 70%; font-weight: 850; font-style: italic; text-transform: uppercase; line-height: 1.05;
+  font-family: var(--font-caps), sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05;
   box-shadow: inset 0 -.08em 0 rgb(0 0 0 / .18), 0 .12em 0 rgb(0 0 0 / .5); }
 
 /* The card in focus: a lit rim and a soft white glow, nothing moving. */
@@ -414,3 +414,8 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .flap[data-flip="true"] { animation: flap .4s cubic-bezier(.3,.7,.2,1); }
 @keyframes flap { 45% { transform: rotateX(90deg); } }
 @media (prefers-reduced-motion: reduce) { .flap[data-flip="true"] { animation: none; } }
+
+/* Mascots hop in place, out of step with each other. */
+@keyframes pixel-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.pixel-bob { animation: pixel-bob 2.4s steps(4, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .pixel-bob { animation: none; } }

@@ -6,6 +6,7 @@ import Frame from "../components/Frame";
 import { FlickeringGrid } from "../components/magicui/flickering-grid";
 import { DOWNLOAD, SLIDES, WEB } from "./content";
 import Header, { LogoTile, type Surface } from "./Header";
+import { PEOPLE_COLORS as C, PixelPerson, Sparkle } from "./Pixel";
 
 const mark = (src: string) => <img src={src} alt="" className="size-full object-contain invert" />;
 
@@ -54,7 +55,18 @@ export default function Top() {
         />
 
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-14 pt-20 text-center sm:px-6 md:pt-24">
-          <h1 className="caps text-[2.5rem] sm:text-6xl md:text-[4.6rem]">
+          {/* The crew, hanging around the headline. */}
+          <div aria-hidden="true" className="pointer-events-none absolute left-[3%] top-[300px] hidden items-end gap-3 xl:flex">
+            <PixelPerson color={C.alia} size={58} bob />
+            <PixelPerson color={C.bek} size={44} bob delay={0.6} />
+            <Sparkle className="mb-16 -ml-1" />
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute right-[3%] top-[320px] hidden items-end gap-3 xl:flex">
+            <Sparkle className="mb-20" color={C.cleo} />
+            <PixelPerson color={C.cleo} size={50} bob delay={0.3} />
+            <PixelPerson color={C.host} size={38} bob delay={0.9} />
+          </div>
+          <h1 className="caps relative text-[2rem] sm:text-[2.6rem] md:text-[3rem]">
             One workspace for your team
             <br />
             <span className="tone-2">
@@ -69,10 +81,10 @@ export default function Top() {
             sends you work.
           </p>
           <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href={surface.href} className="raised raised-light inline-flex h-12 items-center justify-center gap-2.5 rounded-2xl px-6 font-semibold no-underline">
+            <a href={surface.href} className="raised raised-light inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-6 font-semibold no-underline">
               <LogoTile size={22} /> {surface.cta}
             </a>
-            <a href="#features" className="raised raised-dark inline-flex h-12 items-center justify-center rounded-2xl px-6 font-semibold no-underline">
+            <a href="#features" className="raised raised-dark inline-flex h-12 items-center justify-center rounded-full px-6 font-semibold no-underline">
               How does it work?
             </a>
           </div>
@@ -142,10 +154,10 @@ function Spotlight() {
                     <span className="font-medium" style={{ color: PEOPLE[s.prompt.who] }}>{s.prompt.who}</span> {s.prompt.text}
                   </p>
                   <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
-                    <a href={DOWNLOAD} tabIndex={off === 0 ? 0 : -1} className="raised raised-light inline-flex h-11 items-center gap-2 rounded-xl px-4 font-semibold no-underline">
+                    <a href={DOWNLOAD} tabIndex={off === 0 ? 0 : -1} className="raised raised-light inline-flex h-11 items-center gap-2 rounded-full px-4 font-semibold no-underline">
                       <LogoTile size={20} /> {s.primary}
                     </a>
-                    <a href="#features" tabIndex={off === 0 ? 0 : -1} className="raised raised-dark inline-flex h-11 items-center rounded-xl px-4 font-medium no-underline">{s.secondary}</a>
+                    <a href="#features" tabIndex={off === 0 ? 0 : -1} className="raised raised-dark inline-flex h-11 items-center rounded-full px-4 font-medium no-underline">{s.secondary}</a>
                   </div>
                 </div>
                 <div className="relative min-h-0 overflow-hidden px-6 pb-6 sm:px-0 sm:pb-0 sm:pt-9">
