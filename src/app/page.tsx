@@ -1,12 +1,8 @@
-import Faq from "../components/Faq";
-import Features from "../components/Features";
-import Footer from "../components/Footer";
-import Hero from "../components/Hero";
-import Install from "../components/Install";
-import Story from "../components/Story";
-import Nav from "../components/Nav";
-import Roles from "../components/Roles";
-import Terminal from "../components/Terminal";
+import Flows from "../v2/Flows";
+import Hero from "../v2/Hero";
+import Nav from "../v2/Nav";
+import Pricing from "../v2/Pricing";
+import { Context, Faq, FinalCta, Footer } from "../v2/Sections";
 
 export default function Page() {
   return (
@@ -14,12 +10,11 @@ export default function Page() {
       <Nav />
       <main>
         <Hero />
-        <Story />
-        <Features />
-        <Terminal />
-        <Roles />
+        <Flows />
+        <Context />
+        <Pricing />
         <Faq />
-        <Install />
+        <FinalCta />
       </main>
       <Footer />
     </>
