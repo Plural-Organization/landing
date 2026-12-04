@@ -21,8 +21,8 @@ const sections = [
 // (each marked data-nav-clear) so they stay readable.
 // A sentinel at the top of the document says when, so nothing listens to scroll events.
 // Below md the links move into a menu opened from the bar.
-export default function Nav({ base = "" }: { base?: string }) {
-  const items = [...sections.map((item) => ({ ...item, href: `${base}${item.href}` })), { href: "/updates", label: "Updates" }, { href: LINKS.docs, label: "Docs" }];
+export default function Nav({ base = "", links = sections }: { base?: string; links?: { href: string; label: string }[] }) {
+  const items = [...links.map((item) => ({ ...item, href: `${base}${item.href}` })), { href: "/updates", label: "Updates" }, { href: LINKS.docs, label: "Docs" }];
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

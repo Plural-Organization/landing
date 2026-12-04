@@ -127,7 +127,7 @@ export type Plan = {
   unit: string;
   cta: string;
   href: string;
-  tone: "dark" | "lime" | "pink";
+  featured?: boolean;
   ribbon?: string;
   headline: string;
   features: string[];
@@ -142,7 +142,6 @@ export const PLANS: Plan[] = [
     unit: "forever",
     cta: "Download free",
     href: DOWNLOAD,
-    tone: "dark",
     headline: "Local private rooms",
     features: ["Your own models, keys, MCP and skills", "Join organizations as a guest", "Basic remote access", "Desktop, browser and terminal"],
   },
@@ -154,7 +153,6 @@ export const PLANS: Plan[] = [
     unit: "up to 3 contributors",
     cta: "Start a team",
     href: WEB,
-    tone: "dark",
     headline: "Up to 3 contributors",
     features: ["2 channels", "5 active shared rooms", "30 days of team history", "Basic room cards and inbox"],
   },
@@ -166,7 +164,7 @@ export const PLANS: Plan[] = [
     unit: "/ active contributor / month",
     cta: "Get Team Pro",
     href: WEB,
-    tone: "lime",
+    featured: true,
     ribbon: "Most popular",
     headline: "Unlimited channels and rooms",
     features: [
@@ -187,8 +185,6 @@ export const PLANS: Plan[] = [
     unit: "talk to us",
     cta: "Contact sales",
     href: REPO,
-    tone: "pink",
-    ribbon: "Security first",
     headline: "SAML / SCIM",
     features: ["Audit log", "Retention policies", "Domain claiming", "Data residency", "Advanced security controls", "SLA and support"],
   },

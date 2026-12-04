@@ -1,37 +1,108 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Browser, DeviceMobile, Laptop } from "@phosphor-icons/react";
+import { Button, Card, Chip, Tabs } from "@heroui/react";
+import { AppleLogo, ArrowLeft, ArrowRight, Browser, DeviceMobile } from "@phosphor-icons/react";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
+import ButtonLink from "../components/ButtonLink";
+import Frame from "../components/Frame";
+import { BorderBeam } from "../components/magicui/border-beam";
+import { FlickeringGrid } from "../components/magicui/flickering-grid";
 import { DOWNLOAD, SLIDES, WEB } from "./content";
-import GlyphField from "./GlyphField";
-import LogoMark from "../components/LogoMark";
-import { LogoTile } from "./Nav";
 
-type Surface = { id: string; label: string; pre: string; name: string; tile: ReactNode; tileBg: string; cta: string; href: string };
+type Surface = { id: string; label: string; icon: ReactNode; words: string; cta: string; href: string };
 
-const img = (src: string) => <img src={src} alt="" className="h-[62%] w-[62%] object-contain" />;
+const logo = (src: string) => <img src={src} alt="" className="size-full object-contain invert" />;
 
+// Where people work with Plural. The tab picks the end of the headline and the first button.
 const SURFACES: Surface[] = [
-  { id: "desktop", label: "Desktop", pre: "ON", name: "YOUR MAC", tile: <Laptop weight="bold" className="h-[62%] w-[62%]" />, tileBg: "oklch(0.3 0.01 250)", cta: "Download for Mac", href: DOWNLOAD },
-  { id: "claude", label: "Claude Code", pre: "IN", name: "CLAUDE CODE", tile: img("/providers/claude.svg"), tileBg: "oklch(0.68 0.13 45)", cta: "Download for Mac", href: DOWNLOAD },
-  { id: "codex", label: "Codex", pre: "IN", name: "CODEX", tile: img("/providers/openai.svg"), tileBg: "oklch(0.96 0 0)", cta: "Download for Mac", href: DOWNLOAD },
-  { id: "web", label: "Browser", pre: "IN", name: "THE BROWSER", tile: <Browser weight="bold" className="h-[62%] w-[62%]" />, tileBg: "oklch(0.55 0.15 255)", cta: "Open in browser", href: WEB },
-  { id: "phone", label: "Phone", pre: "ON", name: "YOUR PHONE", tile: <DeviceMobile weight="bold" className="h-[62%] w-[62%]" />, tileBg: "oklch(0.55 0.17 300)", cta: "Open in browser", href: WEB },
+  { id: "mac", label: "Mac", icon: <AppleLogo weight="fill" className="size-full" />, words: "on your Mac.", cta: "Download for Mac", href: DOWNLOAD },
+  { id: "claude", label: "Claude Code", icon: logo("/providers/claude.svg"), words: "in Claude Code.", cta: "Download for Mac", href: DOWNLOAD },
+  { id: "codex", label: "Codex", icon: <img src="/providers/openai.svg" alt="" className="size-full object-contain invert" />, words: "in Codex.", cta: "Download for Mac", href: DOWNLOAD },
+  { id: "browser", label: "Browser", icon: <Browser className="size-full" />, words: "in the browser.", cta: "Open in browser", href: WEB },
+  { id: "phone", label: "Phone", icon: <DeviceMobile className="size-full" />, words: "from your phone.", cta: "Open in browser", href: WEB },
 ];
 
-function Tile({ children, bg }: { children: ReactNode; bg: string }) {
+// The people's colours, for the @mentions in the sample prompts.
+const PEOPLE: Record<string, string> = {
+  "@aigerim": "oklch(0.7 0.17 35)",
+  "@bek": "oklch(0.78 0.13 165)",
+  "@dana": "oklch(0.68 0.17 260)",
+  "@plural": "var(--foreground)",
+};
+
+export default function Hero() {
+  const [surfaceId, setSurfaceId] = useState("mac");
+  const surface = SURFACES.find((s) => s.id === surfaceId)!;
+
   return (
-    <span
-      className="mx-[.08em] inline-grid size-[.86em] -translate-y-[.04em] place-items-center rounded-[.2em] align-middle text-white shadow-[inset_0_1px_0_rgb(255_255_255/.35),inset_0_-3px_0_rgb(0_0_0/.25),0_6px_18px_-6px_rgb(0_0_0/.8)]"
-      style={{ background: bg }}
-    >
-      {children}
-    </span>
+    <section id="top" className="relative isolate -mt-[76px] overflow-hidden pt-[76px]">
+      <FlickeringGrid
+        aria-hidden="true"
+        squareSize={3}
+        gridGap={7}
+        flickerChance={0.25}
+        maxOpacity={0.22}
+        color="rgb(255,255,255)"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_35%,black,transparent)]"
+      />
+      <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
+
+      <div className="mx-auto flex min-h-[78dvh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
+        <Tabs variant="secondary" selectedKey={surfaceId} onSelectionChange={(k) => setSurfaceId(String(k))} className="w-fit max-w-full">
+          <Tabs.ListContainer className="max-w-full overflow-x-auto">
+            <Tabs.List aria-label="Where you use Plural">
+              {SURFACES.map((s) => (
+                <Tabs.Tab key={s.id} id={s.id} className="gap-2 whitespace-nowrap px-3 text-sm">
+                  <span className="inline-block size-4 text-foreground">{s.icon}</span>
+                  {s.label}
+                  <Tabs.Indicator />
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+          </Tabs.ListContainer>
+        </Tabs>
+
+        <h1 className="mt-10 text-[2.6rem] font-medium leading-[1.04] tracking-[-0.022em] sm:text-6xl md:text-[4.4rem]">
+          One workspace for your team
+          <br />
+          <span className="tone-2">
+            and its agents,{" "}
+            <span key={surface.id} className="surface-in inline-flex items-baseline gap-[.22em] text-foreground">
+              <span className="inline-grid size-[.78em] translate-y-[.1em] place-items-center rounded-[.2em] border border-border bg-surface-secondary p-[.14em]">
+                {surface.icon}
+              </span>
+              {surface.words}
+            </span>
+          </span>
+        </h1>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-foreground/75 text-pretty">
+          Organizations, channels and shared rooms. Your agent runs on your computer; your team sees the room, pulls what it learned and
+          sends you work.
+        </p>
+        <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <ButtonLink href={surface.href} size="lg" className="h-12 w-full px-7 text-base sm:w-auto">{surface.cta}</ButtonLink>
+          <ButtonLink href="#features" variant="tertiary" size="lg" className="h-12 w-full px-7 text-base sm:w-auto">
+            See what&apos;s new
+            <ArrowRight size={17} />
+          </ButtonLink>
+        </div>
+      </div>
+
+      <Spotlight />
+    </section>
   );
 }
 
-export default function Hero() {
-  const [surface, setSurface] = useState(SURFACES[0]!);
+function Prompt({ who, text }: { who: string; text: string }) {
+  return (
+    <p className="text-[15px] leading-relaxed text-muted text-pretty">
+      <span className="font-medium" style={{ color: PEOPLE[who] ?? "var(--foreground)" }}>{who}</span> {text}
+    </p>
+  );
+}
+
+/** What v2 adds, one card at a time, with its neighbours dimmed at the sides. */
+function Spotlight() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const n = SLIDES.length;
@@ -44,142 +115,65 @@ export default function Hero() {
   }, [i, paused, go]);
 
   return (
-    <section id="top" className="relative">
-      {/* Where you use it: switches the second line of the headline. */}
-      <div className="relative z-10 border-b border-line">
-        <div className="fade-edges mx-auto flex max-w-[1440px] justify-start gap-1 overflow-x-auto px-4 md:justify-center" role="tablist" aria-label="Where you use Plural">
-          {SURFACES.map((s) => (
-            <button
+    <div id="rooms" className="relative scroll-mt-24 overflow-x-clip pb-20" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <Tabs variant="secondary" selectedKey={SLIDES[i]!.id} onSelectionChange={(k) => setI(SLIDES.findIndex((s) => s.id === k))} className="mx-auto w-fit max-w-full px-4">
+        <Tabs.ListContainer className="max-w-full overflow-x-auto">
+          <Tabs.List aria-label="What is new in Plural">
+            {SLIDES.map((s) => (
+              <Tabs.Tab key={s.id} id={s.id} className="gap-2 whitespace-nowrap px-3 text-sm">
+                {s.tab}
+                {s.isNew && <Chip size="sm" variant="soft" color="accent">New</Chip>}
+                <Tabs.Indicator />
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs.ListContainer>
+      </Tabs>
+
+      <div className="relative mx-auto mt-8 h-[560px] max-w-[1400px] [perspective:1600px] sm:h-[460px]">
+        {SLIDES.map((s, k) => {
+          let off = k - i;
+          if (off > n / 2) off -= n;
+          if (off < -n / 2) off += n;
+          const far = Math.abs(off) > 1;
+          return (
+            <Card
               key={s.id}
-              role="tab"
-              aria-selected={s.id === surface.id}
-              onClick={() => setSurface(s)}
-              className={`relative flex shrink-0 items-center gap-2 px-4 py-3.5 text-[15px] transition-colors ${s.id === surface.id ? "text-ink" : "text-mute hover:text-ink"}`}
+              aria-hidden={off !== 0}
+              onClick={() => off !== 0 && setI(k)}
+              className={`absolute left-1/2 top-0 h-full w-[min(1040px,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-border bg-surface p-0 shadow-none transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${off === 0 ? "z-20 shadow-[0_30px_80px_-30px_rgb(0_0_0/.9)]" : "z-10 cursor-pointer"}`}
+              style={{
+                transform: `translateX(calc(-50% + ${off * 82}%)) rotateY(${off * -12}deg) scale(${off === 0 ? 1 : 0.9})`,
+                opacity: far ? 0 : off === 0 ? 1 : 0.35,
+                pointerEvents: far ? "none" : undefined,
+              }}
             >
-              <span className="grid size-5 place-items-center rounded-[5px] text-white" style={{ background: s.tileBg }}>
-                <span className="grid size-3.5 place-items-center">{s.tile}</span>
-              </span>
-              {s.label}
-              {s.id === surface.id && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-ink" />}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative overflow-hidden">
-        <GlyphField className="[mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
-        <div className="relative mx-auto flex min-h-[min(78dvh,760px)] max-w-[1440px] flex-col items-center justify-center px-4 pb-16 pt-20 text-center">
-          <a href="#rooms" className="chip mb-8 bg-panel/80 backdrop-blur">
-            <span className="badge-new">NEW</span> <span className="hidden sm:inline">Plural Workspaces:</span> organizations, channels, shared rooms
-          </a>
-          <h1 className="display text-[clamp(2.4rem,6.2vw,5.8rem)]">
-            <span className="block">
-              ONE WORKSPACE FOR <span className="text-lime">TEAMS &amp; AGENTS</span>
-            </span>
-            <span className="block" key={surface.id}>
-              {surface.pre} <Tile bg={surface.tileBg}>{surface.tile}</Tile> {surface.name} WITH{" "}
-              <Tile bg="var(--color-lime)">
-                <LogoMark size={10} className="h-[74%] w-[74%] text-black" />
-              </Tile>{" "}
-              PLURAL
-            </span>
-          </h1>
-          <p className="mt-7 max-w-[60ch] text-lg leading-relaxed text-mute">
-            Your agent runs on your computer. Your team sees the room, pulls what it learned, and sends you work. Channels keep the context
-            every agent reads.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a href={surface.href} className="btn btn-white h-14 px-7 text-base">
-              <LogoTile size={22} /> {surface.cta}
-            </a>
-            <a href="#flows" className="btn btn-dark h-14 px-7 text-base">How does it work?</a>
-          </div>
-        </div>
-      </div>
-
-      {/* Spotlight carousel. */}
-      <div id="rooms" className="relative scroll-mt-20 overflow-x-clip pb-24" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div className="fade-edges mx-auto flex max-w-[1440px] gap-2 overflow-x-auto px-4 pb-6 md:justify-center" role="tablist" aria-label="What is new">
-          {SLIDES.map((s, k) => (
-            <button
-              key={s.id}
-              role="tab"
-              aria-selected={k === i}
-              onClick={() => setI(k)}
-              className={`flex shrink-0 items-center gap-2.5 rounded-2xl py-2 pl-2 pr-4 text-[15px] transition-all ${k === i ? "plate text-ink" : "text-mute hover:text-ink"}`}
-            >
-              <span className="size-7 overflow-hidden rounded-full ring-1 ring-line">
-                <img src={s.image} alt="" className="h-full w-full scale-[2.2] object-cover object-left-top" />
-              </span>
-              {s.tab}
-              {s.isNew && <span className="badge-new">New</span>}
-            </button>
-          ))}
-        </div>
-
-        <div className="relative mx-auto h-[640px] max-w-[1600px] [perspective:1800px] md:h-[600px]">
-          {SLIDES.map((s, k) => {
-            let off = k - i;
-            if (off > n / 2) off -= n;
-            if (off < -n / 2) off += n;
-            const abs = Math.abs(off);
-            const hidden = abs > 1;
-            return (
-              <article
-                key={s.id}
-                aria-hidden={off !== 0}
-                onClick={() => off !== 0 && setI(k)}
-                className={`plate absolute left-1/2 top-0 h-full w-[min(1180px,92vw)] overflow-hidden rounded-[28px] transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${off === 0 ? "lit z-20" : "z-10 cursor-pointer"}`}
-                style={{
-                  transform: `translateX(calc(-50% + ${off * 78}%)) rotateY(${off * -14}deg) scale(${off === 0 ? 1 : 0.88})`,
-                  opacity: hidden ? 0 : off === 0 ? 1 : 0.45,
-                  pointerEvents: hidden ? "none" : undefined,
-                  filter: off === 0 ? undefined : "saturate(.7) brightness(.7)",
-                }}
-              >
-                <div className="grid h-full grid-cols-1 md:grid-cols-[0.85fr_1.15fr]">
-                  <div className="flex flex-col p-7 md:p-11">
-                    <h2 className="title text-[clamp(2rem,3.6vw,3.2rem)]">{s.title}</h2>
-                    <p className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-mute">
-                      <span className="mention">{s.prompt.who}</span> {s.prompt.text}
-                    </p>
-                    <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                      <a href={DOWNLOAD} tabIndex={off === 0 ? 0 : -1} className="btn btn-lime">
-                        <LogoTile size={20} /> {s.primary}
-                      </a>
-                      <a href="#flows" tabIndex={off === 0 ? 0 : -1} className="btn btn-dark">{s.secondary}</a>
-                    </div>
+              {off === 0 && <BorderBeam size={220} duration={9} colorFrom="oklch(0.7 0.17 35)" colorTo="oklch(0.68 0.17 260)" />}
+              <div className="grid h-full sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <div className="flex flex-col gap-4 p-6 sm:p-8">
+                  <Card.Title className="text-2xl font-medium tracking-tight sm:text-[1.75rem]">{s.title}</Card.Title>
+                  <Prompt who={s.prompt.who} text={s.prompt.text} />
+                  <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                    <ButtonLink href={DOWNLOAD} tabIndex={off === 0 ? 0 : -1}>{s.primary}</ButtonLink>
+                    <ButtonLink href="#features" variant="tertiary" tabIndex={off === 0 ? 0 : -1}>{s.secondary}</ButtonLink>
                   </div>
-                  <div className="relative hidden md:block">
-                    <div className="absolute inset-y-8 left-0 right-[-12%] overflow-hidden rounded-l-2xl border border-line bg-black shadow-[0_30px_80px_-20px_rgb(0_0_0/.9)]">
-                      <div className="flex h-8 items-center gap-1.5 border-b border-line bg-panel px-3">
-                        <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-                        <span className="size-2.5 rounded-full bg-[#febc2e]" />
-                        <span className="size-2.5 rounded-full bg-[#28c840]" />
-                      </div>
-                      <img src={s.image} alt={`${s.tab} in the Plural desktop app`} className="h-[calc(100%-2rem)] w-full object-cover object-left-top" loading={abs === 0 ? "eager" : "lazy"} />
-                    </div>
-                  </div>
-                  <img src={s.image} alt="" className="mx-7 mb-7 rounded-xl border border-line md:hidden" />
                 </div>
-              </article>
-            );
-          })}
-          <button onClick={() => go(-1)} aria-label="Previous" className="btn btn-dark absolute left-[max(1rem,calc(50%-min(590px,46vw)-1.75rem))] top-1/2 z-30 size-14 -translate-y-1/2 rounded-full p-0">
-            <ArrowLeft size={20} />
-          </button>
-          <button onClick={() => go(1)} aria-label="Next" className="btn btn-dark absolute right-[max(1rem,calc(50%-min(590px,46vw)-1.75rem))] top-1/2 z-30 size-14 -translate-y-1/2 rounded-full p-0">
-            <ArrowRight size={20} />
-          </button>
-        </div>
-        <div className="mt-6 flex justify-center gap-2">
-          {SLIDES.map((s, k) => (
-            <span key={s.id} className="h-1 w-8 overflow-hidden rounded-full bg-line">
-              {k === i && <span key={`${i}-${paused}`} className={`block h-full bg-lime ${paused ? "w-full" : "animate-[grow_7s_linear_forwards]"}`} />}
-            </span>
-          ))}
-        </div>
+                <div className="relative min-h-0 overflow-hidden px-6 pb-6 sm:px-0 sm:pb-0 sm:pt-8">
+                  <Frame title="Plural" className="h-full sm:rounded-r-none sm:border-r-0">
+                    <img src={s.image} alt={`${s.tab} in the Plural desktop app`} className="h-full w-full object-cover object-left-top" loading={off === 0 ? "eager" : "lazy"} />
+                  </Frame>
+                </div>
+              </div>
+            </Card>
+          );
+        })}
+        <Button isIconOnly variant="tertiary" aria-label="Previous" onPress={() => go(-1)} className="absolute left-[max(.5rem,calc(50%-min(520px,50vw-1rem)-1.25rem))] top-1/2 z-30 hidden -translate-y-1/2 rounded-full sm:inline-flex">
+          <ArrowLeft size={18} />
+        </Button>
+        <Button isIconOnly variant="tertiary" aria-label="Next" onPress={() => go(1)} className="absolute right-[max(.5rem,calc(50%-min(520px,50vw-1rem)-1.25rem))] top-1/2 z-30 hidden -translate-y-1/2 rounded-full sm:inline-flex">
+          <ArrowRight size={18} />
+        </Button>
       </div>
-    </section>
+    </div>
   );
 }
