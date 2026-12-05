@@ -9,9 +9,9 @@ const W = Math.max(...CELLS.map((c) => c[0])) + 1 - X0;
 const H = Math.max(...CELLS.map((c) => c[1])) + 1 - Y0;
 const PATH = CELLS.map(([x, y]) => `M${x - X0} ${y - Y0}h1v1h-1z`).join("");
 
-/** Mascot colours, all Lime tokens: ink, olive, lime with an olive outline, grey. */
+/** Mascot colours, all tokens: ink, a deep accent ("olive"), the accent ("lime") with an outline, grey. */
 export type Tone = "ink" | "olive" | "lime" | "grey";
-const FILL: Record<Tone, string> = { ink: "var(--fg)", olive: "var(--accent-line)", lime: "var(--accent)", grey: "var(--control)" };
+const FILL: Record<Tone, string> = { ink: "var(--fg)", olive: "var(--accent-active)", lime: "var(--accent)", grey: "var(--control)" };
 
 export function PixelPerson({ tone = "ink", size = 40, bob = false, delay = 0, className }: { tone?: Tone; size?: number; bob?: boolean; delay?: number; className?: string }) {
   return (

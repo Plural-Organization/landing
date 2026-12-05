@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@/components/lime/styles.css";
 import "@/components/home/game.css";
+import "@/components/home/violet.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
 
 const title = "Plural · one workspace for your team and its coding agents";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "light" };
 
-// The home page is built on Lime (design.how): a white page, warm greys and one lime action.
+// The home page is built on Lime (design.how): a white page, warm greys and one accent action, in the desktop app's Violet (see violet.css).
 // It has its own root layout so the dark site theme on the other pages never reaches it.
 export default function HomeLayout({ children }: { children: ReactNode }) {
   return (

@@ -1,0 +1,21 @@
+/* Plural's accent on the site: the desktop app's Violet (plural-code src/state/appearance.ts,
+   oklch(0.52 0.22 293)) in place of Lime's acid lime. Only the accent roles change; the page, surfaces, ink
+   and type stay Lime. Loaded after Lime's styles. Text on the violet is white: 6.1:1 on the mark, and at
+   least 4.5:1 at the lightest stop of the glow. */
+.lime {
+  --on-accent: #ffffff;
+  --glow-accent-fg: #ffffff;
+  --accent: #743ed8; /* oklch(0.52 0.22 293) */
+  --accent-hover: #6834c6; /* oklch(0.48 0.21 293), white 7.3:1 */
+  --accent-active: #5c2ab4; /* oklch(0.44 0.2 293), white 8.6:1 */
+  --accent-wash: #efebff; /* oklch(0.95 0.03 293), ink 16.4:1 */
+  --accent-line: #743ed8; /* 6.1:1 on the page, for rings, outlines and icons on white */
+  --glow-accent-from: #6e37d2;
+  --glow-accent-to: #8153e5; /* white 4.9:1 */
+  --glow-accent-cast: 81 31 162;
+  --glow-accent-light: 0.4;
+  --glow-accent-from-lit: #7945df;
+  --glow-accent-to-lit: #8456e8; /* white 4.7:1 */
+  --glow-accent-from-press: #5f2db7;
+  --glow-accent-to-press: #7b4cde;
+}

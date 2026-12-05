@@ -38,12 +38,12 @@ function Terminal({ from, to }: { from: string; to: string }) {
         plural update
       </figcaption>
       <pre aria-label="Output of plural update" className="overflow-x-auto p-5 font-mono text-sm leading-6">
-        <span className="text-accent">$</span> plural update{"\n"}
+        <span className="text-accent-wash">$</span> plural update{"\n"}
         updating plural {from} <span className="opacity-60">→</span> {to}{"\n"}
         <span className="opacity-60">&gt;</span> Downloading plural and plural-host{"\n"}
         <span className="opacity-60">&gt;</span> Starting the host once{"\n"}
         {"\n"}
-        <span className="text-accent">plural {to} is installed.</span> Start plural again to use it
+        <span className="text-accent-wash">plural {to} is installed.</span> Start plural again to use it
       </pre>
     </figure>
   );
