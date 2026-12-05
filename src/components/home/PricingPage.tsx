@@ -44,15 +44,21 @@ function Banner({ left }: { left: number | null }) {
           {live ? (
             <>
               {/* Knockout text: black on white, screened over the liquid, so the liquid shows only through the letters. */}
-              <p aria-label={`${PROMO.proOff}% off`} className="giant rounded-sheet bg-page ps-6 pe-10 pb-2 text-fg tabular-nums mix-blend-screen sm:ps-10 sm:pe-16">−{PROMO.proOff}%</p>
+              <div className="relative isolate overflow-hidden rounded-sheet">
+                <Y2KBackdrop tone="ink" className="absolute inset-0 -z-10" />
+                <p aria-label={`${PROMO.proOff}% off`} className="giant bg-page ps-6 pe-10 pb-2 text-fg tabular-nums mix-blend-screen sm:ps-10 sm:pe-16">−{PROMO.proOff}%</p>
+              </div>
               <div className="flex flex-col items-center gap-2 rounded-panel bg-page px-6 py-4 shadow-card">
-                <p className="text-lg font-semibold">Team Pro for {PROMO.months} months. Ends in</p>
+                <p className="text-lg font-semibold">Team Pro {PROMO.proOff}% off for {PROMO.months} months. Ends in</p>
                 <Countdown ms={left} />
               </div>
             </>
           ) : (
             <>
-              <p aria-label="Free for 3" className="giant rounded-sheet bg-page ps-6 pe-10 pb-2 text-fg mix-blend-screen sm:ps-10 sm:pe-16">Free</p>
+              <div className="relative isolate overflow-hidden rounded-sheet">
+                <Y2KBackdrop tone="ink" className="absolute inset-0 -z-10" />
+                <p aria-label="Free for 3" className="giant bg-page ps-6 pe-10 pb-2 text-fg mix-blend-screen sm:ps-10 sm:pe-16">Free</p>
+              </div>
               <p className="rounded-panel bg-page px-6 py-3 text-lg font-semibold shadow-card">for a crew of three</p>
             </>
           )}
@@ -102,6 +108,7 @@ export default function PricingPage() {
 
         <section aria-labelledby="compare-title" className={`${wrap} py-12`}>
           <h2 id="compare-title" className="text-xl font-semibold">Compare plans</h2>
+          <p className="mt-2 text-sm text-fg-2 sm:hidden">Swipe the table sideways to see Team Pro and Enterprise.</p>
           <div className="mt-4 overflow-x-auto">
             <Table className="min-w-xl">
               <TableHeader>
@@ -145,7 +152,7 @@ export default function PricingPage() {
 
       {!crewSeen && (
         <a href="#crew" className={cn(buttonVariants({ size: "lg" }), "fixed end-4 bottom-4 z-10")}>
-          Pick your plan in 30 seconds
+          How much for my team?
           <Icon icon={ArrowDown} size={16} />
         </a>
       )}

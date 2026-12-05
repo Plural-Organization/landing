@@ -287,7 +287,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2">
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-sm text-fg-2 no-underline hover:text-fg">{l.label}</a>
+                  <a href={l.href} className="inline-flex min-h-6 items-center text-sm text-fg-2 no-underline hover:text-fg">{l.label}</a>
                 </li>
               ))}
             </ul>

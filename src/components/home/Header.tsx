@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LogoMark from "@/components/LogoMark";
 import { ChevronDown, Icon, LogoGithub, Menu } from "@/components/lime/icon";
@@ -55,6 +56,7 @@ function PromoBar({ left }: { left: number }) {
 export default function Header({ promo = true }: { promo?: boolean }) {
   const left = useTimeLeft();
   const live = PROMO.on && left !== null && left > 0;
+  const onPricing = usePathname() === "/pricing";
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -76,7 +78,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           <NavMenu label="Product" items={PRODUCT} />
           <NavMenu label="Agents" items={AGENTS} />
-          <a href="/pricing" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+          <a href="/pricing" aria-current={onPricing ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onPricing && "bg-surface-2 text-fg")}>
             Pricing
             {live && <Badge variant="accent">−{PROMO.proOff}%</Badge>}
           </a>
@@ -104,7 +106,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem render={<a href="/#agents" />}>Agents</DropdownMenuItem>
-              <DropdownMenuItem render={<a href="/pricing" />}>Pricing</DropdownMenuItem>
+              <DropdownMenuItem render={<a href="/pricing" aria-current={onPricing ? "page" : undefined} />}>Pricing</DropdownMenuItem>
               <DropdownMenuItem render={<a href={DOCS} />}>Docs</DropdownMenuItem>
               <DropdownMenuItem render={<a href={UPDATES} />}>Updates</DropdownMenuItem>
               <DropdownMenuItem render={<a href={REPO} />}>GitHub</DropdownMenuItem>

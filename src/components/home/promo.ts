@@ -8,7 +8,7 @@ export const PROMO = {
   /** Team Pro is this many percent off for the first `months` months on monthly billing. */
   proOff: 50,
   months: 3,
-  /** Annual billing is this many percent off for good. */
+  /** Annual billing is this many percent off for good, and stacks on the sale while it runs. */
   annualOff: 20,
 };
 
@@ -21,6 +21,7 @@ export function promoLive(now = Date.now()) {
 
 /** Team Pro per person per month, for the billing picked and whether the sale is on. */
 export function proPrice(annual: boolean, live: boolean) {
-  if (annual) return Math.round(PRO_SEAT * (1 - PROMO.annualOff / 100));
+  const yearly = 1 - PROMO.annualOff / 100;
+  if (annual) return Math.round(PRO_SEAT * yearly * (live ? 1 - PROMO.proOff / 100 : 1));
   return live ? Math.round(PRO_SEAT * (1 - PROMO.proOff / 100)) : PRO_SEAT;
 }

@@ -39,7 +39,7 @@ function offer(plan: Plan, annual: boolean, live: boolean): Offer {
   if (plan.id !== "team-pro") return { now: 0, unit: plan.unit, deal: "Free forever" };
   const now = proPrice(annual, live);
   if (annual) {
-    return { was: PRO_SEAT, now, unit: "/ person / mo, yearly", deal: `−${PROMO.annualOff}% · save ${usd((PRO_SEAT - now) * 12)}/yr` };
+    return { was: PRO_SEAT, now, unit: "/ person / mo, yearly", deal: `−${Math.round((1 - now / PRO_SEAT) * 100)}% · save ${usd((PRO_SEAT - now) * 12)}/yr` };
   }
   if (live) {
     return { was: PRO_SEAT, now, unit: `/ person / mo`, deal: `−${PROMO.proOff}% · save ${usd((PRO_SEAT - now) * PROMO.months)}` };
@@ -58,7 +58,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
   const kind = plan.featured ? "featured" : plan.id === "enterprise" ? "enterprise" : "plain";
   const sub = kind === "plain" ? "text-fg-2" : "opacity-75";
   return (
-    <article className="flex min-w-0 flex-col">
+    <article className="row-span-2 grid min-w-0 grid-rows-subgrid gap-0">
       <div className={cn("flex flex-col gap-5 rounded-sheet p-6", SHELL[kind])}>
         <div className="flex flex-col gap-1">
           <h3 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
@@ -71,7 +71,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
           <span className="text-3xl font-semibold tabular-nums">{o.now === null ? "Custom" : usd(o.now)}</span>
           <span className={cn("text-sm", sub)}>{o.unit}</span>
         </p>
-        <a href={plan.href} className={cn("relative flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px", kind === "enterprise" ? "bg-page text-fg" : "bg-fg text-fg-inverse")}>
+        <a href={plan.href} className={cn("relative mt-auto flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px", kind === "enterprise" ? "bg-page text-fg" : "bg-fg text-fg-inverse")}>
           {plan.cta}
           {o.deal && o.now !== 0 && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
         </a>
@@ -98,7 +98,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
 
 export function PlanCards({ annual, live }: { annual: boolean; live: boolean }) {
   return (
-    <div className="grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
       {PLANS.map((p) => <PlanCard key={p.id} plan={p} annual={annual} live={live} />)}
     </div>
   );
@@ -118,11 +118,12 @@ export function CrewCounter({ annual, live }: { annual: boolean; live: boolean }
   return (
     <div className="flex flex-col items-center gap-6 text-center">
       <h2 className="text-2xl leading-tight font-semibold tracking-tight">Your crew of {FREE_SEATS} plays free</h2>
+      <p className="-mt-4 text-base text-fg-2">Past {FREE_SEATS} people, the whole team moves to Team Pro and every seat is paid.</p>
       <div aria-hidden="true" className="flex min-h-16 flex-wrap items-end justify-center gap-x-2 gap-y-3">
         {Array.from({ length: Math.min(seats, SHOWN) }, (_, k) => (
-          <span key={k} className={cn("flex flex-col items-center", k === FREE_SEATS && "ms-4")}>
+          <span key={k} className={cn("flex flex-col items-center", free && k === FREE_SEATS && "ms-4")}>
             <PixelPerson tone={CREW[k % CREW.length]} size={44} bob delay={k * 0.17} />
-            <span className={cn("mt-1 h-1.5 w-8 rounded-full", k < FREE_SEATS ? "bg-accent-line" : "bg-surface-3")} />
+            <span className={cn("mt-1 h-1.5 w-8 rounded-full", free ? "bg-accent-line" : "bg-fg")} />
           </span>
         ))}
         {seats > SHOWN && <span className="mb-3 text-2xl font-semibold text-fg-3">+{seats - SHOWN}</span>}
@@ -139,7 +140,7 @@ export function CrewCounter({ annual, live }: { annual: boolean; live: boolean }
         </Button>
       </div>
       <p className="text-xl font-semibold text-fg">
-        {free ? `${usd(0)} · Team Free covers you` : `${usd(total)} a month on Team Pro`}
+        {free ? `${usd(0)} · Team Free covers you` : `${usd(total)} a month on Team Pro, ${seats} seats × ${usd(each)}`}
       </p>
       {!free && total < full && (
         <p className="text-base text-fg-2">

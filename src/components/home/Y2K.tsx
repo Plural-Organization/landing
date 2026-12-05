@@ -6,9 +6,10 @@ import { cn } from "@/lib/lime/utils";
 
 // A Y2K backdrop that moves like a looping video without being one: liquid chrome-and-lime stripes
 // (Warp). The colours are Lime's tokens, read at run time.
-// Reduced motion freezes it.
+// Reduced motion freezes it. The "ink" tone keeps only dark stops (each 3.9:1 or more on white), for
+// letters that show the liquid through them.
 
-type Palette = { page: string; wash: string; accent: string; grey: string; olive: string };
+type Palette = { page: string; wash: string; accent: string; grey: string; olive: string; ink: string; inkSoft: string };
 
 function usePalette(ref: React.RefObject<HTMLElement | null>) {
   const [p, setP] = useState<Palette | null>(null);
@@ -16,7 +17,7 @@ function usePalette(ref: React.RefObject<HTMLElement | null>) {
     if (!ref.current) return;
     const css = getComputedStyle(ref.current);
     const t = (name: string) => css.getPropertyValue(name).trim();
-    setP({ page: t("--page"), wash: t("--accent-wash"), accent: t("--accent"), grey: t("--surface-3"), olive: t("--accent-line") });
+    setP({ page: t("--page"), wash: t("--accent-wash"), accent: t("--accent"), grey: t("--surface-3"), olive: t("--accent-line"), ink: t("--ink"), inkSoft: t("--ink-active") });
   }, [ref]);
   return p;
 }
@@ -27,7 +28,7 @@ function useStill() {
   return still;
 }
 
-export function Y2KBackdrop({ className }: { className?: string }) {
+export function Y2KBackdrop({ className, tone = "lime" }: { className?: string; tone?: "lime" | "ink" }) {
   const ref = useRef<HTMLDivElement>(null);
   const p = usePalette(ref);
   const still = useStill();
@@ -36,7 +37,7 @@ export function Y2KBackdrop({ className }: { className?: string }) {
       {p && (
         <Warp
           className="size-full"
-          colors={[p.accent, p.olive, p.wash, p.accent, p.grey, p.olive]}
+          colors={tone === "ink" ? [p.ink, p.olive, p.inkSoft, p.olive, p.ink] : [p.accent, p.olive, p.wash, p.accent, p.grey, p.olive]}
           proportion={0.42}
           softness={1}
           distortion={0.25}
