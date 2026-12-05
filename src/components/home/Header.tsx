@@ -101,6 +101,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
     <>
       {promo && live && <PromoBar left={left} />}
       <header className={cn("sticky top-0 z-10 border-b bg-page", scrolled ? "border-line" : "border-transparent")}>
+        <span aria-hidden="true" className="meter" />
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
           <a href={href("/")} className="me-4 flex items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-fg no-underline">
             <LogoMark size={24} />

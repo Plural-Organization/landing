@@ -122,3 +122,49 @@
 .lime .mp-twin--b { right: -10%; bottom: -22%; background: radial-gradient(circle at 60% 60%, var(--accent-wash), rgb(116 62 216 / .85) 58%, transparent 72%); animation-delay: -6s; }
 @keyframes mp-drift { 50% { translate: 3% 4%; scale: 1.06; } }
 @media (prefers-reduced-motion: reduce) { .lime .mp-ring, .lime .mp-beam, .lime .mp-eclipse__corona, .lime .mp-orbit, .lime .mp-twin { animation: none; } }
+
+/* Text the reader selects takes the accent, everywhere on these pages. */
+.lime ::selection { background: var(--accent); color: var(--on-accent); }
+
+/* The page backdrop (Ambient.tsx), fixed behind every section. */
+.lime .amb { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.lime .amb__aura { position: absolute; inset: -20% -10% auto; height: 70vh; background: radial-gradient(40% 60% at 18% 30%, var(--accent-wash), transparent 70%), radial-gradient(36% 50% at 86% 20%, var(--accent-wash), transparent 70%); opacity: .7; }
+.lime .amb__dots { position: absolute; inset: 0; background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 22px 22px; mask-image: radial-gradient(70% 55% at 50% 0%, black, transparent 75%); opacity: .55; }
+.lime .amb__lit { position: absolute; inset: 0; background-image: radial-gradient(var(--accent) 1.2px, transparent 1.7px); background-size: 22px 22px; mask-image: radial-gradient(200px circle at var(--mx, -400px) var(--my, -400px), black, transparent 100%); opacity: 0; transition: opacity .4s; }
+.lime .amb[data-on="true"] .amb__lit { opacity: .55; }
+.lime .amb__trail { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.lime .amb__spark { animation: amb-twinkle 3.2s steps(3, end) infinite; }
+.lime .amb__spark:nth-child(2) { animation-delay: -1s; animation-duration: 4.1s; }
+.lime .amb__spark:nth-child(3) { animation-delay: -2.2s; animation-duration: 3.7s; }
+.lime .amb__spark:nth-child(4) { animation-delay: -.6s; animation-duration: 4.6s; }
+@keyframes amb-twinkle { 0%, 100% { opacity: .25; scale: .8; } 50% { opacity: 1; scale: 1.1; } }
+@media (prefers-reduced-motion: no-preference) { .lime .amb__aura { animation: amb-drift 18s ease-in-out infinite alternate; } }
+@keyframes amb-drift { to { translate: 3% 6%; scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .lime .amb__spark { animation: none; } }
+
+/* A thin accent line under the header that fills as the page scrolls. */
+.lime .meter { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: 0 50%; scale: 0 1; }
+@supports (animation-timeline: scroll()) { .lime .meter { animation: meter linear both; animation-timeline: scroll(root); } }
+@keyframes meter { to { scale: 1 1; } }
+
+/* Words that rise in: on load for the hero, else as their line scrolls into view. Blocks rise the same way.
+   Without scroll-driven animations, or with reduced motion, everything just shows. */
+.lime .words--load .w { display: inline-block; animation: word .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 55ms + 80ms); }
+.lime .lead-in { animation: lead-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, .35s); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lime .words:not(.words--load) { view-timeline-name: --words; }
+    .lime .words:not(.words--load) .w { display: inline-block; animation: word linear both; animation-timeline: --words; animation-range: entry calc(10% + var(--i) * 5%) entry calc(70% + var(--i) * 5%); }
+    .lime .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+    .lime .rise:nth-child(2) { animation-range: entry 12% entry 67%; }
+    .lime .rise:nth-child(3) { animation-range: entry 19% entry 74%; }
+    .lime .rise:nth-child(4) { animation-range: entry 26% entry 81%; }
+  }
+}
+@keyframes word { from { opacity: 0; translate: 0 .45em; filter: blur(6px); } }
+@keyframes rise { from { opacity: 0; translate: 0 32px; scale: .98; } }
+@keyframes lead-in { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .lime .words--load .w, .lime .lead-in { animation: none; } }
+
+/* The closing card: the pixel hills along its bottom, the mascots standing on them. */
+.lime .closing-hills { mask-image: linear-gradient(to bottom, transparent, black 45%); }

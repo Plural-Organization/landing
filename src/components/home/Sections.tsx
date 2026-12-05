@@ -18,6 +18,7 @@ import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
+import { Words } from "./Ambient";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 
@@ -25,7 +26,7 @@ const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 function Heading({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <h2 id={id} className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">{title}</h2>
+      <h2 id={id} className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl"><Words text={title} /></h2>
       <p className="text-base text-fg-2 text-pretty">{children}</p>
     </div>
   );
@@ -47,17 +48,17 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-title" className={HERO === "multiplayer" ? "scroll-mt-16" : "scroll-mt-16 pt-12 sm:pt-16"}>
       {HERO === "multiplayer" ? <MultiplayerHero /> : <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
         <h1 id="hero-title" className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance">
-          {t.hero.title}
+          <Words text={t.hero.title} load />
         </h1>
-        <p className="max-w-xl text-base text-fg-2 text-pretty">
+        <p className="lead-in max-w-xl text-base text-fg-2 text-pretty">
           {t.hero.text}
         </p>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <div className="lead-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ "--d": ".5s" } as React.CSSProperties}>
           <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
           <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>}
-      <div id="workspace" className={`${wrap} mt-12 scroll-mt-20`}>
+      <div id="workspace" className={`${wrap} lead-in mt-12 scroll-mt-20`} style={{ "--d": ".65s" } as React.CSSProperties}>
         <div ref={stage} className="relative isolate overflow-hidden rounded-sheet border border-line px-3 pt-16 pb-3 sm:px-10 sm:pt-24 sm:pb-10">
           <motion.div aria-hidden="true" style={{ "--py": land } as never} className="absolute -inset-y-16 inset-x-0 -z-10 translate-y-(--py)">
             <Dither />
@@ -94,11 +95,11 @@ export function Agents() {
   const { t } = useI18n();
   return (
     <section id="agents" aria-labelledby="agents-title" className={`${wrap} scroll-mt-20 py-16`}>
-      <h2 id="agents-title" className="text-center text-lg font-semibold text-fg">{t.agents.title}</h2>
+      <h2 id="agents-title" className="text-center text-lg font-semibold text-fg"><Words text={t.agents.title} /></h2>
       <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
         <li className="flex items-center gap-2 text-base font-medium text-fg-2"><LogoMark size={20} />{t.agents.plural}</li>
         {MODELS.map((m) => (
-          <li key={m.name} className="flex items-center gap-2 text-base font-medium text-fg-2">
+          <li key={m.name} className="rise flex items-center gap-2 text-base font-medium text-fg-2">
             <img src={m.logo} alt="" width={20} height={20} className="size-5" />
             {m.name}
           </li>
@@ -172,7 +173,7 @@ export function Features() {
       </Heading>
       <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
         {t.features.items.map((f, k) => (
-          <article key={f.title} className="flex min-w-0 flex-col gap-4">
+          <article key={f.title} className="rise flex min-w-0 flex-col gap-4">
             <div aria-hidden="true" className="flex min-h-72 min-w-0 flex-col justify-center gap-2 rounded-panel border border-line bg-page p-4 sm:p-6">{SCENES[k]}</div>
             <div className="flex flex-col gap-1">
               <h3 className="text-lg font-semibold text-fg">{f.title}</h3>
@@ -182,7 +183,7 @@ export function Features() {
         ))}
       </div>
 
-      <div id="surfaces" className="mt-16 grid scroll-mt-20 items-start gap-8 rounded-sheet bg-surface p-6 sm:p-8 md:grid-cols-2">
+      <div id="surfaces" className="rise mt-16 grid scroll-mt-20 items-start gap-8 rounded-sheet bg-surface p-6 sm:p-8 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <h3 className="text-xl font-semibold text-fg">{t.features.surfacesTitle}</h3>
           <p className="text-base text-fg-2 text-pretty">{t.features.surfacesText}</p>
@@ -207,7 +208,7 @@ export function HowItWorks() {
       </Heading>
       <ol className="mt-12 grid gap-8 md:grid-cols-3">
         {t.how.steps.map((s, k) => (
-          <li key={s.title} className="flex flex-col gap-2">
+          <li key={s.title} className="rise flex flex-col gap-2">
             <h3 className="text-lg font-semibold text-fg">
               <span className="text-fg-3">{k + 1}.</span> {s.title}
             </h3>
@@ -215,7 +216,7 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-      <div className="mx-auto mt-12 flex max-w-3xl items-center gap-2 rounded-field bg-surface py-2 ps-4 pe-2">
+      <div className="rise mx-auto mt-12 flex max-w-3xl items-center gap-2 rounded-field bg-surface py-2 ps-4 pe-2">
         <code className="min-w-0 flex-1 truncate font-mono text-sm text-fg">{INSTALL}</code>
         <CopyButton value={INSTALL} label={t.how.copy} size="sm" />
       </div>
@@ -229,7 +230,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className={`${wrap} scroll-mt-20 py-16 sm:py-24`}>
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-2">
-          <h2 id="faq-title" className="text-2xl leading-tight font-semibold tracking-tight">{t.faq.title}</h2>
+          <h2 id="faq-title" className="text-2xl leading-tight font-semibold tracking-tight"><Words text={t.faq.title} /></h2>
           <p className="text-base text-fg-2">
             {t.faq.more} <a href={DOCS} className="text-fg underline underline-offset-4">{t.faq.docs}</a>.
           </p>
@@ -251,9 +252,17 @@ export function Closing() {
   const { t } = useI18n();
   return (
     <section aria-labelledby="closing-title" className={`${wrap} py-16`}>
-      <div className="flex flex-col items-center gap-6 rounded-sheet bg-surface px-6 py-16 text-center">
+      <div className="rise relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-sheet bg-surface px-6 pt-16 pb-44 text-center sm:pb-48">
+        <div aria-hidden="true" className="closing-hills absolute inset-x-0 bottom-0 -z-10 h-40 sm:h-44">
+          <Dither />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-24 flex items-end justify-between px-8 sm:bottom-28 sm:px-16">
+          <span className="flex items-end gap-2"><PixelPerson tone="ink" size={40} bob /><PixelPerson tone="lime" size={32} bob delay={0.5} /></span>
+          <Sparkle tone="lime" className="mb-10 hidden sm:block" />
+          <span className="flex items-end gap-2"><PixelPerson tone="olive" size={36} bob delay={0.25} /><PixelPerson tone="grey" size={30} bob delay={0.8} /></span>
+        </div>
         <h2 id="closing-title" className="max-w-xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-          {t.closing.title}
+          <Words text={t.closing.title} />
         </h2>
         <p className="max-w-md text-base text-fg-2">{t.closing.text}</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

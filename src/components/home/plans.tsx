@@ -64,7 +64,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
   const kind = plan.featured ? "featured" : plan.id === "enterprise" ? "enterprise" : "plain";
   const sub = kind === "plain" ? "text-fg-2" : kind === "featured" ? "opacity-90" : "opacity-75";
   return (
-    <article className="row-span-2 grid min-w-0 grid-rows-subgrid gap-0">
+    <article className="rise row-span-2 grid min-w-0 grid-rows-subgrid gap-0">
       <div className={cn("flex flex-col gap-5 rounded-sheet p-6", SHELL[kind])}>
         <div className="flex flex-col gap-1">
           <h3 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">

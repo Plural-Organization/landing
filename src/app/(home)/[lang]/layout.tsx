@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "@/components/lime/styles.css";
+import { Ambient } from "@/components/home/Ambient";
 import "@/components/home/game.css";
 import "@/components/home/violet.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
@@ -40,6 +41,7 @@ export default async function HomeLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang}>
       <body className="lime min-h-dvh bg-page text-fg antialiased">
         <I18nProvider locale={lang}>
+          <Ambient />
           <LimePortalProvider>{children as ReactNode}</LimePortalProvider>
         </I18nProvider>
       </body>
