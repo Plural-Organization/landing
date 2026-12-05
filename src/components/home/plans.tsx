@@ -32,19 +32,19 @@ export function BillingToggle({ annual, onChange }: { annual: boolean; onChange:
   );
 }
 
-type Offer = { was?: number; now: number | null; unit: string; deal?: string; perk?: string };
+type Offer = { was?: number; now: number | null; unit: string; deal?: string };
 
 function offer(plan: Plan, annual: boolean, live: boolean): Offer {
-  if (plan.id === "enterprise") return { now: null, unit: "talk to us", perk: "Security reviews first" };
+  if (plan.id === "enterprise") return { now: null, unit: "" };
   if (plan.id !== "team-pro") return { now: 0, unit: plan.unit, deal: "Free forever" };
   const now = proPrice(annual, live);
   if (annual) {
-    return { was: PRO_SEAT, now, unit: "per person / month, billed yearly", deal: `−${PROMO.annualOff}% · save ${usd((PRO_SEAT - now) * 12)}/yr`, perk: live ? `Monthly is ${PROMO.proOff}% off this week` : undefined };
+    return { was: PRO_SEAT, now, unit: "/ person / mo, yearly", deal: `−${PROMO.annualOff}% · save ${usd((PRO_SEAT - now) * 12)}/yr` };
   }
   if (live) {
-    return { was: PRO_SEAT, now, unit: `per person / month for ${PROMO.months} months`, deal: `−${PROMO.proOff}% · save ${usd((PRO_SEAT - now) * PROMO.months)}`, perk: `${PROMO.proOff}% off for ${PROMO.months} months` };
+    return { was: PRO_SEAT, now, unit: `/ person / mo`, deal: `−${PROMO.proOff}% · save ${usd((PRO_SEAT - now) * PROMO.months)}` };
   }
-  return { now, unit: "per person / month" };
+  return { now, unit: "/ person / mo" };
 }
 
 const SHELL = {
@@ -59,14 +59,12 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
   const sub = kind === "plain" ? "text-fg-2" : "opacity-75";
   return (
     <article className="flex min-w-0 flex-col">
-      <p className="flex h-8 items-center gap-1.5 text-sm font-medium text-fg">{o.perk && <><Badge variant="accent">Offer</Badge>{o.perk}</>}</p>
       <div className={cn("flex flex-col gap-5 rounded-sheet p-6", SHELL[kind])}>
         <div className="flex flex-col gap-1">
           <h3 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
             {plan.name}
             {plan.ribbon && <Badge>{plan.ribbon}</Badge>}
           </h3>
-          <p className={cn("text-sm", sub)}>{plan.blurb}</p>
         </div>
         <p className="flex flex-wrap items-baseline gap-x-2">
           {o.was !== undefined && <s className={cn("text-2xl font-semibold", sub)}>{usd(o.was)}</s>}
@@ -75,7 +73,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
         </p>
         <a href={plan.href} className={cn("relative flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px", kind === "enterprise" ? "bg-page text-fg" : "bg-fg text-fg-inverse")}>
           {plan.cta}
-          {o.deal && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
+          {o.deal && o.now !== 0 && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
         </a>
       </div>
       <ul className="mt-5 flex flex-col px-2 text-sm">
@@ -83,8 +81,8 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
           <span className="grid size-5 place-items-center rounded-full bg-ink text-fg-inverse"><Icon icon={Add} size={12} /></span>
           {plan.headline}
         </li>
-        {plan.features.map((f, k) => {
-          const last = k === plan.features.length - 1;
+        {plan.features.slice(0, 4).map((f, k, shown) => {
+          const last = k === shown.length - 1;
           return (
             <li key={f} className="relative py-1.5 ps-8 text-fg-2">
               <span aria-hidden="true" className={cn("absolute start-2.5 top-0 w-3 border-s border-line-strong", last ? "h-1/2 rounded-es-md border-b" : "h-full")} />

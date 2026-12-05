@@ -46,16 +46,12 @@ function Banner({ left }: { left: number | null }) {
             <>
               <Countdown ms={left} />
               <p className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-                {PROMO.name}: Team Pro {PROMO.proOff}% off
-              </p>
-              <p className="text-lg text-fg-2">
-                for {PROMO.months} months, plus {PROMO.annualOff}% off when you pay for a year.
+                Team Pro {PROMO.proOff}% off for {PROMO.months} months
               </p>
             </>
           ) : (
             <>
               <p className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">Free for a crew of three</p>
-              <p className="text-lg text-fg-2">Then $20 a month for each person who prompts agents.</p>
             </>
           )}
           </div>
@@ -89,7 +85,6 @@ export default function PricingPage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="flex flex-col gap-2">
               <h1 id="plans-title" className="text-3xl leading-tight font-semibold tracking-tight">All plans</h1>
-              <p className="text-base text-fg-2">For one person, a crew of three or the whole company. You bring the model.</p>
             </div>
             <BillingToggle annual={annual} onChange={setAnnual} />
           </div>
