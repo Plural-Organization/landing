@@ -1,7 +1,9 @@
 "use client";
 
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import LogoMark from "@/components/LogoMark";
-import { Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
+import { ArrowRight, Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/lime/ui/accordion";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { CopyButton } from "@/components/lime/ui/copy-button";
@@ -12,6 +14,8 @@ import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { FAQ } from "@/v2/content";
 import { AGENTS, DOCS, DOWNLOAD, INSTALL, PRODUCT, REPO, UPDATES, WEB } from "./links";
+import Dither from "./Dither";
+import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
@@ -27,11 +31,23 @@ function Heading({ id, title, children }: { id: string; title: string; children:
 }
 
 export function Hero() {
+  const stage = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
+  const land = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["-60px", "60px"]);
+  const left = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["80px", "-120px"]);
+  const right = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["120px", "-80px"]);
+  const win = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["30px", "-30px"]);
   return (
-    <section id="top" aria-labelledby="hero-title" className="scroll-mt-16 pt-12 sm:pt-20">
+    <section id="top" aria-labelledby="hero-title" className="scroll-mt-16 pt-12 sm:pt-16">
       <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
-        <h1 id="hero-title" className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance">
-          One workspace for your team and the coding agents it already runs
+        <a href="/pricing" className="flex items-center gap-2 rounded-control border border-line py-1 ps-1 pe-3 text-sm text-fg no-underline hover:bg-surface">
+          <span className="sticker">New</span>
+          Plural Workspaces: channels, shared rooms and an inbox
+          <Icon icon={ArrowRight} size={16} />
+        </a>
+        <h1 id="hero-title" className="caps display max-w-4xl text-balance">
+          One workspace for your team <span className="hl whitespace-nowrap">&amp; its agents</span>
         </h1>
         <p className="max-w-xl text-base text-fg-2 text-pretty">
           Channels, shared rooms and an inbox around Claude Code, Codex and the Plural agent. Your agent stays on your computer. Your team watches, prompts and approves in the same room.
@@ -42,8 +58,23 @@ export function Hero() {
         </div>
       </div>
       <div id="workspace" className={`${wrap} mt-12 scroll-mt-20`}>
-        <div className="rounded-sheet bg-surface p-3 sm:p-8">
-          <Workspace />
+        <div ref={stage} className="relative isolate overflow-hidden rounded-sheet border border-line px-3 pt-16 pb-3 sm:px-10 sm:pt-24 sm:pb-10">
+          <motion.div aria-hidden="true" style={{ "--py": land } as never} className="absolute -inset-y-16 inset-x-0 -z-10 translate-y-(--py)">
+            <Dither />
+          </motion.div>
+          <motion.div aria-hidden="true" style={{ "--py": left } as never} className="pointer-events-none absolute start-6 top-6 hidden translate-y-(--py) items-end gap-2 md:flex">
+            <PixelPerson tone="ink" size={52} bob />
+            <PixelPerson tone="lime" size={40} bob delay={0.6} />
+            <Sparkle className="mb-12" tone="ink" />
+          </motion.div>
+          <motion.div aria-hidden="true" style={{ "--py": right } as never} className="pointer-events-none absolute end-6 top-6 hidden translate-y-(--py) items-end gap-2 md:flex">
+            <Sparkle className="mb-14" tone="olive" />
+            <PixelPerson tone="olive" size={46} bob delay={0.3} />
+            <PixelPerson tone="grey" size={36} bob delay={0.9} />
+          </motion.div>
+          <motion.div style={{ "--py": win } as never} className="translate-y-(--py)">
+            <Workspace />
+          </motion.div>
         </div>
       </div>
     </section>
@@ -238,7 +269,7 @@ export function Closing() {
 }
 
 const FOOTER = [
-  { title: "Product", links: [...PRODUCT.slice(0, 5).map((l) => ({ label: l.label, href: l.href })), { label: "Pricing", href: "#pricing" }, { label: "Download", href: DOWNLOAD }] },
+  { title: "Product", links: [...PRODUCT.slice(0, 5).map((l) => ({ label: l.label, href: l.href })), { label: "Pricing", href: "/pricing" }, { label: "Download", href: DOWNLOAD }] },
   { title: "Agents", links: AGENTS.map((l) => ({ label: l.label, href: l.href })) },
   { title: "Resources", links: [{ label: "Docs", href: DOCS }, { label: "Updates", href: UPDATES }, { label: "GitHub", href: REPO }] },
   { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: "License, GPL-3.0", href: `${REPO}/blob/main/LICENSE` }] },
@@ -249,7 +280,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className={`${wrap} grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-6`}>
         <div className="flex flex-col gap-3 lg:col-span-2">
-          <a href="#top" className="flex items-center gap-2 text-lg font-semibold tracking-tight text-fg no-underline">
+          <a href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight text-fg no-underline">
             <LogoMark size={24} />
             plural
           </a>
