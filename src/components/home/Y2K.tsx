@@ -30,6 +30,11 @@ function useStill() {
 
 export type Backdrop = "liquid" | "chrome" | "mesh" | "orb" | "dither" | "dots";
 
+// The desktop app's Violet accent (plural-code src/state/appearance.ts), so the site and the app share one
+// colour: the light-mode step, a deeper and a lighter step on the same hue, and a pale wash.
+// In hex because the shaders read only hex and rgb: oklch(0.4 0.19 293), (0.52 0.22 293), (0.62 0.2 293), (0.9 0.05 293).
+const VIOLET = { deep: "#511fa2", base: "#743ed8", light: "#8e66f1", wash: "#dfd9fd" };
+
 // NEXT_PUBLIC_BACKDROP picks the default, so several dev servers can each show one option side by side.
 const DEFAULT = (process.env.NEXT_PUBLIC_BACKDROP as Backdrop | undefined) ?? "liquid";
 
@@ -41,9 +46,9 @@ export function Y2KBackdrop({ className, tone = "lime", variant = DEFAULT }: { c
   const fill = "size-full";
   let art: React.ReactNode = null;
   if (p && tone === "ink") {
-    art = <Warp className={fill} colors={[p.ink, p.olive, p.inkSoft, p.olive, p.ink]} proportion={0.42} softness={1} distortion={0.25} swirl={0.85} swirlIterations={10} shape="stripes" shapeScale={0.12} scale={1.2} rotation={12} speed={speed(0.5)} />;
+    art = <Warp className={fill} colors={[p.ink, VIOLET.base, VIOLET.deep, VIOLET.base, p.ink]} proportion={0.42} softness={1} distortion={0.25} swirl={0.85} swirlIterations={10} shape="stripes" shapeScale={0.12} scale={1.2} rotation={12} speed={speed(0.5)} />;
   } else if (p && variant === "liquid") {
-    art = <Warp className={fill} colors={[p.accent, p.olive, p.wash, p.accent, p.grey, p.olive]} proportion={0.42} softness={1} distortion={0.25} swirl={0.85} swirlIterations={10} shape="stripes" shapeScale={0.12} scale={1.2} rotation={12} speed={speed(0.5)} />;
+    art = <Warp className={fill} colors={[VIOLET.base, VIOLET.deep, VIOLET.wash, VIOLET.light, p.page, VIOLET.deep]} proportion={0.42} softness={1} distortion={0.25} swirl={0.85} swirlIterations={10} shape="stripes" shapeScale={0.12} scale={1.2} rotation={12} speed={speed(0.5)} />;
   } else if (p && variant === "chrome") {
     // Brushed chrome: silver bands with a thin lime glint.
     art = <Warp className={fill} colors={[p.page, p.grey, p.inkSoft, p.surface2, p.page, p.grey, p.wash]} proportion={0.45} softness={1} distortion={0.2} swirl={0.6} swirlIterations={8} shape="stripes" shapeScale={0.18} scale={1.4} rotation={20} speed={speed(0.3)} />;
