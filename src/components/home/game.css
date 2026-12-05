@@ -72,3 +72,53 @@
 @keyframes mp-trail { from { translate: -40vw 0; } to { translate: 140vw 0; } }
 .lime .mp-scrim--ink { background: radial-gradient(42% 32% at 50% 48%, var(--ink) 30%, transparent 100%); }
 @media (prefers-reduced-motion: reduce) { .lime .mp-grid__plane::before, .lime .mp-trail { animation: none; } .lime .mp-trail { display: none; } }
+
+/* More hero backdrops (HeroBackdrops.tsx). */
+.lime .mp-grid--light { background: var(--page); --neon: 116 62 216; }
+.lime .mp-grid--light .mp-grid__glow { background: radial-gradient(60% 8% at 50% 50%, rgb(var(--neon) / .35), transparent 70%); }
+.lime .mp-grid--light .mp-grid__glow::after { height: 1px; box-shadow: 0 0 10px 2px rgb(var(--neon) / .35); }
+.lime .mp-grid--light .mp-grid__plane::before { opacity: .45; }
+.lime .mp-grid--light .mp-grid__plane--floor { filter: none; }
+.lime .mp-grid--light .mp-trail { box-shadow: 0 0 10px 1px rgb(var(--neon) / .5); }
+/* A striped sun sitting on the horizon over a starry sky. */
+.lime .mp-sun { position: absolute; left: 50%; top: 50%; width: min(36rem, 70vw); aspect-ratio: 2; translate: -50% -100%; border-radius: 999px 999px 0 0;
+  background: linear-gradient(to bottom, #e9e2ff, rgb(var(--neon)) 45%, #511fa2);
+  mask-image: linear-gradient(to bottom, black 48%, transparent 48% 53%, black 53% 64%, transparent 64% 70%, black 70% 79%, transparent 79% 86%, black 86% 92%, transparent 92% 97%, black 97%);
+  filter: drop-shadow(0 0 30px rgb(var(--neon) / .7)); }
+.lime .mp-stars { position: absolute; inset: 0 0 50% 0; opacity: .7;
+  background-image: radial-gradient(1.5px 1.5px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 34% 62%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 14%, #fff, transparent), radial-gradient(1px 1px at 78% 44%, #fff, transparent), radial-gradient(1px 1px at 90% 12%, #fff, transparent), radial-gradient(1px 1px at 6% 70%, #fff, transparent);
+  background-size: 320px 220px; }
+/* Concentric discs spinning behind the headline. */
+.lime .mp-rings { position: absolute; inset: 0; display: grid; place-items: center; }
+.lime .mp-ring { position: absolute; border-radius: 999px; border: 2px solid rgb(var(--neon)); box-shadow: 0 0 16px 2px rgb(var(--neon) / .7), inset 0 0 16px 2px rgb(var(--neon) / .5);
+  mask-image: conic-gradient(black 0 22%, transparent 22% 28%, black 28% 61%, transparent 61% 66%, black 66% 90%, transparent 90%); animation: mp-spin 24s linear infinite; }
+.lime .mp-ring--1 { width: min(44rem, 80vw); aspect-ratio: 1; }
+.lime .mp-ring--2 { width: min(34rem, 62vw); aspect-ratio: 1; animation-direction: reverse; animation-duration: 18s; opacity: .8; }
+.lime .mp-ring--3 { width: min(56rem, 98vw); aspect-ratio: 1; animation-duration: 40s; opacity: .45; border-width: 1px; }
+@keyframes mp-spin { to { rotate: 1turn; } }
+/* Light pillars rising off the horizon, breathing. */
+.lime .mp-beams { position: absolute; left: 0; right: 0; top: 0; bottom: 50%; }
+.lime .mp-beam { position: absolute; bottom: 0; left: var(--x); width: 3px; height: var(--h); background: linear-gradient(to top, #fff, rgb(var(--neon)) 20%, transparent); box-shadow: 0 0 14px 3px rgb(var(--neon) / .7); transform-origin: bottom; animation: mp-beam 3.2s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes mp-beam { 50% { scale: 1 .6; opacity: .6; } }
+/* A dark disc in front of a turning violet corona. */
+.lime .mp-eclipse { background: var(--ink); display: grid; place-items: center; overflow: hidden; }
+.lime .mp-eclipse__corona { position: absolute; width: min(48rem, 96vw); aspect-ratio: 1; border-radius: 999px; filter: blur(28px);
+  background: conic-gradient(from 0deg, #511fa2, #8e66f1, #dfd9fd, #743ed8, #511fa2, #8e66f1, #511fa2); animation: mp-spin 14s linear infinite; }
+.lime .mp-eclipse__disc { position: absolute; width: min(42rem, 88vw); aspect-ratio: 1; border-radius: 999px; background: var(--ink); box-shadow: 0 0 0 2px rgb(223 217 253 / .5); }
+/* A lit planet with people on three tilted orbits. */
+.lime .mp-halo { display: grid; place-items: center; overflow: hidden; }
+.lime .mp-halo__planet { position: absolute; width: min(26rem, 60vw); aspect-ratio: 1; border-radius: 999px; translate: 0 -12%; background: radial-gradient(circle at 40% 35%, var(--page), var(--accent-wash) 55%, rgb(142 102 241 / .3) 85%, rgb(116 62 216 / .45)); box-shadow: 0 30px 80px -20px rgb(81 31 162 / .45); }
+.lime .mp-orbit { position: absolute; aspect-ratio: 1; border-radius: 999px; border: 1.5px solid var(--accent-line); opacity: .85; transform: rotateX(70deg) rotateZ(var(--tilt, 0deg)); }
+.lime .mp-orbit i { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.lime .mp-orbit { animation: mp-orbit 16s linear infinite; }
+.lime .mp-orbit--1 { width: min(40rem, 86vw); --tilt: 10deg; }
+.lime .mp-orbit--2 { width: min(52rem, 110vw); --tilt: -14deg; animation-duration: 24s; }
+.lime .mp-orbit--3 { width: min(64rem, 130vw); --tilt: 30deg; animation-duration: 34s; animation-direction: reverse; }
+.lime .mp-orbit--2 i { background: var(--fg); box-shadow: none; }
+@keyframes mp-orbit { to { transform: rotateX(70deg) rotateZ(calc(var(--tilt, 0deg) + 1turn)); } }
+/* Two soft orbs in opposite corners, drifting. */
+.lime .mp-twin { position: absolute; width: min(34rem, 70vw); aspect-ratio: 1; border-radius: 999px; filter: blur(8px); animation: mp-drift 12s ease-in-out infinite; }
+.lime .mp-twin--a { left: -8%; top: -18%; background: radial-gradient(circle at 40% 40%, var(--accent-wash), rgb(142 102 241 / .8) 60%, transparent 72%); }
+.lime .mp-twin--b { right: -10%; bottom: -22%; background: radial-gradient(circle at 60% 60%, var(--accent-wash), rgb(116 62 216 / .85) 58%, transparent 72%); animation-delay: -6s; }
+@keyframes mp-drift { 50% { translate: 3% 4%; scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .lime .mp-ring, .lime .mp-beam, .lime .mp-eclipse__corona, .lime .mp-orbit, .lime .mp-twin { animation: none; } }

@@ -10,6 +10,7 @@ import { Card } from "@/components/lime/ui/card";
 import { Status } from "@/components/lime/ui/status";
 import { useI18n } from "@/i18n/context";
 import { DOWNLOAD, WEB } from "./links";
+import { type GridOptions, NeonGrid, Orb, type OrbKind } from "./HeroBackdrops";
 import { PixelPerson } from "./Pixel";
 import { type Backdrop, VIOLET, Y2KBackdrop } from "./Y2K";
 
@@ -106,11 +107,31 @@ function You({ label }: { label: string }) {
 // The backdrop behind the headline. NEXT_PUBLIC_HERO_BG sets the default and ?bg= overrides it, so every option
 // can be compared on one server. "logo" is the first landing's dithered pixel logo; the rest are the Y2K backdrops,
 // cut away in the middle so the headline always sits on the plain page.
-const HERO_BGS = ["logo", "liquid", "grid", "halftone", "orb", "mesh", "dots"] as const;
+const HERO_BGS = [
+  "logo", "liquid", "halftone", "orb", "mesh", "dots",
+  "grid", "grid-light", "grid-sun", "grid-rings", "grid-beams",
+  "orb-ink", "orb-blob", "orb-ripple", "orb-eclipse", "orb-halo", "orb-twin",
+] as const;
 type HeroBg = (typeof HERO_BGS)[number];
 const isBg = (v: string | null | undefined): v is HeroBg => !!v && (HERO_BGS as readonly string[]).includes(v);
 const DEFAULT_BG: HeroBg = isBg(process.env.NEXT_PUBLIC_HERO_BG) ? process.env.NEXT_PUBLIC_HERO_BG : "liquid";
-const Y2K_OF: Record<Exclude<HeroBg, "logo" | "grid">, Backdrop> = { liquid: "liquid", halftone: "dither", orb: "orb", mesh: "mesh", dots: "dots" };
+const Y2K_OF: Partial<Record<HeroBg, Backdrop>> = { liquid: "liquid", halftone: "dither", orb: "orb", mesh: "mesh", dots: "dots" };
+const GRIDS: Partial<Record<HeroBg, GridOptions>> = {
+  grid: {},
+  "grid-light": { light: true, ceiling: false },
+  "grid-sun": { ceiling: false, sun: true },
+  "grid-rings": { rings: true, trails: false },
+  "grid-beams": { ceiling: false, beams: true },
+};
+const ORBS: Partial<Record<HeroBg, OrbKind>> = {
+  "orb-ink": "ink", "orb-blob": "blob", "orb-ripple": "ripple", "orb-eclipse": "eclipse", "orb-halo": "halo", "orb-twin": "twin",
+};
+/** Backdrops on ink, where the headline turns to the inverse colours. */
+const DARK = new Set<HeroBg>(["grid", "grid-sun", "grid-rings", "grid-beams", "orb-ink", "orb-eclipse"]);
+/** Backdrops that frame the copy and must be cut away behind it. */
+const RING = new Set<HeroBg>(["liquid", "halftone", "orb", "mesh", "dots"]);
+/** Backdrops whose centre is the picture, so the soft wash under the copy would hide it. */
+const BARE = new Set<HeroBg>(["orb-halo", "orb-eclipse", "orb-ripple"]);
 
 function useHeroBg() {
   const [bg, setBg] = useState<HeroBg>(DEFAULT_BG);
@@ -119,21 +140,6 @@ function useHeroBg() {
     if (isBg(v)) setBg(v);
   }, []);
   return bg;
-}
-
-/** A neon grid: a floor and a ceiling receding to a glowing horizon, with light trails racing along it. Dark, the
- * one place the site leaves the white page, so the headline turns to the inverse ink above it. */
-function Grid() {
-  return (
-    <div className="mp-grid absolute inset-0">
-      <div className="mp-grid__glow" />
-      <div className="mp-grid__plane mp-grid__plane--ceiling" />
-      <div className="mp-grid__plane mp-grid__plane--floor" />
-      <span className="mp-trail mp-trail--a" />
-      <span className="mp-trail mp-trail--b" />
-      <span className="mp-trail mp-trail--c" />
-    </div>
-  );
 }
 
 function Logo({ still, strong }: { still: boolean; strong?: boolean }) {
@@ -206,14 +212,14 @@ export default function MultiplayerHero() {
   const m = t.multiplayer;
   const still = useStill();
   const bg = useHeroBg();
-  const dark = bg === "grid";
+  const dark = DARK.has(bg);
   const [[a, b], [c, d]] = m.lines as [[string, string], [string, string]];
   return (
     <div className="relative isolate flex mp-hero flex-col items-center justify-center gap-8 overflow-hidden px-4 text-center sm:px-6">
-      <div aria-hidden="true" className={bg === "grid" ? "pointer-events-none absolute inset-0 -z-10" : bg === "logo" ? "mp-backdrop pointer-events-none absolute inset-0 -z-10" : "mp-backdrop mp-backdrop--ring pointer-events-none absolute inset-0 -z-10"}>
-        {bg === "logo" ? <Logo still={still} strong /> : bg === "grid" ? <Grid /> : <Y2KBackdrop variant={Y2K_OF[bg]} className="absolute inset-0" />}
+      <div aria-hidden="true" className={RING.has(bg) ? "mp-backdrop mp-backdrop--ring pointer-events-none absolute inset-0 -z-10" : bg === "logo" ? "mp-backdrop pointer-events-none absolute inset-0 -z-10" : "pointer-events-none absolute inset-0 -z-10"}>
+        {GRIDS[bg] ? <NeonGrid {...GRIDS[bg]} /> : ORBS[bg] ? <Orb kind={ORBS[bg]} still={still} /> : Y2K_OF[bg] ? <Y2KBackdrop variant={Y2K_OF[bg]} className="absolute inset-0" /> : <Logo still={still} strong />}
       </div>
-      <div aria-hidden="true" className={dark ? "mp-scrim mp-scrim--ink pointer-events-none absolute inset-0 -z-10" : "mp-scrim pointer-events-none absolute inset-0 -z-10"} />
+      {!BARE.has(bg) && <div aria-hidden="true" className={dark ? "mp-scrim mp-scrim--ink pointer-events-none absolute inset-0 -z-10" : "mp-scrim pointer-events-none absolute inset-0 -z-10"} />}
       <Room dark={dark} />
       <You label={m.you} />
       <h1 id="hero-title" className={dark ? "mp-title text-fg-inverse" : "mp-title text-fg"}>
