@@ -106,11 +106,11 @@ function You({ label }: { label: string }) {
 // The backdrop behind the headline. NEXT_PUBLIC_HERO_BG sets the default and ?bg= overrides it, so every option
 // can be compared on one server. "logo" is the first landing's dithered pixel logo; the rest are the Y2K backdrops,
 // cut away in the middle so the headline always sits on the plain page.
-const HERO_BGS = ["logo", "liquid", "halftone", "orb", "mesh", "dots"] as const;
+const HERO_BGS = ["logo", "liquid", "grid", "halftone", "orb", "mesh", "dots"] as const;
 type HeroBg = (typeof HERO_BGS)[number];
 const isBg = (v: string | null | undefined): v is HeroBg => !!v && (HERO_BGS as readonly string[]).includes(v);
 const DEFAULT_BG: HeroBg = isBg(process.env.NEXT_PUBLIC_HERO_BG) ? process.env.NEXT_PUBLIC_HERO_BG : "liquid";
-const Y2K_OF: Record<Exclude<HeroBg, "logo">, Backdrop> = { liquid: "liquid", halftone: "dither", orb: "orb", mesh: "mesh", dots: "dots" };
+const Y2K_OF: Record<Exclude<HeroBg, "logo" | "grid">, Backdrop> = { liquid: "liquid", halftone: "dither", orb: "orb", mesh: "mesh", dots: "dots" };
 
 function useHeroBg() {
   const [bg, setBg] = useState<HeroBg>(DEFAULT_BG);
@@ -119,6 +119,21 @@ function useHeroBg() {
     if (isBg(v)) setBg(v);
   }, []);
   return bg;
+}
+
+/** A neon grid: a floor and a ceiling receding to a glowing horizon, with light trails racing along it. Dark, the
+ * one place the site leaves the white page, so the headline turns to the inverse ink above it. */
+function Grid() {
+  return (
+    <div className="mp-grid absolute inset-0">
+      <div className="mp-grid__glow" />
+      <div className="mp-grid__plane mp-grid__plane--ceiling" />
+      <div className="mp-grid__plane mp-grid__plane--floor" />
+      <span className="mp-trail mp-trail--a" />
+      <span className="mp-trail mp-trail--b" />
+      <span className="mp-trail mp-trail--c" />
+    </div>
+  );
 }
 
 function Logo({ still, strong }: { still: boolean; strong?: boolean }) {
@@ -141,7 +156,7 @@ function Logo({ still, strong }: { still: boolean; strong?: boolean }) {
 
 /** Pieces of a live room around the headline, filling the sides on wide screens: a teammate's message, the agent
  * at work, a write waiting for the host and who is in the room. Decoration only; the workspace below is the real demo. */
-function Room() {
+function Room({ dark }: { dark: boolean }) {
   const { t } = useI18n();
   const w = t.workspace;
   const float = (r: string, d: string) => ({ "--r": r, "--d": d }) as CSSProperties;
@@ -171,7 +186,7 @@ function Room() {
         </Card>
       </div>
       <div className="mp-float bottom-1/5 end-14 flex items-end gap-3" style={float("-2deg", "-4.5s")}>
-        <PixelPerson tone="ink" size={44} bob />
+        <PixelPerson tone={dark ? "grey" : "ink"} size={44} bob />
         <PixelPerson tone="lime" size={36} bob delay={0.5} />
         <Card variant="raised" className="gap-2 p-3">
           <p className="text-sm font-medium text-fg">{w.inRoom}</p>
@@ -191,16 +206,17 @@ export default function MultiplayerHero() {
   const m = t.multiplayer;
   const still = useStill();
   const bg = useHeroBg();
+  const dark = bg === "grid";
   const [[a, b], [c, d]] = m.lines as [[string, string], [string, string]];
   return (
     <div className="relative isolate flex mp-hero flex-col items-center justify-center gap-8 overflow-hidden px-4 text-center sm:px-6">
-      <div aria-hidden="true" className={bg === "logo" ? "mp-backdrop pointer-events-none absolute inset-0 -z-10" : "mp-backdrop mp-backdrop--ring pointer-events-none absolute inset-0 -z-10"}>
-        {bg === "logo" ? <Logo still={still} strong /> : <Y2KBackdrop variant={Y2K_OF[bg]} className="absolute inset-0" />}
+      <div aria-hidden="true" className={bg === "grid" ? "pointer-events-none absolute inset-0 -z-10" : bg === "logo" ? "mp-backdrop pointer-events-none absolute inset-0 -z-10" : "mp-backdrop mp-backdrop--ring pointer-events-none absolute inset-0 -z-10"}>
+        {bg === "logo" ? <Logo still={still} strong /> : bg === "grid" ? <Grid /> : <Y2KBackdrop variant={Y2K_OF[bg]} className="absolute inset-0" />}
       </div>
-      <div aria-hidden="true" className="mp-scrim pointer-events-none absolute inset-0 -z-10" />
-      <Room />
+      <div aria-hidden="true" className={dark ? "mp-scrim mp-scrim--ink pointer-events-none absolute inset-0 -z-10" : "mp-scrim pointer-events-none absolute inset-0 -z-10"} />
+      <Room dark={dark} />
       <You label={m.you} />
-      <h1 id="hero-title" className="mp-title text-fg">
+      <h1 id="hero-title" className={dark ? "mp-title text-fg-inverse" : "mp-title text-fg"}>
         <span className="sr-only">{m.sr}</span>
         <span aria-hidden="true" className="block">
           <span className="mp-line">
@@ -209,14 +225,14 @@ export default function MultiplayerHero() {
             <span className="mp-word">{b}</span>
           </span>
           <br />
-          <span className="mp-line text-fg-2" style={{ "--slot-delay": ".7s" } as CSSProperties}>
+          <span className={dark ? "mp-line opacity-75" : "mp-line text-fg-2"} style={{ "--slot-delay": ".7s" } as CSSProperties}>
             <span className="mp-word">{c}</span>
             <Slot set="people" tilt={6} delay={1300} />
             <span className="mp-word">{d}</span>
           </span>
         </span>
       </h1>
-      <p className="max-w-xl text-lg text-fg-2 text-pretty">
+      <p className={dark ? "max-w-xl text-lg text-fg-inverse opacity-80 text-pretty" : "max-w-xl text-lg text-fg-2 text-pretty"}>
         {m.lead.map(([text, marked]) =>
           marked ? (
             <mark key={text} className="rounded-sm bg-accent-wash px-1 font-medium text-fg box-decoration-clone">{text}</mark>
