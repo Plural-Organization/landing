@@ -2,10 +2,16 @@
 
 import { ImageDithering } from "@paper-design/shaders-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { Message } from "@/components/lime/ai/message";
+import { ToolCall } from "@/components/lime/ai/tool-call";
+import { Avatar, AvatarGroup } from "@/components/lime/ui/avatar";
 import { buttonVariants } from "@/components/lime/ui/button";
+import { Card } from "@/components/lime/ui/card";
+import { Status } from "@/components/lime/ui/status";
 import { useI18n } from "@/i18n/context";
 import { DOWNLOAD, WEB } from "./links";
-import { VIOLET } from "./Y2K";
+import { PixelPerson } from "./Pixel";
+import { type Backdrop, VIOLET, Y2KBackdrop } from "./Y2K";
 
 const CLEAR = `${VIOLET.wash}00`;
 
@@ -97,29 +103,102 @@ function You({ label }: { label: string }) {
   );
 }
 
+// The backdrop behind the headline. NEXT_PUBLIC_HERO_BG sets the default and ?bg= overrides it, so every option
+// can be compared on one server. "logo" is the first landing's dithered pixel logo; the rest are the Y2K backdrops,
+// cut away in the middle so the headline always sits on the plain page.
+const HERO_BGS = ["logo", "liquid", "halftone", "orb", "mesh", "dots"] as const;
+type HeroBg = (typeof HERO_BGS)[number];
+const isBg = (v: string | null | undefined): v is HeroBg => !!v && (HERO_BGS as readonly string[]).includes(v);
+const DEFAULT_BG: HeroBg = isBg(process.env.NEXT_PUBLIC_HERO_BG) ? process.env.NEXT_PUBLIC_HERO_BG : "liquid";
+const Y2K_OF: Record<Exclude<HeroBg, "logo">, Backdrop> = { liquid: "liquid", halftone: "dither", orb: "orb", mesh: "mesh", dots: "dots" };
+
+function useHeroBg() {
+  const [bg, setBg] = useState<HeroBg>(DEFAULT_BG);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("bg");
+    if (isBg(v)) setBg(v);
+  }, []);
+  return bg;
+}
+
+function Logo({ still, strong }: { still: boolean; strong?: boolean }) {
+  return (
+    <ImageDithering
+      image="/hero/logo-soft.png"
+      type="4x4"
+      size={3}
+      colorSteps={2}
+      colorBack={CLEAR}
+      colorFront={strong ? VIOLET.deep : VIOLET.base}
+      colorHighlight={VIOLET.light}
+      fit="contain"
+      scale={0.95}
+      speed={still ? 0 : undefined}
+      className={strong ? "absolute inset-0 size-full opacity-60" : "absolute inset-0 size-full opacity-30"}
+    />
+  );
+}
+
+/** Pieces of a live room around the headline, filling the sides on wide screens: a teammate's message, the agent
+ * at work, a write waiting for the host and who is in the room. Decoration only; the workspace below is the real demo. */
+function Room() {
+  const { t } = useI18n();
+  const w = t.workspace;
+  const float = (r: string, d: string) => ({ "--r": r, "--d": d }) as CSSProperties;
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden xl:block">
+      <div className="mp-float start-12 top-10 w-64" style={float("-3deg", "0s")}>
+        <Card variant="raised" className="gap-2 p-3">
+          <div className="flex items-center gap-2">
+            <Avatar name="Aigerim Sadykova" size="sm" />
+            <span className="text-sm font-medium text-fg">Aigerim</span>
+          </div>
+          <Message from="user">{t.scenes.inbox.ask}</Message>
+        </Card>
+      </div>
+      <div className="mp-float end-12 top-14 w-80" style={float("2.5deg", "-1.5s")}>
+        <Card variant="raised" className="gap-2 p-3">
+          <Status status="running" label={w.working} />
+          <ToolCall status="done" label={w.room.read} detail={w.room.readDetail} />
+          <ToolCall status="done" label={w.room.ran} detail={w.room.ranDetail} />
+        </Card>
+      </div>
+      <div className="mp-float bottom-1/6 start-16 w-64" style={float("2deg", "-3s")}>
+        <Card variant="raised" className="gap-2 p-3">
+          <p className="text-sm font-medium text-fg">{w.write}</p>
+          <p className="font-mono text-xs text-fg-2">+12 −3 · 1 file</p>
+          <Status status="running" label={w.pending} />
+        </Card>
+      </div>
+      <div className="mp-float bottom-1/5 end-14 flex items-end gap-3" style={float("-2deg", "-4.5s")}>
+        <PixelPerson tone="ink" size={44} bob />
+        <PixelPerson tone="lime" size={36} bob delay={0.5} />
+        <Card variant="raised" className="gap-2 p-3">
+          <p className="text-sm font-medium text-fg">{w.inRoom}</p>
+          <AvatarGroup>
+            <Avatar name="Aigerim Sadykova" size="sm" />
+            <Avatar name="Bek Omarov" size="sm" />
+            <Avatar name="Dana Li" size="sm" />
+          </AvatarGroup>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 export default function MultiplayerHero() {
   const { t } = useI18n();
   const m = t.multiplayer;
   const still = useStill();
+  const bg = useHeroBg();
   const [[a, b], [c, d]] = m.lines as [[string, string], [string, string]];
   return (
     <div className="relative isolate flex mp-hero flex-col items-center justify-center gap-8 overflow-hidden px-4 text-center sm:px-6">
-      <div aria-hidden="true" className="mp-backdrop pointer-events-none absolute inset-0 -z-10">
-        <ImageDithering
-          image="/hero/logo-soft.png"
-          type="4x4"
-          size={3}
-          colorSteps={2}
-          colorBack={CLEAR}
-          colorFront={VIOLET.base}
-          colorHighlight={VIOLET.light}
-          fit="contain"
-          scale={0.95}
-          speed={still ? 0 : undefined}
-          className="absolute inset-0 size-full opacity-30"
-        />
+      <div aria-hidden="true" className={bg === "logo" ? "mp-backdrop pointer-events-none absolute inset-0 -z-10" : "mp-backdrop mp-backdrop--ring pointer-events-none absolute inset-0 -z-10"}>
+        {bg === "logo" ? <Logo still={still} strong /> : <Y2KBackdrop variant={Y2K_OF[bg]} className="absolute inset-0" />}
       </div>
       <div aria-hidden="true" className="mp-scrim pointer-events-none absolute inset-0 -z-10" />
+      <Room />
       <You label={m.you} />
       <h1 id="hero-title" className="mp-title text-fg">
         <span className="sr-only">{m.sr}</span>

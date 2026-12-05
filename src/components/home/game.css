@@ -11,6 +11,8 @@
    tiles scale with the type; colours are Lime tokens. */
 .lime .mp-hero { padding-block: 4rem 3rem; }
 @media (min-width: 640px) { .lime .mp-hero { min-height: calc(100dvh - 4rem); } }
+/* With the room pieces around it (xl and up) the hero needs room for them above and below the copy. */
+@media (min-width: 1280px) { .lime .mp-hero { min-height: max(calc(100dvh - 4rem), 46rem); } }
 .lime .mp-title { font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; }
 .lime .mp-line { text-wrap: balance; }
 @media (min-width: 640px) { .lime .mp-line { white-space: nowrap; } }
@@ -28,6 +30,9 @@
 .lime .mp-cursor i { margin: .3em 0 0 -.06em; padding: .1em .42em .13em; border-radius: 999px; background: var(--c); color: var(--page); font: 600 .19em/1.2 var(--font-mono, ui-monospace, monospace); font-style: normal; letter-spacing: 0; }
 .lime .mp-scrim { background: radial-gradient(46% 34% at 50% 50%, var(--page) 35%, transparent 100%); }
 .lime .mp-backdrop { mask-image: linear-gradient(to bottom, black 60%, transparent 100%); }
+/* The Y2K backdrops frame the headline: full at the edges, gone in the middle and fading out at the bottom. */
+.lime .mp-backdrop--ring { mask-image: radial-gradient(90% 38% at 50% 42%, transparent 60%, black 100%), linear-gradient(to bottom, black 70%, transparent 100%); mask-composite: intersect; }
+@media (min-width: 640px) { .lime .mp-backdrop--ring { mask-image: radial-gradient(50% 46% at 50% 48%, transparent 45%, black 100%), linear-gradient(to bottom, black 70%, transparent 100%); } }
 .lime .mp-you { position: absolute; top: 0; left: 0; z-index: 20; pointer-events: none; transform: translate(var(--x, 0), var(--y, 0)); border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: .2rem .6rem; font: 600 .7rem/1.2 var(--font-mono, ui-monospace, monospace); opacity: 0; transition: opacity .2s; box-shadow: 0 6px 14px -6px rgb(81 31 162 / .5); }
 .lime .mp-you[data-on="true"] { opacity: 1; }
 @keyframes mp-open-before { from { transform: translateX(.36em); } }
@@ -37,3 +42,7 @@
   .lime .mp-line > .mp-word, .lime .mp-slot__tile { animation: none; }
   .lime .mp-slot__layer, .lime .mp-you { transition: none; }
 }
+/* The room pieces around the multiplayer headline drift a little, each on its own beat. */
+.lime .mp-float { position: absolute; rotate: var(--r, 0deg); animation: mp-float 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes mp-float { 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .lime .mp-float { animation: none; } }
