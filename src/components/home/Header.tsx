@@ -56,7 +56,9 @@ function PromoBar({ left }: { left: number }) {
 export default function Header({ promo = true }: { promo?: boolean }) {
   const left = useTimeLeft();
   const live = PROMO.on && left !== null && left > 0;
-  const onPricing = usePathname() === "/pricing";
+  const path = usePathname();
+  const onPricing = path === "/pricing";
+  const onUpdates = path === "/updates";
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -83,7 +85,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
             {live && <Badge variant="accent">−{PROMO.proOff}%</Badge>}
           </a>
           <a href={DOCS} className={buttonVariants({ variant: "ghost", size: "sm" })}>Docs</a>
-          <a href={UPDATES} className={buttonVariants({ variant: "ghost", size: "sm" })}>Updates</a>
+          <a href={UPDATES} aria-current={onUpdates ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onUpdates && "bg-surface-2 text-fg")}>Updates</a>
         </nav>
 
         <div className="ms-auto flex items-center gap-2">
@@ -108,7 +110,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
               <DropdownMenuItem render={<a href="/#agents" />}>Agents</DropdownMenuItem>
               <DropdownMenuItem render={<a href="/pricing" aria-current={onPricing ? "page" : undefined} />}>Pricing</DropdownMenuItem>
               <DropdownMenuItem render={<a href={DOCS} />}>Docs</DropdownMenuItem>
-              <DropdownMenuItem render={<a href={UPDATES} />}>Updates</DropdownMenuItem>
+              <DropdownMenuItem render={<a href={UPDATES} aria-current={onUpdates ? "page" : undefined} />}>Updates</DropdownMenuItem>
               <DropdownMenuItem render={<a href={REPO} />}>GitHub</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
