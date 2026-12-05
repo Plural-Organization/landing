@@ -1,7 +1,11 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { WEB_CLIENT } from "../data/site";
 import HeroSlot from "../islands/HeroSlot";
-import ButtonLink from "./ButtonLink";
+import { buttonClass } from "./ButtonLink";
+import CtaLink from "../islands/CtaLink";
+import { DownloadButton, OtherChipLink } from "../islands/DesktopDownload";
+import FirstOpen from "./FirstOpen";
+import InstallCommand from "./InstallCommand";
 import DitherLogo from "../islands/DitherLogo";
 import YouCursor from "../islands/YouCursor";
 import HeroParallax from "../islands/HeroParallax";
@@ -37,12 +41,29 @@ export default function Hero() {
           Your agent&apos;s context <mark className="hero-mark">lives with one person</mark>. Plural puts the team in{" "}
           <mark className="hero-mark">the same session</mark>, so nobody re-explains anything.
         </p>
-        <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href="#install" size="lg" className="h-12 w-full px-7 text-base sm:w-auto">Install plural</ButtonLink>
-          <ButtonLink href={WEB_CLIENT} variant="tertiary" size="lg" className="h-12 w-full px-7 text-base sm:w-auto">
-            Join from browser
+        {/* On a Mac the desktop app leads. Elsewhere it is macOS-only for now, so the terminal and the browser lead. */}
+        <div className="os-mac mt-10 flex w-full flex-col items-center gap-4 sm:w-auto">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <DownloadButton location="hero" className="h-12 w-full px-7 text-base sm:w-auto" />
+            <CtaLink href={WEB_CLIENT} cta="open_web" location="hero" className={`${buttonClass("tertiary", "lg")} h-12 w-full px-7 text-base sm:w-auto`}>
+              Open the web client
+              <ArrowRight size={17} />
+            </CtaLink>
+          </div>
+          <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm">
+            <OtherChipLink location="hero" className="aside-link" />
+            <a href="#install" className="aside-link">For the terminal</a>
+          </p>
+          <FirstOpen />
+        </div>
+        <div className="os-other mt-10 flex w-full max-w-xl flex-col items-center gap-3">
+          <p className="text-sm text-muted">For the terminal</p>
+          <InstallCommand location="hero" className="text-left" />
+          <CtaLink href={WEB_CLIENT} cta="open_web" location="hero" className={`${buttonClass("tertiary", "lg")} h-12 w-full px-7 text-base sm:w-auto`}>
+            Open the web client
             <ArrowRight size={17} />
-          </ButtonLink>
+          </CtaLink>
+          <p className="mt-1 text-sm text-muted">Plural Code, the desktop app, is macOS for now.</p>
         </div>
       </div>
       <Providers />

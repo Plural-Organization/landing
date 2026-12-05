@@ -419,3 +419,12 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 @keyframes pixel-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .pixel-bob { animation: pixel-bob 2.4s steps(4, end) infinite; }
 @media (prefers-reduced-motion: reduce) { .pixel-bob { animation: none; } }
+
+/* Which download options lead. An inline script in the layout sets data-os on <html> before the first paint, so a
+   visitor on Windows, Linux or a phone never sees the Mac download flash first. Without it, the Mac layout shows. */
+html[data-os="other"] .os-mac { display: none !important; }
+html:not([data-os="other"]) .os-other { display: none !important; }
+
+/* Quiet text links beside a call to action ("Intel Mac?", "For the terminal"). */
+.aside-link { color: var(--muted); text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--muted) 40%, transparent); text-underline-offset: 4px; transition: color .15s; }
+.aside-link:hover { color: var(--foreground); }

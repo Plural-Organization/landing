@@ -1,7 +1,10 @@
 import { ArrowRight, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import { STEPS } from "../data/content";
 import { REPO, WEB_CLIENT } from "../data/site";
-import ButtonLink from "./ButtonLink";
+import CtaLink from "../islands/CtaLink";
+import { DownloadButton, OtherChipLink } from "../islands/DesktopDownload";
+import { buttonClass } from "./ButtonLink";
+import FirstOpen from "./FirstOpen";
 import InstallCommand from "./InstallCommand";
 
 export default function Install() {
@@ -16,17 +19,24 @@ export default function Install() {
             <span className="tone-2">a room.</span>
           </h2>
           <p className="mt-5 max-w-md text-lg text-muted text-pretty">Free and open source. Runs on your machine, with the login you already have.</p>
-          <InstallCommand className="mt-10" />
+          <div className="os-mac mt-10 flex w-full flex-col items-center gap-4">
+            <DownloadButton location="install" className="h-12 w-full px-7 text-base sm:w-auto" />
+            <p className="text-sm"><OtherChipLink location="install" className="aside-link" /></p>
+            <FirstOpen />
+            <p className="mt-6 text-sm text-muted">For the terminal</p>
+          </div>
+          <InstallCommand location="install" className="mt-3 text-left [html[data-os=other]_&]:mt-10" />
           <div className="mt-3 flex w-full max-w-xl flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
-            <ButtonLink href={WEB_CLIENT} variant="tertiary" className="h-12 w-full px-7 text-base sm:w-auto">
-              Join from browser
+            <CtaLink href={WEB_CLIENT} cta="open_web" location="install" className={`${buttonClass("tertiary")} h-12 w-full px-7 text-base sm:w-auto`}>
+              Open the web client
               <ArrowRight size={16} />
-            </ButtonLink>
-            <ButtonLink href={REPO} variant="ghost" className="h-12 w-full px-7 text-base sm:w-auto">
+            </CtaLink>
+            <CtaLink href={REPO} cta="github" location="install" className={`${buttonClass("ghost")} h-12 w-full px-7 text-base sm:w-auto`}>
               <GithubLogo size={17} weight="fill" />
               Source on GitHub
-            </ButtonLink>
+            </CtaLink>
           </div>
+          <p className="os-other mt-4 text-sm text-muted">Plural Code, the desktop app, is macOS for now.</p>
         </div>
         <ol className="mx-auto mt-12 grid max-w-4xl gap-6 border-t border-border pt-10 text-left sm:mt-16 sm:gap-8 sm:border-0 sm:pt-0 sm:grid-cols-3">
           {STEPS.map((s, i) => (

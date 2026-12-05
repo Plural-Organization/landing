@@ -6,6 +6,13 @@ import ButtonLink from "../components/ButtonLink";
 import LogoMark from "../components/LogoMark";
 import NavShade from "./NavShade";
 import { LINKS, REPO } from "../data/site";
+import { track, type CtaLocation } from "../lib/analytics";
+
+// The GitHub and Docs links are calls to action; the section links are not.
+function trackCta(href: string, location: CtaLocation) {
+  if (href === REPO) track("cta_clicked", { cta: "github", location });
+  else if (href === LINKS.docs) track("cta_clicked", { cta: "docs", location });
+}
 
 // Sections of the home page; another page passes `base="/"` so they lead back to it.
 const sections = [
@@ -54,13 +61,13 @@ export default function Nav({ base = "" }: { base?: string }) {
           </a>
           <nav aria-label="Main" data-nav-clear className="hidden items-center gap-1 md:flex">
             {items.map((item) => (
-              <a key={item.href} href={item.href} className="rounded-full px-3.5 py-2 text-[15px] text-muted no-underline transition-colors hover:text-foreground">
+              <a key={item.href} href={item.href} onClick={() => trackCta(item.href, "header")} className="rounded-full px-3.5 py-2 text-[15px] text-muted no-underline transition-colors hover:text-foreground">
                 {item.label}
               </a>
             ))}
           </nav>
           <div data-nav-clear className="ml-auto flex items-center gap-2 justify-self-end">
-            <ButtonLink href={REPO} target="_blank" rel="noopener" variant="ghost" className="hidden sm:inline-flex">
+            <ButtonLink href={REPO} target="_blank" rel="noopener" onClick={() => trackCta(REPO, "header")} variant="ghost" className="hidden sm:inline-flex">
               <GithubLogo size={18} />
               GitHub
             </ButtonLink>
@@ -80,7 +87,7 @@ export default function Nav({ base = "" }: { base?: string }) {
         {open && (
           <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-3 top-[calc(100%+0.25rem)] rounded-3xl border border-border bg-surface p-2 shadow-[0_24px_48px_-20px_rgb(0_0_0/0.8)] md:hidden">
             {[...items, { href: REPO, label: "GitHub" }].map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3.5 text-[17px] text-foreground no-underline active:bg-surface-secondary">
+              <a key={item.href} href={item.href} onClick={() => { trackCta(item.href, "menu"); setOpen(false); }} className="block rounded-2xl px-4 py-3.5 text-[17px] text-foreground no-underline active:bg-surface-secondary">
                 {item.label}
               </a>
             ))}
