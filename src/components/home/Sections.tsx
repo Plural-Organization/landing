@@ -3,11 +3,11 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import LogoMark from "@/components/LogoMark";
-import { ArrowRight, Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
+import { Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/lime/ui/accordion";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { CopyButton } from "@/components/lime/ui/copy-button";
-import { List, ListIcon, ListItem } from "@/components/lime/ui/list";
+import { List, ListItem } from "@/components/lime/ui/list";
 import { Message } from "@/components/lime/ai/message";
 import { ToolCall } from "@/components/lime/ai/tool-call";
 import { Avatar } from "@/components/lime/ui/avatar";
@@ -18,6 +18,7 @@ import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
+import { cn } from "@/lib/lime/utils";
 import { Words } from "./Ambient";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
@@ -93,18 +94,25 @@ const MODELS = [
 
 export function Agents() {
   const { t } = useI18n();
+  const chips = [{ name: t.agents.plural, logo: "" }, ...MODELS];
+  // Each row holds the list twice so it is always wider than the screen; the second row is the seamless copy.
+  const row = (copy: boolean) => (
+    <ul aria-hidden={copy || undefined} className="marquee__row">
+      {[0, 1].flatMap((n) => chips.map((m) => (
+        <li key={`${n}-${m.name}`} aria-hidden={n === 1 || undefined} className="flex shrink-0 items-center gap-2 rounded-control border border-line bg-page px-4 py-2 text-base font-medium text-fg shadow-card">
+          {m.logo ? <img src={m.logo} alt="" width={20} height={20} className="size-5" /> : <LogoMark size={20} />}
+          {m.name}
+        </li>
+      )))}
+    </ul>
+  );
   return (
-    <section id="agents" aria-labelledby="agents-title" className={`${wrap} scroll-mt-20 py-16`}>
-      <h2 id="agents-title" className="text-center text-lg font-semibold text-fg"><Words text={t.agents.title} /></h2>
-      <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-        <li className="flex items-center gap-2 text-base font-medium text-fg-2"><LogoMark size={20} />{t.agents.plural}</li>
-        {MODELS.map((m) => (
-          <li key={m.name} className="rise flex items-center gap-2 text-base font-medium text-fg-2">
-            <img src={m.logo} alt="" width={20} height={20} className="size-5" />
-            {m.name}
-          </li>
-        ))}
-      </ul>
+    <section id="agents" aria-labelledby="agents-title" className="scroll-mt-20 py-16">
+      <h2 id="agents-title" className={`${wrap} text-center text-lg font-semibold text-fg`}><Words text={t.agents.title} /></h2>
+      <div className="marquee mt-8">
+        {row(false)}
+        {row(true)}
+      </div>
     </section>
   );
 }
@@ -163,6 +171,16 @@ export function ApproveScene() {
 const SCENES = [<RoomsScene key="rooms" />, <InboxScene key="inbox" />, <PullScene key="pull" />, <ApproveScene key="approve" />];
 const SURFACE_ICONS = [Laptop, Earth, Terminal, Mobile];
 
+// The feature bento: two wide cards and two narrow ones, crossing over between the rows. The last one, approvals,
+// is the ink card: it is the one promise about safety.
+const CARD = [
+  "spot feat feat--dots border-line bg-surface text-fg lg:col-span-4 lg:flex-row lg:items-center",
+  "spot feat border-line bg-page text-fg lg:col-span-2",
+  "spot feat border-line bg-page text-fg lg:col-span-2",
+  "spot feat feat--ink border-transparent bg-ink text-fg-inverse lg:col-span-4 lg:flex-row lg:items-center",
+];
+const COPY = ["lg:w-2/5", "", "", "lg:w-2/5"];
+const MUTED = ["text-fg-2", "text-fg-2", "text-fg-2", "opacity-75"];
 
 export function Features() {
   const { t } = useI18n();
@@ -171,28 +189,37 @@ export function Features() {
       <Heading id="features-title" title={t.features.title}>
         {t.features.text}
       </Heading>
-      <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
         {t.features.items.map((f, k) => (
-          <article key={f.title} className="rise flex min-w-0 flex-col gap-4">
-            <div aria-hidden="true" className="flex min-h-72 min-w-0 flex-col justify-center gap-2 rounded-panel border border-line bg-page p-4 sm:p-6">{SCENES[k]}</div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-lg font-semibold text-fg">{f.title}</h3>
-              <p className="text-base text-fg-2 text-pretty">{f.text}</p>
+          <article key={f.title} className={cn("rise relative isolate flex min-w-0 flex-col gap-6 overflow-hidden rounded-sheet border p-6 sm:p-8", CARD[k])}>
+            <div className={cn("flex flex-col gap-2", COPY[k])}>
+              <span className={cn("font-mono text-sm", MUTED[k])}>0{k + 1}</span>
+              <h3 className="text-xl font-semibold tracking-tight text-balance">{f.title}</h3>
+              <p className={cn("text-base text-pretty", MUTED[k])}>{f.text}</p>
             </div>
+            <div aria-hidden="true" className="feat__scene mt-auto flex min-w-0 flex-1 flex-col justify-center gap-2 rounded-panel border border-line bg-page p-4 text-fg shadow-menu lg:mt-0">{SCENES[k]}</div>
           </article>
         ))}
       </div>
 
-      <div id="surfaces" className="rise mt-16 grid scroll-mt-20 items-start gap-8 rounded-sheet bg-surface p-6 sm:p-8 md:grid-cols-2">
+      <div id="surfaces" className="rise mt-6 grid scroll-mt-20 gap-6 rounded-sheet border border-line bg-surface p-6 sm:p-8 lg:grid-cols-3">
         <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-semibold text-fg">{t.features.surfacesTitle}</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-fg">{t.features.surfacesTitle}</h3>
           <p className="text-base text-fg-2 text-pretty">{t.features.surfacesText}</p>
         </div>
-        <List variant="grouped">
-          {t.features.surfaces.map((s, k) => (
-            <ListItem key={s.title} leading={<ListIcon icon={SURFACE_ICONS[k]!} />} title={s.title} description={s.text} />
+        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+          {t.features.surfaces.map((x, k) => (
+            <li key={x.title} className="surf flex items-center gap-4 rounded-panel bg-page p-4 shadow-card">
+              <span className="grid size-11 shrink-0 place-items-center rounded-field bg-accent-wash text-accent-line">
+                <Icon icon={SURFACE_ICONS[k]!} size={20} />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-base font-semibold text-fg">{x.title}</span>
+                <span className="text-sm text-fg-2">{x.text}</span>
+              </span>
+            </li>
           ))}
-        </List>
+        </ul>
       </div>
     </section>
   );
@@ -206,19 +233,26 @@ export function HowItWorks() {
       <Heading id="how-title" title={t.how.title}>
         {t.how.text}
       </Heading>
-      <ol className="mt-12 grid gap-8 md:grid-cols-3">
+      <ol className="how relative mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
         {t.how.steps.map((s, k) => (
-          <li key={s.title} className="rise flex flex-col gap-2">
-            <h3 className="text-lg font-semibold text-fg">
-              <span className="text-fg-3">{k + 1}.</span> {s.title}
-            </h3>
+          <li key={s.title} className="rise flex flex-col gap-3">
+            <span className="how__num">{k + 1}</span>
+            <h3 className="mt-2 text-lg font-semibold text-fg">{s.title}</h3>
             <p className="text-base text-fg-2 text-pretty">{s.text}</p>
           </li>
         ))}
       </ol>
-      <div className="rise mx-auto mt-12 flex max-w-3xl items-center gap-2 rounded-field bg-surface py-2 ps-4 pe-2">
-        <code className="min-w-0 flex-1 truncate font-mono text-sm text-fg">{INSTALL}</code>
-        <CopyButton value={INSTALL} label={t.how.copy} size="sm" />
+      <div className="term rise mx-auto mt-14 max-w-3xl overflow-hidden rounded-panel bg-ink text-fg-inverse shadow-overlay">
+        <div aria-hidden="true" className="term__bar flex items-center gap-2 px-4 py-3">
+          <span className="term__dot" /><span className="term__dot" /><span className="term__dot" />
+          <span className="ms-auto font-mono text-xs opacity-60">zsh</span>
+        </div>
+        <div className="flex items-center gap-3 py-3 ps-4 pe-3">
+          <code className="min-w-0 flex-1 truncate font-mono text-sm">
+            <span aria-hidden="true" className="term__prompt">$ </span>{INSTALL}<span aria-hidden="true" className="term__caret" />
+          </code>
+          <CopyButton value={INSTALL} label={t.how.copy} variant="secondary" size="sm" />
+        </div>
       </div>
     </section>
   );
@@ -234,6 +268,12 @@ export function Faq() {
           <p className="text-base text-fg-2">
             {t.faq.more} <a href={DOCS} className="text-fg underline underline-offset-4">{t.faq.docs}</a>.
           </p>
+          <div aria-hidden="true" className="mt-8 hidden items-end gap-3 md:flex">
+            <PixelPerson tone="ink" size={52} bob />
+            <span className="bubble mb-14">?</span>
+            <PixelPerson tone="lime" size={40} bob delay={0.4} />
+            <span className="bubble bubble--ink mb-10">!</span>
+          </div>
         </div>
         <Accordion>
           {t.faq.items.map((f) => (

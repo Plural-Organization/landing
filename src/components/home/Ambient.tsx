@@ -48,6 +48,12 @@ export function Ambient() {
     const move = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".spot");
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--sx", `${mx - r.left}px`);
+        card.style.setProperty("--sy", `${my - r.top}px`);
+      }
       el.dataset.on = "true";
       const x = Math.floor(mx / CELL) * CELL, y = Math.floor(my / CELL) * CELL;
       if (x !== px || y !== py) {
