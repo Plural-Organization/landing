@@ -76,7 +76,7 @@ export default function PricingPage() {
   }, []);
 
   return (
-    <div className="lime min-h-dvh bg-page text-fg" data-theme="dark">
+    <div className="min-h-dvh">
       <Header promo={false} />
       <main>
         <Banner left={left} />
