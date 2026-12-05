@@ -10,6 +10,7 @@ import { COMPARE, FAQ, PLANS } from "@/v2/content";
 import Countdown, { useTimeLeft } from "./Countdown";
 import Header from "./Header";
 import { PixelPerson, Sparkle } from "./Pixel";
+import { Y2KBackdrop } from "./Y2K";
 import { BillingToggle, CrewCounter, PlanCards, useLive } from "./plans";
 import { PROMO } from "./promo";
 import { Footer } from "./Sections";
@@ -28,6 +29,7 @@ function Banner({ left }: { left: number | null }) {
   return (
     <section aria-label={live ? `${PROMO.name} offer` : "Plans"} className="px-2 pt-2 sm:px-4">
       <div className="relative isolate overflow-hidden rounded-sheet border border-line bg-surface">
+        <Y2KBackdrop className="absolute inset-0 -z-10" />
         <div aria-hidden="true" className="pointer-events-none absolute start-6 bottom-6 hidden items-end gap-2 lg:flex">
           <PixelPerson tone="lime" size={56} bob />
           <PixelPerson tone="ink" size={44} bob delay={0.5} />
@@ -39,6 +41,7 @@ function Banner({ left }: { left: number | null }) {
           <PixelPerson tone="grey" size={38} bob delay={0.8} />
         </div>
         <div className="flex flex-col items-center gap-5 px-4 py-14 text-center sm:py-20">
+          <div className="flex flex-col items-center gap-5 rounded-sheet bg-page px-6 py-8 shadow-card sm:px-10">
           {live ? (
             <>
               <Countdown ms={left} />
@@ -55,6 +58,7 @@ function Banner({ left }: { left: number | null }) {
               <p className="text-lg text-fg-2">Then $20 a month for each person who prompts agents.</p>
             </>
           )}
+          </div>
         </div>
       </div>
     </section>
