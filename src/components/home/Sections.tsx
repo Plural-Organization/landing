@@ -13,6 +13,7 @@ import { ToolCall } from "@/components/lime/ai/tool-call";
 import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
+import MultiplayerHero from "./Multiplayer";
 import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB } from "./links";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
@@ -30,6 +31,9 @@ function Heading({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+// Which hero leads the page: the Lime one by default, or the first landing's "Multiplayer for coding agents."
+const HERO = process.env.NEXT_PUBLIC_HERO;
+
 export function Hero() {
   const { t } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
@@ -40,8 +44,8 @@ export function Hero() {
   const right = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["120px", "-80px"]);
   const win = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["30px", "-30px"]);
   return (
-    <section id="top" aria-labelledby="hero-title" className="scroll-mt-16 pt-12 sm:pt-16">
-      <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
+    <section id="top" aria-labelledby="hero-title" className={HERO === "multiplayer" ? "scroll-mt-16" : "scroll-mt-16 pt-12 sm:pt-16"}>
+      {HERO === "multiplayer" ? <MultiplayerHero /> : <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
         <h1 id="hero-title" className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance">
           {t.hero.title}
         </h1>
@@ -52,7 +56,7 @@ export function Hero() {
           <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
           <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
-      </div>
+      </div>}
       <div id="workspace" className={`${wrap} mt-12 scroll-mt-20`}>
         <div ref={stage} className="relative isolate overflow-hidden rounded-sheet border border-line px-3 pt-16 pb-3 sm:px-10 sm:pt-24 sm:pb-10">
           <motion.div aria-hidden="true" style={{ "--py": land } as never} className="absolute -inset-y-16 inset-x-0 -z-10 translate-y-(--py)">

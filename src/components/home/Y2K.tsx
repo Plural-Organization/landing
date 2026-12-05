@@ -33,7 +33,7 @@ export type Backdrop = "liquid" | "chrome" | "mesh" | "orb" | "dither" | "dots";
 // The desktop app's Violet accent (plural-code src/state/appearance.ts), so the site and the app share one
 // colour: the light-mode step, a deeper and a lighter step on the same hue, and a pale wash.
 // In hex because the shaders read only hex and rgb: oklch(0.4 0.19 293), (0.52 0.22 293), (0.62 0.2 293), (0.9 0.05 293).
-const VIOLET = { deep: "#511fa2", base: "#743ed8", light: "#8e66f1", wash: "#dfd9fd" };
+export const VIOLET = { deep: "#511fa2", base: "#743ed8", light: "#8e66f1", wash: "#dfd9fd" };
 
 // NEXT_PUBLIC_BACKDROP picks the default, so several dev servers can each show one option side by side.
 const DEFAULT = (process.env.NEXT_PUBLIC_BACKDROP as Backdrop | undefined) ?? "liquid";

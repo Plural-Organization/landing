@@ -60,6 +60,12 @@ export const en = {
     download: "Download for Mac",
     browser: "Open in browser",
   },
+  multiplayer: {
+    sr: "Multiplayer for coding agents.",
+    lines: [["Multiplayer", "for"], ["coding", "agents."]] as [string, string][],
+    lead: [["Your agent's context ", false], ["lives with one person", true], [". Plural puts the team in ", false], ["the same session", true], [", so nobody re-explains anything.", false]] as [string, boolean][],
+    you: "you · guest",
+  },
   agents: { title: "Runs the agents your team already uses", plural: "Plural agent" },
   scenes: {
     shared: "Shared",
