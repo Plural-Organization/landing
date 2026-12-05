@@ -91,7 +91,12 @@ export default function Header({ promo = true }: { promo?: boolean }) {
   const agents = t.nav.agentItems.map((item, k) => ({ ...item, href: href(AGENT_HREFS[k]!) }));
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 4);
+    // Only crosses the threshold matter; scrolling further down does not touch React.
+    let was: boolean | null = null;
+    const on = () => {
+      const now = window.scrollY > 4;
+      if (now !== was) { was = now; setScrolled(now); }
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);

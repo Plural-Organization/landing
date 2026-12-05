@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import LogoMark from "@/components/LogoMark";
 import { Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
@@ -39,12 +39,11 @@ const HERO = process.env.NEXT_PUBLIC_HERO;
 export function Hero() {
   const { t } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
-  const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
-  const land = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["-60px", "60px"]);
-  const left = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["80px", "-120px"]);
-  const right = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["120px", "-80px"]);
-  const win = useTransform(scrollYProgress, [0, 1], still ? ["0px", "0px"] : ["30px", "-30px"]);
+  const land = useTransform(scrollYProgress, [0, 1], ["-60px", "60px"]);
+  const left = useTransform(scrollYProgress, [0, 1], ["80px", "-120px"]);
+  const right = useTransform(scrollYProgress, [0, 1], ["120px", "-80px"]);
+  const win = useTransform(scrollYProgress, [0, 1], ["30px", "-30px"]);
   return (
     <section id="top" aria-labelledby="hero-title" className={HERO === "multiplayer" ? "scroll-mt-16" : "scroll-mt-16 pt-12 sm:pt-16"}>
       {HERO === "multiplayer" ? <MultiplayerHero /> : <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
@@ -61,20 +60,20 @@ export function Hero() {
       </div>}
       <div id="workspace" className={`${wrap} lead-in mt-12 scroll-mt-20`} style={{ "--d": ".65s" } as React.CSSProperties}>
         <div ref={stage} className="relative isolate overflow-hidden rounded-sheet border border-line px-3 pt-16 pb-3 sm:px-10 sm:pt-24 sm:pb-10">
-          <motion.div aria-hidden="true" style={{ "--py": land } as never} className="absolute -inset-y-16 inset-x-0 -z-10 translate-y-(--py)">
+          <motion.div aria-hidden="true" style={{ "--py": land } as never} className="plx translate-y-(--py) absolute -inset-y-16 inset-x-0 -z-10">
             <Dither />
           </motion.div>
-          <motion.div aria-hidden="true" style={{ "--py": left } as never} className="pointer-events-none absolute start-6 top-6 hidden translate-y-(--py) items-end gap-2 md:flex">
+          <motion.div aria-hidden="true" style={{ "--py": left } as never} className="plx translate-y-(--py) pointer-events-none absolute start-6 top-6 hidden items-end gap-2 md:flex">
             <PixelPerson tone="ink" size={52} bob />
             <PixelPerson tone="lime" size={40} bob delay={0.6} />
             <Sparkle className="mb-12" tone="ink" />
           </motion.div>
-          <motion.div aria-hidden="true" style={{ "--py": right } as never} className="pointer-events-none absolute end-6 top-6 hidden translate-y-(--py) items-end gap-2 md:flex">
+          <motion.div aria-hidden="true" style={{ "--py": right } as never} className="plx translate-y-(--py) pointer-events-none absolute end-6 top-6 hidden items-end gap-2 md:flex">
             <Sparkle className="mb-14" tone="olive" />
             <PixelPerson tone="olive" size={46} bob delay={0.3} />
             <PixelPerson tone="grey" size={36} bob delay={0.9} />
           </motion.div>
-          <motion.div style={{ "--py": win } as never} className="translate-y-(--py)">
+          <motion.div style={{ "--py": win } as never} className="plx translate-y-(--py)">
             <Workspace />
           </motion.div>
         </div>

@@ -11,28 +11,53 @@ import { Sparkle } from "./Pixel";
 export function Ambient() {
   const root = useRef<HTMLDivElement>(null);
   const trail = useRef<HTMLCanvasElement>(null);
+  const lit = useRef<HTMLDivElement>(null);
+  // Reveals: each heading and block plays its rise once, the first time it comes into view.
+  // Loops (mascots, sparkles, the agents strip) pause while off screen.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("reveal");
+    const once = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { (e.target as HTMLElement).dataset.in = ""; once.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    const loops = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const t = e.target as HTMLElement;
+        if (e.isIntersecting) delete t.dataset.off; else t.dataset.off = "";
+      }
+    });
+    document.querySelectorAll(".words:not(.words--load), .rise, .how").forEach((n) => once.observe(n));
+    document.querySelectorAll(".pixel-bob, .bubble, .marquee__row, .term__caret").forEach((n) => loops.observe(n));
+    return () => { once.disconnect(); loops.disconnect(); html.classList.remove("reveal"); };
+  }, []);
   useEffect(() => {
     const el = root.current;
     const canvas = trail.current;
+    const spot = lit.current;
     const ctx = canvas?.getContext("2d");
-    if (!el || !canvas || !ctx) return;
+    if (!el || !canvas || !ctx || !spot) return;
     if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const CELL = 10;
+    const LIT = 400;
     const LIFE = 650;
     const color = getComputedStyle(el).getPropertyValue("--accent").trim() || "#743ed8";
     const cells: { x: number; y: number; t: number }[] = [];
     let raf = 0, px = -1, py = -1, mx = 0, my = 0, dpr = 1;
 
     const size = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      // The trail is pixel art, so one canvas pixel per CSS pixel is enough and keeps the layer small.
+      dpr = 1;
       canvas.width = innerWidth * dpr;
       canvas.height = innerHeight * dpr;
     };
     const paint = (now: number) => {
       raf = 0;
-      el.style.setProperty("--mx", `${mx}px`);
-      el.style.setProperty("--my", `${my}px`);
+      // The lit dots are a small tile that moves with a transform; its dots are shifted back so they stay on the
+      // page's grid. Only that tile repaints, never the whole screen.
+      const lx = mx - LIT / 2, ly = my - LIT / 2;
+      spot.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+      spot.style.backgroundPosition = `${-lx}px ${-ly}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       ctx.fillStyle = color;
@@ -79,7 +104,7 @@ export function Ambient() {
     <div ref={root} aria-hidden="true" className="amb">
       <div className="amb__aura" />
       <div className="amb__dots" />
-      <div className="amb__lit" />
+      <div ref={lit} className="amb__lit" />
       <canvas ref={trail} className="amb__trail" />
       <div className="hidden xl:block">
         <Sparkle tone="lime" size={14} className="amb__spark absolute start-8 top-1/4" />

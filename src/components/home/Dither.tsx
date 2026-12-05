@@ -58,14 +58,18 @@ export default function Dither({ className, pixel = 4 }: { className?: string; p
     const ro = new ResizeObserver(resize); ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => { visible = e?.isIntersecting ?? false; }); io.observe(canvas);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The hills drift slowly, so they skip frames while the page scrolls and catch up once it stops.
+    let scrolled = 0;
+    const onScroll = () => { scrolled = performance.now(); };
+    addEventListener("scroll", onScroll, { passive: true });
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || document.hidden || now - last < 70) return;
+      if (!visible || document.hidden || now - last < 90 || now - scrolled < 200) return;
       last = now;
       draw((now - start) / 1000);
     };
     if (!still) raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("scroll", onScroll); };
   }, [pixel]);
   return <canvas ref={ref} aria-hidden="true" className={cn("block size-full [image-rendering:pixelated]", className)} />;
 }
