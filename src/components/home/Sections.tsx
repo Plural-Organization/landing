@@ -12,8 +12,8 @@ import { Message } from "@/components/lime/ai/message";
 import { ToolCall } from "@/components/lime/ai/tool-call";
 import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
-import { FAQ } from "@/v2/content";
-import { AGENTS, DOCS, DOWNLOAD, INSTALL, PRODUCT, REPO, UPDATES, WEB } from "./links";
+import { useI18n } from "@/i18n/context";
+import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB } from "./links";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
@@ -31,6 +31,7 @@ function Heading({ id, title, children }: { id: string; title: string; children:
 }
 
 export function Hero() {
+  const { t } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
@@ -42,14 +43,14 @@ export function Hero() {
     <section id="top" aria-labelledby="hero-title" className="scroll-mt-16 pt-12 sm:pt-16">
       <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
         <h1 id="hero-title" className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance">
-          One workspace for your team and the coding agents it already runs
+          {t.hero.title}
         </h1>
         <p className="max-w-xl text-base text-fg-2 text-pretty">
-          Channels, shared rooms and an inbox around Claude Code, Codex and the Plural agent. Your agent stays on your computer. Your team watches, prompts and approves in the same room.
+          {t.hero.text}
         </p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>Download for Mac</a>
-          <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>Open in browser</a>
+          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>
       <div id="workspace" className={`${wrap} mt-12 scroll-mt-20`}>
@@ -86,11 +87,12 @@ const MODELS = [
 ];
 
 export function Agents() {
+  const { t } = useI18n();
   return (
     <section id="agents" aria-labelledby="agents-title" className={`${wrap} scroll-mt-20 py-16`}>
-      <h2 id="agents-title" className="text-center text-lg font-semibold text-fg">Runs the agents your team already uses</h2>
+      <h2 id="agents-title" className="text-center text-lg font-semibold text-fg">{t.agents.title}</h2>
       <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-        <li className="flex items-center gap-2 text-base font-medium text-fg-2"><LogoMark size={20} />Plural agent</li>
+        <li className="flex items-center gap-2 text-base font-medium text-fg-2"><LogoMark size={20} />{t.agents.plural}</li>
         {MODELS.map((m) => (
           <li key={m.name} className="flex items-center gap-2 text-base font-medium text-fg-2">
             <img src={m.logo} alt="" width={20} height={20} className="size-5" />
@@ -105,69 +107,69 @@ export function Agents() {
 // Small scenes for the feature list, drawn with the same parts as the app instead of screenshots.
 // They are illustrations: hidden from screen readers, since the text under each one says the same.
 function RoomsScene() {
+  const { t } = useI18n();
+  const [a, b, c] = t.scenes.rooms;
   return (
     <List variant="grouped">
-      <ListItem leading={<Avatar name="Aigerim Sadykova" size="sm" />} title="Token refresh" description="Aigerim's agent, 3 watching" trailing={<Badge variant="accent">Shared</Badge>} />
-      <ListItem leading={<Avatar name="Bek Omarov" size="sm" />} title="Billing webhook" description="Bek's agent, waiting for review" trailing={<Badge>Shared</Badge>} />
-      <ListItem leading={<Avatar name="Dana Li" size="sm" />} title="Onboarding copy" description="Only Dana" trailing={<Badge variant="outline">Private</Badge>} />
+      <ListItem leading={<Avatar name="Aigerim Sadykova" size="sm" />} title={a!.title} description={a!.description} trailing={<Badge variant="accent">{t.scenes.shared}</Badge>} />
+      <ListItem leading={<Avatar name="Bek Omarov" size="sm" />} title={b!.title} description={b!.description} trailing={<Badge>{t.scenes.shared}</Badge>} />
+      <ListItem leading={<Avatar name="Dana Li" size="sm" />} title={c!.title} description={c!.description} trailing={<Badge variant="outline">{t.scenes.private}</Badge>} />
     </List>
   );
 }
 
 function InboxScene() {
+  const { t } = useI18n();
+  const x = t.scenes.inbox;
   return (
     <>
-      <Message from="user">Bek, can you review the sessions API before Friday?</Message>
-      <ToolCall status="done" label="Sent a review to Bek" detail="with the room's card" />
-      <ToolCall status="running" label="Bek opened a room from it" detail="forked with your context" />
+      <Message from="user">{x.ask}</Message>
+      <ToolCall status="done" label={x.sent} detail={x.sentDetail} />
+      <ToolCall status="running" label={x.opened} detail={x.openedDetail} />
     </>
   );
 }
 
 function PullScene() {
+  const { t } = useI18n();
+  const x = t.scenes.pull;
   return (
     <>
       <Message from="user">/pull #frontend Login screen</Message>
-      <ToolCall status="done" label="Pulled the card of Login screen" detail="0.6k tokens" />
-      <Message name="Plural agent">The login screen already stores the token in a cookie, so I&apos;ll read it from there.</Message>
+      <ToolCall status="done" label={x.pulled} detail={x.tokens} />
+      <Message name={t.agents.plural}>{x.reply}</Message>
     </>
   );
 }
 
-function ApproveScene() {
+/** The three steps of a write waiting for the host; the workspace's Approvals tab shows the same. */
+export function ApproveScene() {
+  const { t } = useI18n();
+  const x = t.scenes.approve;
   return (
     <>
-      <ToolCall status="done" label="Wrote auth/refresh.ts" detail="approved by Aigerim" />
-      <ToolCall status="done" label="Ran pnpm test auth" detail="allowed for this room" />
-      <ToolCall status="running" label="Waiting to run pnpm db:migrate" detail="needs the host" />
+      <ToolCall status="done" label={x.wrote} detail={x.wroteDetail} />
+      <ToolCall status="done" label={x.ran} detail={x.ranDetail} />
+      <ToolCall status="running" label={x.waiting} detail={x.waitingDetail} />
     </>
   );
 }
 
-const FEATURES = [
-  { title: "Shared rooms", scene: <RoomsScene />, text: "Mark a room shared and its card shows up in the channel. Teammates join as viewers in one click, and you decide who writes." },
-  { title: "An inbox for work", scene: <InboxScene />, text: "Send a task, a question or a review to a person. They start it now, queue it, open a room with your context, or decline." },
-  { title: "Pull what another room knows", scene: <PullScene />, text: "Bring a room's card, a short briefing or pieces of its history into yours. Pulled text never widens what your agent may do." },
-  { title: "Every write waits for the host", scene: <ApproveScene />, text: "Writes and commands run only after the person whose computer it is says yes. A teammate's task is never auto-approved." },
-];
+const SCENES = [<RoomsScene key="rooms" />, <InboxScene key="inbox" />, <PullScene key="pull" />, <ApproveScene key="approve" />];
+const SURFACE_ICONS = [Laptop, Earth, Terminal, Mobile];
 
-const SURFACES = [
-  { icon: Laptop, title: "Mac app", text: "Apple silicon and Intel" },
-  { icon: Earth, title: "Browser", text: "Open a room link, nothing to install" },
-  { icon: Terminal, title: "Terminal", text: "Run and join rooms from the CLI" },
-  { icon: Mobile, title: "Phone", text: "Read and answer from the browser" },
-];
 
 export function Features() {
+  const { t } = useI18n();
   return (
     <section id="features" aria-labelledby="features-title" className={`${wrap} scroll-mt-20 py-16 sm:py-24`}>
-      <Heading id="features-title" title="Everything the team needs around one agent">
-        Rooms, channels, an inbox and shared context, so nobody pastes terminal logs into a chat again.
+      <Heading id="features-title" title={t.features.title}>
+        {t.features.text}
       </Heading>
       <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
-        {FEATURES.map((f) => (
+        {t.features.items.map((f, k) => (
           <article key={f.title} className="flex min-w-0 flex-col gap-4">
-            <div aria-hidden="true" className="flex min-h-72 min-w-0 flex-col justify-center gap-2 rounded-panel border border-line bg-page p-4 sm:p-6">{f.scene}</div>
+            <div aria-hidden="true" className="flex min-h-72 min-w-0 flex-col justify-center gap-2 rounded-panel border border-line bg-page p-4 sm:p-6">{SCENES[k]}</div>
             <div className="flex flex-col gap-1">
               <h3 className="text-lg font-semibold text-fg">{f.title}</h3>
               <p className="text-base text-fg-2 text-pretty">{f.text}</p>
@@ -178,14 +180,12 @@ export function Features() {
 
       <div id="surfaces" className="mt-16 grid scroll-mt-20 items-start gap-8 rounded-sheet bg-surface p-6 sm:p-8 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-semibold text-fg">Join from wherever you are</h3>
-          <p className="text-base text-fg-2 text-pretty">
-            Start a task in the Mac app or the terminal, approve a write from your phone, or send someone a room link they open in the browser.
-          </p>
+          <h3 className="text-xl font-semibold text-fg">{t.features.surfacesTitle}</h3>
+          <p className="text-base text-fg-2 text-pretty">{t.features.surfacesText}</p>
         </div>
         <List variant="grouped">
-          {SURFACES.map((s) => (
-            <ListItem key={s.title} leading={<ListIcon icon={s.icon} />} title={s.title} description={s.text} />
+          {t.features.surfaces.map((s, k) => (
+            <ListItem key={s.title} leading={<ListIcon icon={SURFACE_ICONS[k]!} />} title={s.title} description={s.text} />
           ))}
         </List>
       </div>
@@ -193,20 +193,16 @@ export function Features() {
   );
 }
 
-const STEPS = [
-  { title: "Install and start a room", text: "Download the Mac app or run the install command. Pick an agent and a folder; your keys stay on your computer." },
-  { title: "Share it with the team", text: "Make the room shared or send its link. People join as viewers in the app, the terminal or a browser." },
-  { title: "Work and approve together", text: "Anyone in the room can prompt the agent. You approve each write, and the room's card keeps the channel up to date." },
-];
 
 export function HowItWorks() {
+  const { t } = useI18n();
   return (
     <section id="how" aria-labelledby="how-title" className={`${wrap} scroll-mt-20 py-16 sm:py-24`}>
-      <Heading id="how-title" title="From your agent to your team's in three steps">
-        Nothing to migrate. Plural wraps the agent you already run.
+      <Heading id="how-title" title={t.how.title}>
+        {t.how.text}
       </Heading>
       <ol className="mt-12 grid gap-8 md:grid-cols-3">
-        {STEPS.map((s, k) => (
+        {t.how.steps.map((s, k) => (
           <li key={s.title} className="flex flex-col gap-2">
             <h3 className="text-lg font-semibold text-fg">
               <span className="text-fg-3">{k + 1}.</span> {s.title}
@@ -217,24 +213,25 @@ export function HowItWorks() {
       </ol>
       <div className="mx-auto mt-12 flex max-w-3xl items-center gap-2 rounded-field bg-surface py-2 ps-4 pe-2">
         <code className="min-w-0 flex-1 truncate font-mono text-sm text-fg">{INSTALL}</code>
-        <CopyButton value={INSTALL} label="Copy install command" size="sm" />
+        <CopyButton value={INSTALL} label={t.how.copy} size="sm" />
       </div>
     </section>
   );
 }
 
 export function Faq() {
+  const { t } = useI18n();
   return (
     <section id="faq" aria-labelledby="faq-title" className={`${wrap} scroll-mt-20 py-16 sm:py-24`}>
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-2">
-          <h2 id="faq-title" className="text-2xl leading-tight font-semibold tracking-tight">Questions teams ask first</h2>
+          <h2 id="faq-title" className="text-2xl leading-tight font-semibold tracking-tight">{t.faq.title}</h2>
           <p className="text-base text-fg-2">
-            More in the <a href={DOCS} className="text-fg underline underline-offset-4">docs</a>.
+            {t.faq.more} <a href={DOCS} className="text-fg underline underline-offset-4">{t.faq.docs}</a>.
           </p>
         </div>
         <Accordion>
-          {FAQ.map((f) => (
+          {t.faq.items.map((f) => (
             <AccordionItem key={f.q}>
               <AccordionTrigger>{f.q}</AccordionTrigger>
               <AccordionContent>{f.a}</AccordionContent>
@@ -247,41 +244,51 @@ export function Faq() {
 }
 
 export function Closing() {
+  const { t } = useI18n();
   return (
     <section aria-labelledby="closing-title" className={`${wrap} py-16`}>
       <div className="flex flex-col items-center gap-6 rounded-sheet bg-surface px-6 py-16 text-center">
         <h2 id="closing-title" className="max-w-xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-          Give your agent a room and your team a seat in it
+          {t.closing.title}
         </h2>
-        <p className="max-w-md text-base text-fg-2">Free for one person and for teams of up to three. Bring your own model.</p>
+        <p className="max-w-md text-base text-fg-2">{t.closing.text}</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>Download for Mac</a>
-          <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>Open in browser</a>
+          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>
     </section>
   );
 }
 
-const FOOTER = [
-  { title: "Product", links: [...PRODUCT.slice(0, 5).map((l) => ({ label: l.label, href: l.href })), { label: "Pricing", href: "/pricing" }, { label: "Download", href: DOWNLOAD }] },
-  { title: "Agents", links: AGENTS.map((l) => ({ label: l.label, href: l.href })) },
-  { title: "Resources", links: [{ label: "Docs", href: DOCS }, { label: "Updates", href: UPDATES }, { label: "GitHub", href: REPO }] },
-  { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: "License, GPL-3.0", href: `${REPO}/blob/main/LICENSE` }] },
-];
 
 export function Footer() {
+  const { t, href } = useI18n();
+  const f = t.footer;
+  const columns = [
+    {
+      title: f.product,
+      links: [
+        ...t.nav.productItems.slice(0, 5).map((l, k) => ({ label: l.label, href: href(PRODUCT_HREFS[k]!) })),
+        { label: t.nav.pricing, href: href("/pricing") },
+        { label: t.nav.download, href: DOWNLOAD },
+      ],
+    },
+    { title: f.agents, links: t.nav.agentItems.map((l, k) => ({ label: l.label, href: href(AGENT_HREFS[k]!) })) },
+    { title: f.resources, links: [{ label: t.nav.docs, href: DOCS }, { label: t.nav.updates, href: href(UPDATES) }, { label: t.nav.github, href: REPO }] },
+    { title: f.legal, links: [{ label: f.privacy, href: "/privacy" }, { label: f.terms, href: "/terms" }, { label: f.license, href: `${REPO}/blob/main/LICENSE` }] },
+  ];
   return (
     <footer className="border-t border-line">
       <div className={`${wrap} grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-6`}>
         <div className="flex flex-col gap-3 lg:col-span-2">
-          <a href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight text-fg no-underline">
+          <a href={href("/")} className="flex items-center gap-2 text-lg font-semibold tracking-tight text-fg no-underline">
             <LogoMark size={24} />
             plural
           </a>
-          <p className="max-w-xs text-sm text-fg-2">One workspace for your team and its coding agents. The host and clients are open source.</p>
+          <p className="max-w-xs text-sm text-fg-2">{f.tagline}</p>
         </div>
-        {FOOTER.map((col) => (
+        {columns.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-fg">{col.title}</p>
             <ul className="flex flex-col gap-2">

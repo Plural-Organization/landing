@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/context";
+import type { Dict } from "@/i18n/dict";
 import { PROMO } from "./promo";
 
 function parts(ms: number) {
@@ -21,12 +23,13 @@ export function useTimeLeft() {
   return left;
 }
 
-export function shortLeft(ms: number) {
+export function shortLeft(ms: number, t: Dict) {
   const [d = 0, h = 0, m = 0] = parts(ms);
-  return d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
+  return t.time.short(d, h, m);
 }
 
 export default function Countdown({ ms }: { ms: number }) {
+  const { t } = useI18n();
   const [d, h, m, s] = parts(ms).map((v) => String(v).padStart(2, "0"));
   const unit = (v: string, u: string, label: string) => (
     <span className="flex items-end gap-1">
@@ -36,8 +39,8 @@ export default function Countdown({ ms }: { ms: number }) {
     </span>
   );
   return (
-    <p role="timer" aria-label={`Offer ends in ${Number(d)} days ${Number(h)} hours ${Number(m)} minutes`} className="flex items-end gap-2 text-3xl font-semibold sm:gap-3">
-      {unit(d!, "d", "days")}:{unit(h!, "h", "hours")}:{unit(m!, "m", "minutes")}:{unit(s!, "s", "seconds")}
+    <p role="timer" aria-label={t.time.timer(Number(d), Number(h), Number(m))} className="flex items-end gap-2 text-3xl font-semibold sm:gap-3">
+      {unit(d!, t.time.d, t.time.days)}:{unit(h!, t.time.h, t.time.hours)}:{unit(m!, t.time.m, t.time.minutes)}:{unit(s!, t.time.s, t.time.seconds)}
     </p>
   );
 }

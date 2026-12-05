@@ -10,22 +10,22 @@ import { Card } from "@/components/lime/ui/card";
 import { List, ListItem } from "@/components/lime/ui/list";
 import { Status } from "@/components/lime/ui/status";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/lime/ui/tabs";
+import { useI18n } from "@/i18n/context";
+import { ApproveScene } from "./Sections";
 
 // A small model of the Plural window: one team, its channels and rooms, and the room in the middle.
 // The tabs switch what the middle shows. Names and files are made up but shaped like a real session.
 
 const CHANNELS = ["backend", "frontend", "business"];
-const ROOMS = [
-  { name: "Token refresh", shared: true },
-  { name: "Billing webhook", shared: true },
-  { name: "Onboarding copy", shared: false },
-];
+const SHARED = [true, true, false];
 
 function Sidebar() {
+  const { t } = useI18n();
+  const w = t.workspace;
   return (
-    <aside aria-label="Team" className="hidden w-52 shrink-0 flex-col gap-6 border-e border-line bg-surface p-4 lg:flex">
+    <aside aria-label={w.team} className="hidden w-52 shrink-0 flex-col gap-6 border-e border-line bg-surface p-4 lg:flex">
       <div className="flex flex-col gap-1">
-        <p className="px-2 text-sm font-semibold text-fg">Channels</p>
+        <p className="px-2 text-sm font-semibold text-fg">{w.channels}</p>
         {CHANNELS.map((c, k) => (
           <p key={c} className={k === 0 ? "rounded-md bg-surface-3 px-2 py-1.5 text-sm font-medium text-fg" : "px-2 py-1.5 text-sm text-fg-2"}>
             # {c}
@@ -33,11 +33,11 @@ function Sidebar() {
         ))}
       </div>
       <div className="flex flex-col gap-1">
-        <p className="px-2 text-sm font-semibold text-fg">Rooms in backend</p>
-        {ROOMS.map((r, k) => (
-          <p key={r.name} className={k === 0 ? "flex items-center justify-between rounded-md bg-surface-3 px-2 py-1.5 text-sm font-medium text-fg" : "flex items-center justify-between px-2 py-1.5 text-sm text-fg-2"}>
-            {r.name}
-            <span className="text-xs text-fg-3">{r.shared ? "shared" : "private"}</span>
+        <p className="px-2 text-sm font-semibold text-fg">{w.roomsIn}</p>
+        {w.roomNames.map((name, k) => (
+          <p key={name} className={k === 0 ? "flex items-center justify-between rounded-md bg-surface-3 px-2 py-1.5 text-sm font-medium text-fg" : "flex items-center justify-between px-2 py-1.5 text-sm text-fg-2"}>
+            {name}
+            <span className="text-xs text-fg-3">{SHARED[k] ? w.shared : w.private}</span>
           </p>
         ))}
       </div>
@@ -52,17 +52,17 @@ const DIFF = [
 ];
 
 function Room() {
+  const { t } = useI18n();
+  const r = t.workspace.room;
   return (
     <div className="flex flex-col gap-4">
-      <Message from="user">@plural the refresh token runs out early on mobile. Find out why.</Message>
+      <Message from="user">{r.prompt}</Message>
       <div className="flex flex-col gap-1.5">
-        <ToolCall status="done" label="Read auth/refresh.ts" detail="84 lines" />
-        <ToolCall status="done" label="Ran pnpm test auth" detail="18 passed" />
-        <ToolCall status="running" label="Editing auth/refresh.ts" />
+        <ToolCall status="done" label={r.read} detail={r.readDetail} />
+        <ToolCall status="done" label={r.ran} detail={r.ranDetail} />
+        <ToolCall status="running" label={r.editing} />
       </div>
-      <Message name="Plural agent">
-        The refresh check reads the access token&apos;s expiry. I&apos;m switching it to the refresh token&apos;s own expiry and adding a test for it.
-      </Message>
+      <Message name={t.agents.plural}>{r.reply}</Message>
       <pre className="overflow-x-auto rounded-field bg-surface p-3 font-mono text-xs leading-normal text-fg">
         {DIFF.map((l) => (
           <span key={l.text} className={l.sign === "+" ? "block text-success-text" : "block text-danger-text"}>
@@ -74,33 +74,24 @@ function Room() {
   );
 }
 
-const INBOX = [
-  { kind: "Review", from: "Bek", text: "Check the sessions API before Friday" },
-  { kind: "Ask", from: "Dana", text: "Which env holds the Stripe test key?" },
-  { kind: "Task", from: "Aigerim", text: "Port the login screen to the new tokens" },
-];
 
 function Inbox() {
+  const { t } = useI18n();
   return (
     <List>
-      {INBOX.map((i) => (
-        <ListItem key={i.text} leading={<Avatar name={i.from} size="sm" />} title={i.text} description={`From ${i.from}`} trailing={<Badge>{i.kind}</Badge>} />
+      {t.workspace.inbox.map((i) => (
+        <ListItem key={i.text} leading={<Avatar name={i.from} size="sm" />} title={i.text} description={t.workspace.from(i.from)} trailing={<Badge>{i.kind}</Badge>} />
       ))}
     </List>
   );
 }
 
-const LAYERS = [
-  { name: "Organization", note: "Who the team is and how it works", size: "0.4k tokens" },
-  { name: "Channel: backend", note: "3 pinned notes, 2 MCP servers", size: "1.8k tokens" },
-  { name: "Project", note: "AGENTS.md in the repo", size: "2.1k tokens" },
-  { name: "Pulled from #frontend", note: "Card of the Login screen room", size: "0.6k tokens" },
-];
 
 function Context() {
+  const { t } = useI18n();
   return (
     <List>
-      {LAYERS.map((l) => (
+      {t.workspace.layers.map((l) => (
         <ListItem key={l.name} title={l.name} description={l.note} trailing={<span className="text-sm text-fg-2">{l.size}</span>} />
       ))}
     </List>
@@ -108,23 +99,24 @@ function Context() {
 }
 
 function Approvals() {
+  const { t } = useI18n();
   return (
     <div className="flex flex-col gap-1.5">
-      <ToolCall status="done" label="Wrote auth/refresh.ts" detail="approved by Aigerim" />
-      <ToolCall status="done" label="Ran pnpm test auth" detail="allowed for this room" />
-      <ToolCall status="running" label="Waiting to run pnpm db:migrate" detail="needs the host" />
-      <p className="pt-2 text-sm text-fg-2">A task sent by a teammate never runs on auto-approval. The host says yes to every write.</p>
+      <ApproveScene />
+      <p className="pt-2 text-sm text-fg-2">{t.workspace.approvalsNote}</p>
     </div>
   );
 }
 
 /** The request on the right: the one thing in the window that waits for a person. */
 function Pending() {
+  const { t } = useI18n();
+  const w = t.workspace;
   const [answer, setAnswer] = useState<"waiting" | "approved" | "declined">("waiting");
   return (
-    <aside aria-label="Waiting for the host" className="hidden w-64 shrink-0 flex-col gap-4 border-s border-line bg-surface p-4 xl:flex">
+    <aside aria-label={w.pending} className="hidden w-64 shrink-0 flex-col gap-4 border-s border-line bg-surface p-4 xl:flex">
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold text-fg">In the room</p>
+        <p className="text-sm font-semibold text-fg">{w.inRoom}</p>
         <AvatarGroup>
           <Avatar name="Aigerim Sadykova" size="sm" />
           <Avatar name="Bek Omarov" size="sm" />
@@ -132,17 +124,17 @@ function Pending() {
         </AvatarGroup>
       </div>
       <Card variant="raised" className="gap-3 p-4">
-        <p className="text-sm font-medium text-fg">Write auth/refresh.ts</p>
+        <p className="text-sm font-medium text-fg">{w.write}</p>
         <p className="font-mono text-xs text-fg-2">+12 −3 · 1 file</p>
         {answer === "waiting" ? (
           <div className="flex gap-2">
-            <Button variant="solid" size="sm" className="flex-1" onClick={() => setAnswer("approved")}>Approve write</Button>
-            <Button variant="ghost" size="sm" onClick={() => setAnswer("declined")}>Decline</Button>
+            <Button variant="solid" size="sm" className="flex-1" onClick={() => setAnswer("approved")}>{w.approve}</Button>
+            <Button variant="ghost" size="sm" onClick={() => setAnswer("declined")}>{w.decline}</Button>
           </div>
         ) : (
           <div className="flex items-center justify-between gap-2" role="status">
-            <Status status={answer === "approved" ? "done" : "failed"} label={answer === "approved" ? "Approved" : "Declined"} />
-            <Button variant="ghost" size="sm" onClick={() => setAnswer("waiting")}>Undo</Button>
+            <Status status={answer === "approved" ? "done" : "failed"} label={answer === "approved" ? w.approved : w.declined} />
+            <Button variant="ghost" size="sm" onClick={() => setAnswer("waiting")}>{w.undo}</Button>
           </div>
         )}
       </Card>
@@ -151,19 +143,21 @@ function Pending() {
 }
 
 const VIEWS = [
-  { id: "room", label: "Room", path: "Token refresh", body: <Room /> },
-  { id: "inbox", label: "Inbox", path: "Your inbox", body: <Inbox /> },
-  { id: "context", label: "Context", path: "What the agent knows", body: <Context /> },
-  { id: "approvals", label: "Approvals", path: "Writes and commands", body: <Approvals /> },
-];
+  { id: "room", body: <Room /> },
+  { id: "inbox", body: <Inbox /> },
+  { id: "context", body: <Context /> },
+  { id: "approvals", body: <Approvals /> },
+] as const;
+
 
 export default function Workspace() {
-  const [view, setView] = useState("room");
-  const current = VIEWS.find((v) => v.id === view)!;
+  const { t } = useI18n();
+  const w = t.workspace;
+  const [view, setView] = useState<(typeof VIEWS)[number]["id"]>("room");
   return (
-    <Tabs value={view} onValueChange={(v) => setView(String(v))} className="gap-6">
-      <TabsList aria-label="Parts of the workspace" className="mx-auto w-auto justify-center">
-        {VIEWS.map((v) => <TabsTrigger key={v.id} value={v.id}>{v.label}</TabsTrigger>)}
+    <Tabs value={view} onValueChange={(v) => setView(v as typeof view)} className="gap-6">
+      <TabsList aria-label={w.tabs} className="mx-auto w-auto justify-center">
+        {VIEWS.map((v) => <TabsTrigger key={v.id} value={v.id}>{w.views[v.id]}</TabsTrigger>)}
       </TabsList>
 
       <div className="overflow-hidden rounded-sheet border border-line bg-page text-start shadow-card">
@@ -173,8 +167,8 @@ export default function Workspace() {
             <span className="size-2.5 rounded-full bg-surface-3" />
             <span className="size-2.5 rounded-full bg-surface-3" />
           </span>
-          <p className="min-w-0 truncate font-mono text-xs text-fg-2">kbtu-hack / backend / {current.path}</p>
-          <span className="ms-auto hidden sm:flex"><Status status="running" label="Agent working" /></span>
+          <p className="min-w-0 truncate font-mono text-xs text-fg-2">kbtu-hack / backend / {w.paths[view]}</p>
+          <span className="ms-auto hidden sm:flex"><Status status="running" label={w.working} /></span>
         </div>
         <div className="flex min-h-96">
           <Sidebar />
