@@ -32,11 +32,11 @@ export function Y2KBackdrop({ className }: { className?: string }) {
   const p = usePalette(ref);
   const still = useStill();
   return (
-    <div ref={ref} aria-hidden="true" className={cn("pointer-events-none opacity-60", className)}>
+    <div ref={ref} aria-hidden="true" className={cn("pointer-events-none", className)}>
       {p && (
         <Warp
           className="size-full"
-          colors={[p.page, p.page, p.wash, p.grey, p.page, p.accent]}
+          colors={[p.accent, p.olive, p.wash, p.accent, p.grey, p.olive]}
           proportion={0.42}
           softness={1}
           distortion={0.25}
@@ -46,7 +46,7 @@ export function Y2KBackdrop({ className }: { className?: string }) {
           shapeScale={0.12}
           scale={1.2}
           rotation={12}
-          speed={still ? 0 : 0.35}
+          speed={still ? 0 : 0.5}
         />
       )}
     </div>

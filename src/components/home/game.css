@@ -3,3 +3,6 @@
 .lime .pixel-bob { animation: pixel-bob 2.4s steps(4, end) infinite; animation-delay: var(--bob-delay, 0s); }
 @keyframes pixel-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .lime .pixel-bob { animation: none; } }
+
+/* The knockout headline on the pricing banner: huge, in Lime's own face. */
+.lime .giant { font-size: clamp(5rem, 17vw, 13rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }

@@ -31,30 +31,31 @@ function Banner({ left }: { left: number | null }) {
       <div className="relative isolate overflow-hidden rounded-sheet border border-line bg-surface">
         <Y2KBackdrop className="absolute inset-0 -z-10" />
         <div aria-hidden="true" className="pointer-events-none absolute start-6 bottom-6 hidden items-end gap-2 lg:flex">
-          <PixelPerson tone="lime" size={56} bob />
+          <PixelPerson tone="ink" size={56} bob />
           <PixelPerson tone="ink" size={44} bob delay={0.5} />
           <Sparkle className="mb-14" />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute end-6 bottom-6 hidden items-end gap-2 lg:flex">
-          <Sparkle className="mb-16" tone="lime" />
+          <Sparkle className="mb-16" tone="ink" />
           <PixelPerson tone="olive" size={48} bob delay={0.3} />
-          <PixelPerson tone="grey" size={38} bob delay={0.8} />
+          <PixelPerson tone="ink" size={38} bob delay={0.8} />
         </div>
-        <div className="flex flex-col items-center gap-5 px-4 py-14 text-center sm:py-20">
-          <div className="flex flex-col items-center gap-5 rounded-sheet bg-page px-6 py-8 shadow-card sm:px-10">
+        <div className="flex flex-col items-center gap-4 px-4 py-12 text-center sm:py-16">
           {live ? (
             <>
-              <Countdown ms={left} />
-              <p className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-                Team Pro {PROMO.proOff}% off for {PROMO.months} months
-              </p>
+              {/* Knockout text: black on white, screened over the liquid, so the liquid shows only through the letters. */}
+              <p aria-label={`${PROMO.proOff}% off`} className="giant rounded-sheet bg-page ps-6 pe-10 pb-2 text-fg tabular-nums mix-blend-screen sm:ps-10 sm:pe-16">−{PROMO.proOff}%</p>
+              <div className="flex flex-col items-center gap-2 rounded-panel bg-page px-6 py-4 shadow-card">
+                <p className="text-lg font-semibold">Team Pro for {PROMO.months} months. Ends in</p>
+                <Countdown ms={left} />
+              </div>
             </>
           ) : (
             <>
-              <p className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">Free for a crew of three</p>
+              <p aria-label="Free for 3" className="giant rounded-sheet bg-page ps-6 pe-10 pb-2 text-fg mix-blend-screen sm:ps-10 sm:pe-16">Free</p>
+              <p className="rounded-panel bg-page px-6 py-3 text-lg font-semibold shadow-card">for a crew of three</p>
             </>
           )}
-          </div>
         </div>
       </div>
     </section>
