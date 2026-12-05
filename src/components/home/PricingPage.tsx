@@ -22,14 +22,12 @@ function Cell({ v }: { v: string | boolean }) {
   return <span className="text-sm text-fg">{v}</span>;
 }
 
-/** The sale banner: the real time left, the offer in loud caps, an arcade floor behind it. */
+/** The sale banner: the real time left, the offer, and the crew hanging around it. */
 function Banner({ left }: { left: number | null }) {
   const live = left !== null && left > 0 && PROMO.on;
   return (
     <section aria-label={live ? `${PROMO.name} offer` : "Plans"} className="px-2 pt-2 sm:px-4">
       <div className="relative isolate overflow-hidden rounded-sheet border border-line bg-surface">
-        <div aria-hidden="true" className="arcade-glow absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="arcade-floor -z-10" />
         <div aria-hidden="true" className="pointer-events-none absolute start-6 bottom-6 hidden items-end gap-2 lg:flex">
           <PixelPerson tone="lime" size={56} bob />
           <PixelPerson tone="ink" size={44} bob delay={0.5} />
@@ -44,17 +42,17 @@ function Banner({ left }: { left: number | null }) {
           {live ? (
             <>
               <Countdown ms={left} />
-              <p className="caps loud hl py-1">
+              <p className="text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
                 {PROMO.name}: Team Pro {PROMO.proOff}% off
               </p>
-              <p className="caps loud-sm text-fg-2">
-                for {PROMO.months} months, plus {PROMO.annualOff}% off annual
+              <p className="text-lg text-fg-2">
+                for {PROMO.months} months, plus {PROMO.annualOff}% off when you pay for a year.
               </p>
             </>
           ) : (
             <>
-              <p className="caps loud">Free for a crew of three</p>
-              <p className="caps loud-sm text-fg-2">then $20 per person who prompts</p>
+              <p className="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">Free for a crew of three</p>
+              <p className="text-lg text-fg-2">Then $20 a month for each person who prompts agents.</p>
             </>
           )}
         </div>

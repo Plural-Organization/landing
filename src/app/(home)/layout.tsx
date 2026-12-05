@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Unbounded } from "next/font/google";
 import "@/components/lime/styles.css";
 import "@/components/home/game.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
-
-// The loud caps on the playful bits: wide and heavy.
-const caps = Unbounded({ subsets: ["latin"], weight: ["800"], variable: "--font-caps" });
 
 const title = "Plural · one workspace for your team and its coding agents";
 const description =
@@ -25,7 +21,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 // It has its own root layout so the dark site theme on the other pages never reaches it.
 export default function HomeLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={caps.variable}>
+    <html lang="en">
       <body className="lime min-h-dvh bg-page text-fg antialiased">
         <LimePortalProvider>{children}</LimePortalProvider>
       </body>

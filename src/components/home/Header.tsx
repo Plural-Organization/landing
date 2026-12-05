@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import LogoMark from "@/components/LogoMark";
 import { ChevronDown, Icon, LogoGithub, Menu } from "@/components/lime/icon";
+import { Badge } from "@/components/lime/ui/badge";
 import { Button, buttonVariants } from "@/components/lime/ui/button";
 import {
   DropdownMenu,
@@ -44,7 +45,7 @@ function NavMenu({ label, items }: { label: string; items: Link[] }) {
 function PromoBar({ left }: { left: number }) {
   return (
     <a href="/pricing" className="flex min-h-10 items-center justify-center gap-2 bg-ink px-4 py-2 text-center text-sm text-fg-inverse no-underline">
-      <span className="sticker">−{PROMO.proOff}%</span>
+      <Badge variant="accent">−{PROMO.proOff}%</Badge>
       <span>{PROMO.name}: Team Pro {PROMO.proOff}% off for {PROMO.months} months. Ends in {shortLeft(left)}.</span>
       <span className="hidden font-medium underline underline-offset-4 sm:inline">See pricing</span>
     </a>
@@ -77,7 +78,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
           <NavMenu label="Agents" items={AGENTS} />
           <a href="/pricing" className={buttonVariants({ variant: "ghost", size: "sm" })}>
             Pricing
-            {live && <span className="sticker">−{PROMO.proOff}%</span>}
+            {live && <Badge variant="accent">−{PROMO.proOff}%</Badge>}
           </a>
           <a href={DOCS} className={buttonVariants({ variant: "ghost", size: "sm" })}>Docs</a>
           <a href={UPDATES} className={buttonVariants({ variant: "ghost", size: "sm" })}>Updates</a>

@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { Add, Icon, Subtract } from "@/components/lime/icon";
 import { formatAmount } from "@/components/lime/ui/amount";
+import { Badge } from "@/components/lime/ui/badge";
 import { Button } from "@/components/lime/ui/button";
 import { Segmented, SegmentedItem } from "@/components/lime/ui/segmented";
 import { cn } from "@/lib/lime/utils";
 import { type Plan, PLANS } from "@/v2/content";
-import Flaps from "./Flaps";
 import { PixelPerson, type Tone } from "./Pixel";
 import { FREE_SEATS, PRO_SEAT, PROMO, proPrice, promoLive } from "./promo";
 
@@ -27,7 +27,7 @@ export function BillingToggle({ annual, onChange }: { annual: boolean; onChange:
         <SegmentedItem value="monthly">Monthly</SegmentedItem>
         <SegmentedItem value="annual">Annual</SegmentedItem>
       </Segmented>
-      <span className="sticker">Save {PROMO.annualOff}%</span>
+      <Badge variant="accent">Save {PROMO.annualOff}%</Badge>
     </div>
   );
 }
@@ -49,7 +49,7 @@ function offer(plan: Plan, annual: boolean, live: boolean): Offer {
 
 const SHELL = {
   plain: "bg-surface text-fg",
-  featured: "glow glow-accent glow-still bg-accent text-on-accent lit",
+  featured: "glow glow-accent glow-still bg-accent text-on-accent",
   enterprise: "bg-ink text-fg-inverse",
 };
 
@@ -59,12 +59,12 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
   const sub = kind === "plain" ? "text-fg-2" : "opacity-75";
   return (
     <article className="flex min-w-0 flex-col">
-      <p className="flex h-8 items-center gap-1.5 text-sm font-medium text-fg">{o.perk && <><span className="sticker">Deal</span>{o.perk}</>}</p>
+      <p className="flex h-8 items-center gap-1.5 text-sm font-medium text-fg">{o.perk && <><Badge variant="accent">Offer</Badge>{o.perk}</>}</p>
       <div className={cn("flex flex-col gap-5 rounded-sheet p-6", SHELL[kind])}>
         <div className="flex flex-col gap-1">
           <h3 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
             {plan.name}
-            {plan.ribbon && <span className="sticker sticker-ink">{plan.ribbon}</span>}
+            {plan.ribbon && <Badge>{plan.ribbon}</Badge>}
           </h3>
           <p className={cn("text-sm", sub)}>{plan.blurb}</p>
         </div>
@@ -75,7 +75,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
         </p>
         <a href={plan.href} className={cn("relative flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px", kind === "enterprise" ? "bg-page text-fg" : "bg-fg text-fg-inverse")}>
           {plan.cta}
-          {o.deal && <span className="sticker absolute -end-2 -top-3">{o.deal}</span>}
+          {o.deal && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
         </a>
       </div>
       <ul className="mt-5 flex flex-col px-2 text-sm">
@@ -109,7 +109,7 @@ export function PlanCards({ annual, live }: { annual: boolean; live: boolean }) 
 const CREW: Tone[] = ["ink", "olive", "lime", "grey"];
 const SHOWN = 12;
 
-/** The arcade bit: one pixel person per seat, split-flap digits and the total for the billing picked. */
+/** One pixel person per seat, and the total for the billing picked. */
 export function CrewCounter({ annual, live }: { annual: boolean; live: boolean }) {
   const [seats, setSeats] = useState(8);
   const set = (v: number) => setSeats(Math.max(1, Math.min(99, v)));
@@ -119,9 +119,7 @@ export function CrewCounter({ annual, live }: { annual: boolean; live: boolean }
   const full = seats * PRO_SEAT;
   return (
     <div className="flex flex-col items-center gap-6 text-center">
-      <p className="caps loud">
-        Your crew of <span className="sticker sticker-big align-middle">{FREE_SEATS}</span> plays free
-      </p>
+      <h2 className="text-2xl leading-tight font-semibold tracking-tight">Your crew of {FREE_SEATS} plays free</h2>
       <div aria-hidden="true" className="flex min-h-16 flex-wrap items-end justify-center gap-x-2 gap-y-3">
         {Array.from({ length: Math.min(seats, SHOWN) }, (_, k) => (
           <span key={k} className={cn("flex flex-col items-center", k === FREE_SEATS && "ms-4")}>
@@ -129,20 +127,20 @@ export function CrewCounter({ annual, live }: { annual: boolean; live: boolean }
             <span className={cn("mt-1 h-1.5 w-8 rounded-full", k < FREE_SEATS ? "bg-accent-line" : "bg-surface-3")} />
           </span>
         ))}
-        {seats > SHOWN && <span className="caps mb-3 text-2xl text-fg-3">+{seats - SHOWN}</span>}
+        {seats > SHOWN && <span className="mb-3 text-2xl font-semibold text-fg-3">+{seats - SHOWN}</span>}
       </div>
       <div className="flex items-center gap-4 rounded-control bg-surface px-3 py-2">
         <Button variant="secondary" size="icon" aria-label="One person fewer" disabled={seats <= 1} onClick={() => set(seats - 1)}>
           <Icon icon={Subtract} size={20} />
         </Button>
-        <output aria-live="polite" aria-label={`${seats} people`} className="caps loud">
-          <Flaps text={String(seats).padStart(2, "0")} />
+        <output aria-live="polite" aria-label={`${seats} people`} className="min-w-16 text-3xl font-semibold tabular-nums">
+          {seats}
         </output>
         <Button variant="secondary" size="icon" aria-label="One person more" onClick={() => set(seats + 1)}>
           <Icon icon={Add} size={20} />
         </Button>
       </div>
-      <p className="caps rounded-control bg-ink px-6 py-3 text-lg text-fg-inverse sm:text-2xl">
+      <p className="text-xl font-semibold text-fg">
         {free ? `${usd(0)} · Team Free covers you` : `${usd(total)} a month on Team Pro`}
       </p>
       {!free && total < full && (

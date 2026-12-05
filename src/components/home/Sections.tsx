@@ -41,13 +41,8 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="scroll-mt-16 pt-12 sm:pt-16">
       <div className={`${wrap} flex flex-col items-center gap-6 text-center`}>
-        <a href="/pricing" className="flex items-center gap-2 rounded-control border border-line py-1 ps-1 pe-3 text-sm text-fg no-underline hover:bg-surface">
-          <span className="sticker">New</span>
-          Plural Workspaces: channels, shared rooms and an inbox
-          <Icon icon={ArrowRight} size={16} />
-        </a>
-        <h1 id="hero-title" className="caps display max-w-4xl text-balance">
-          One workspace for your team <span className="hl whitespace-nowrap">&amp; its agents</span>
+        <h1 id="hero-title" className="max-w-2xl text-3xl leading-tight font-semibold tracking-tight text-balance">
+          One workspace for your team and the coding agents it already runs
         </h1>
         <p className="max-w-xl text-base text-fg-2 text-pretty">
           Channels, shared rooms and an inbox around Claude Code, Codex and the Plural agent. Your agent stays on your computer. Your team watches, prompts and approves in the same room.
