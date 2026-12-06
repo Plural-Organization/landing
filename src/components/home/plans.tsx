@@ -11,6 +11,7 @@ import { useI18n } from "@/i18n/context";
 import type { Dict, PlanId } from "@/i18n/dict";
 import { type Plan, PLANS } from "@/v2/content";
 import { PixelPerson, type Tone } from "./Pixel";
+import { SalesDialog } from "./SalesDialog";
 import { FREE_SEATS, PRO_SEAT, PROMO, proPrice, promoLive } from "./promo";
 
 const usd = (v: number) => formatAmount(v, { compact: true });
@@ -51,6 +52,8 @@ function offer(plan: Plan, annual: boolean, live: boolean, t: Dict): Offer {
   return { now, unit: p.perMonth };
 }
 
+const CTA = "relative mt-auto flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px";
+
 const SHELL = {
   plain: "bg-surface text-fg",
   featured: "glow glow-accent glow-still bg-accent text-on-accent",
@@ -63,6 +66,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
   const o = offer(plan, annual, live, t);
   const kind = plan.featured ? "featured" : plan.id === "enterprise" ? "enterprise" : "plain";
   const sub = kind === "plain" ? "text-fg-2" : kind === "featured" ? "opacity-90" : "opacity-75";
+  const [sales, setSales] = useState(false);
   return (
     <article className="rise row-span-2 grid min-w-0 grid-rows-subgrid gap-0">
       <div className={cn("flex flex-col gap-5 rounded-sheet p-6", SHELL[kind])}>
@@ -77,10 +81,19 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
           <span className="text-3xl font-semibold tabular-nums">{o.now === null ? t.pricing.custom : usd(o.now)}</span>
           <span className={cn("text-sm", sub)}>{o.unit}</span>
         </p>
-        <a href={plan.href} className={cn("relative mt-auto flex h-(--control-lg) items-center justify-center rounded-control px-4 text-base font-medium whitespace-nowrap no-underline shadow-card active:translate-y-px", kind === "enterprise" ? "bg-page text-fg" : "bg-fg text-fg-inverse")}>
-          {text.cta}
-          {o.deal && o.now !== 0 && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
-        </a>
+        {kind === "enterprise" ? (
+          <>
+            <Button size="lg" variant="secondary" onClick={() => setSales(true)} className="mt-auto w-full">
+              {text.cta}
+            </Button>
+            <SalesDialog open={sales} onOpenChange={setSales} />
+          </>
+        ) : (
+          <a href={plan.href} className={cn(CTA, "bg-fg text-fg-inverse")}>
+            {text.cta}
+            {o.deal && o.now !== 0 && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
+          </a>
+        )}
       </div>
       <ul className="mt-5 flex flex-col px-2 text-sm">
         <li className="flex items-center gap-2 pb-1 font-semibold text-fg">

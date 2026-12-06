@@ -16,3 +16,6 @@ export const LINKS = {
 };
 
 export const LEGAL = { privacyUpdated: "December 1, 2026", termsUpdated: "November 11, 2026", email: "frichaplay@gmail.com", license: `${REPO}/blob/main/LICENSE` };
+
+/** Where "Contact sales" letters go. */
+export const SALES = { email: LEGAL.email };
