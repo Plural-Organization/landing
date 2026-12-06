@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import LegalPage, { Section } from "../../components/LegalPage";
-import { LEGAL, REPO } from "../../data/site";
+import LegalPage, { Section } from "../../../components/LegalPage";
+import { LEGAL, REPO } from "../../../data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy · Plural",
@@ -11,7 +11,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy Policy" updated={LEGAL.privacyUpdated}>
       <Section title="Who we are">
-        <p>Plural is an open source team layer for coding agents, built by the Plural Organization. This policy covers this website (plrl.host), the Plural web client, and the Plural accounts service at accounts.plrl.host. The source code of all of it is public under GPL-3.0-or-later at <a href={REPO}>github.com/Plural-Organization</a>.</p>
+        <p>Plural is an open source team layer for coding agents, built by the Plural Organization. This policy covers this website (plrl.host), the Plural web client, the Plural Code desktop app, and the Plural accounts service at accounts.plrl.host. The source code of all of it is public under GPL-3.0-or-later at <a href={REPO}>github.com/Plural-Organization</a>.</p>
       </Section>
 
       <Section title="What we collect">
@@ -25,9 +25,12 @@ export default function Privacy() {
       </Section>
 
       <Section title="Analytics">
-        <p>On this website and in the web client at plrl.host we use PostHog, hosted in the European Union, to learn which pages are read, whether people copy the install command and how rooms are used. It records the page visited, when it was opened and left, the referring page, campaign tags in the address, your browser, operating system, screen size and language, and the text of a command you copy with a Copy button on this website. Query strings and fragments are removed from the addresses it records.</p>
+        <p>On this website and in the web client at plrl.host we use PostHog, hosted in the European Union, to learn which pages are read, which ways of getting Plural people choose and how rooms are used. It records the page visited, when it was opened and left, the referring page, campaign tags in the address, your browser, operating system, screen size and language, and the text of a command you copy with a Copy button on this website. Query strings and fragments are removed from the addresses it records.</p>
+        <p>On this website it also records which call to action you use and where it sits on the page: downloading the desktop app, copying the install command, opening the web client, or following the link to GitHub or the documentation. A download also records which Mac build you chose, Apple silicon or Intel. With these go only the campaign tags described below.</p>
+        <p>Campaign tags are the <code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code> values in a link we share, such as one posted on Hacker News. If you arrive through such a link, this website keeps those tags, and nothing else, in your browser&apos;s session storage for the visit, so the visit stays counted for that campaign. Your browser clears session storage when you close the tab. The link to the web client carries the same tags in its address.</p>
         <p>In the web client it also records that something happened: opening the page, signing in, linking or finding a computer, copying setup instructions, starting or joining a room, sending a message or a prompt, answering a request, creating an invite, changing the permission mode, sharing a preview, creating or joining a team and closing the tour. With these go only your role in the room, the choice made and how many people were connected. Message and prompt text, file names, commands, your name, room identifiers and links are never sent.</p>
-        <p>It sets no cookies and stores nothing in your browser. To count visitors, PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. We do not record your screen, clicks or typing, we do not link these visits to your account, and nothing is collected if your browser sends Do Not Track or Global Privacy Control. Copies of the web client served from other addresses, and the Plural command line tools, do not include this analytics. We also count how often release files are downloaded from GitHub, as totals only. We do not use advertising trackers.</p>
+        <p>It sets no cookies, and apart from those campaign tags it stores nothing in your browser. To count visitors, PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. We do not record your screen, clicks or typing, we do not link these visits to your account, and nothing is collected if your browser sends Do Not Track or Global Privacy Control. Copies of the web client served from other addresses, and the Plural command line tools, do not include this analytics. We also count how often release files are downloaded from GitHub, as totals only. We do not use advertising trackers.</p>
+        <p>The desktop app, Plural Code, sends usage events linked to your Plural account when you are signed in. It tells you so on first launch, and you can turn it off in its Settings.</p>
       </Section>
 
       <Section title="How we use it">

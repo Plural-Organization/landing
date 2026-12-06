@@ -253,6 +253,20 @@ export const EARLIER: { version: string; date: string; line: string }[] = [
   { version: "0.1.0", date: "2026-10-25", line: "The first release: one agent, one room, many people" },
 ];
 
-export function dayOf(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+// Month names written out, because Node's ICU on the server and the browser's can disagree and break hydration.
+const MONTHS: Record<string, string[]> = {
+  "en-US": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "ru-RU": ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."],
+  "kk-KZ": ["қаң.", "ақп.", "нау.", "сәу.", "мам.", "мау.", "шіл.", "там.", "қыр.", "қаз.", "қар.", "жел."],
+};
+
+export function dayOf(date: string, tag = "en-US"): string {
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  const month = (MONTHS[tag] ?? MONTHS["en-US"]!)[m - 1];
+  if (tag === "en-US") return `${month} ${d}, ${y}`;
+  if (tag === "kk-KZ") return `${y} ж. ${d} ${month}`;
+  return `${d} ${month} ${y}`;
 }
+
+/** The words of a release in another language; version, date and the shot's file stay from RELEASES. */
+export type ReleaseText = Pick<Release, "title" | "summary" | "changes"> & { alt?: string };
