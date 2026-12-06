@@ -19,7 +19,7 @@ const CLEAR = `${VIOLET.wash}00`;
 // The first landing's hero, "Multiplayer for coding agents.", moved onto Lime: white page, ink type and the Violet
 // accent instead of the dark theme. A tile set into each line of the headline flips between the models Plural drives
 // and the people in a room; the pixel logo sits behind it, dithered; a "you" tag follows the pointer, since the
-// visitor is joining the room too. Picked with NEXT_PUBLIC_HERO=multiplayer.
+// visitor is joining the room too. The default hero; NEXT_PUBLIC_HERO=lime picks the plain one instead.
 
 const MODELS = ["claude", "openai", "gemini", "ollama", "openrouter", "deepseek"];
 // Each person wears one of the page's tokens, so the cursors stay inside the palette.

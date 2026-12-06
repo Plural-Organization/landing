@@ -2,7 +2,6 @@
 
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/lime/ui/button";
-import { CopyButton } from "@/components/lime/ui/copy-button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/lime/ui/dialog";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/lime/ui/field";
 import { Input } from "@/components/lime/ui/input";
@@ -11,7 +10,7 @@ import { SALES } from "@/data/site";
 import { useI18n } from "@/i18n/context";
 
 // "Contact sales": a short form that drafts the letter in the reader's own mail app, addressed to sales, so
-// nothing is stored on our side. The address is shown too, with a copy button, for people without a mail app.
+// nothing is stored on our side.
 
 type Errors = Partial<Record<"name" | "email" | "company", string>>;
 
@@ -90,11 +89,7 @@ export function SalesDialog({ open, onOpenChange }: { open: boolean; onOpenChang
             <Textarea name="message" autoGrow />
             <FieldDescription>{s.messageHint}</FieldDescription>
           </Field>
-          <p className="flex flex-wrap items-center gap-x-1 text-sm text-fg-2">
-            {s.sendHint}
-            <a href={`mailto:${SALES.email}`} className="font-medium text-fg">{SALES.email}</a>
-            <CopyButton value={SALES.email} label={s.copy} />
-          </p>
+          <p className="text-sm text-fg-2">{s.sendHint}</p>
           <DialogFooter>
             <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">{s.send}</Button>
           </DialogFooter>

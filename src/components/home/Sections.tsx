@@ -33,8 +33,9 @@ function Heading({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-// Which hero leads the page: the Lime one by default, or the first landing's "Multiplayer for coding agents."
-const HERO = process.env.NEXT_PUBLIC_HERO;
+// Which hero leads the page: "Multiplayer for coding agents." by default, or the plain Lime one with
+// NEXT_PUBLIC_HERO=lime.
+const HERO = process.env.NEXT_PUBLIC_HERO ?? "multiplayer";
 
 export function Hero() {
   const { t } = useI18n();
