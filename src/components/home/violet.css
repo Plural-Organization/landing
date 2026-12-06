@@ -19,3 +19,9 @@
   --glow-accent-from-press: #5f2db7;
   --glow-accent-to-press: #7b4cde;
 }
+
+/* Lime's preflight reaches only the elements inside .lime, so the body it sits on keeps the browser's 8px
+   margin, a white frame around the whole page. */
+body.lime {
+  margin: 0;
+}
