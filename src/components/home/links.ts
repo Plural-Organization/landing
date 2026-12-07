@@ -1,6 +1,5 @@
 // Where every link on the site goes. Labels live in the dictionaries (src/i18n), in the same order as these
 // lists. Pages from the site plan that do not exist yet point at the section that covers them, so no link is dead.
-export const DOWNLOAD = "https://github.com/Plural-Organization/plural-code/releases/latest";
 export const REPO = "https://github.com/Plural-Organization/Plural";
 export const WEB = "/app";
 export const DOCS = "/docs";

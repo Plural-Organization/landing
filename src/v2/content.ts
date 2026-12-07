@@ -1,4 +1,4 @@
-export const DOWNLOAD = "https://github.com/Plural-Organization/plural-code/releases/latest";
+export const DOWNLOAD = "https://github.com/Plural-Organization/Plural/releases/latest";
 export const REPO = "https://github.com/Plural-Organization/Plural";
 export const WEB = "/app";
 export const DOCS = "/docs";

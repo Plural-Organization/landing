@@ -3,7 +3,7 @@ export const WEB_CLIENT = "/app";
 export const INSTALL = "curl -fsSL https://raw.githubusercontent.com/Plural-Organization/Plural/main/install.sh | sh";
 
 // Plural Code, the desktop app. These names stay the same across releases, so the links always fetch the newest build.
-const DESKTOP_RELEASES = "https://github.com/Plural-Organization/plural-code/releases/latest/download";
+const DESKTOP_RELEASES = `${REPO}/releases/latest/download`;
 export const DESKTOP = {
   arm64: `${DESKTOP_RELEASES}/Plural-Code-arm64.dmg`,
   x64: `${DESKTOP_RELEASES}/Plural-Code-x64.dmg`,

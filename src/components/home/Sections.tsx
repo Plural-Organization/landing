@@ -14,7 +14,8 @@ import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
 import MultiplayerHero from "./Multiplayer";
-import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB } from "./links";
+import { AGENT_HREFS, DOCS, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB } from "./links";
+import { useDownload } from "./useDownload";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
@@ -39,6 +40,7 @@ const HERO = process.env.NEXT_PUBLIC_HERO ?? "multiplayer";
 
 export function Hero() {
   const { t } = useI18n();
+  const download = useDownload();
   const stage = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
   const land = useTransform(scrollYProgress, [0, 1], ["-60px", "60px"]);
@@ -55,7 +57,7 @@ export function Hero() {
           {t.hero.text}
         </p>
         <div className="lead-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ "--d": ".5s" } as React.CSSProperties}>
-          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
           <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>}
@@ -290,6 +292,7 @@ export function Faq() {
 
 export function Closing() {
   const { t } = useI18n();
+  const download = useDownload();
   return (
     <section aria-labelledby="closing-title" className={`${wrap} py-16`}>
       <div className="rise relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-sheet bg-surface px-6 pt-16 pb-44 text-center sm:pb-48">
@@ -306,7 +309,7 @@ export function Closing() {
         </h2>
         <p className="max-w-md text-base text-fg-2">{t.closing.text}</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href={DOWNLOAD} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
           <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>
@@ -317,6 +320,7 @@ export function Closing() {
 
 export function Footer() {
   const { t, href } = useI18n();
+  const download = useDownload();
   const f = t.footer;
   const columns = [
     {
@@ -324,7 +328,7 @@ export function Footer() {
       links: [
         ...t.nav.productItems.slice(0, 5).map((l, k) => ({ label: l.label, href: href(PRODUCT_HREFS[k]!) })),
         { label: t.nav.pricing, href: href("/pricing") },
-        { label: t.nav.download, href: DOWNLOAD },
+        { label: t.nav.download, href: download },
       ],
     },
     { title: f.agents, links: t.nav.agentItems.map((l, k) => ({ label: l.label, href: href(AGENT_HREFS[k]!) })) },
