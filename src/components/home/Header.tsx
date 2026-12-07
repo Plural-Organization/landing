@@ -19,7 +19,8 @@ import { LOCALE_NAME, LOCALE_SHORT, LOCALES, localePath, stripLocale } from "@/i
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/lime/utils";
 import { shortLeft, useTimeLeft } from "./Countdown";
-import { AGENT_HREFS, DOCS, DOWNLOAD, PRODUCT_HREFS, REPO, UPDATES } from "./links";
+import { AGENT_HREFS, DOCS, PRODUCT_HREFS, REPO, UPDATES } from "./links";
+import { useDownload } from "./useDownload";
 import { PROMO } from "./promo";
 
 type Link = { label: string; note?: string; href: string };
@@ -82,6 +83,7 @@ function PromoBar({ left }: { left: number }) {
 /** Flat sticky header. It gets its bottom line only once the page scrolls under it. */
 export default function Header({ promo = true }: { promo?: boolean }) {
   const { t, href } = useI18n();
+  const download = useDownload();
   const left = useTimeLeft();
   const live = PROMO.on && left !== null && left > 0;
   const path = stripLocale(usePathname() ?? "/");
@@ -130,7 +132,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
               <Icon icon={LogoGithub} size={16} />
               {t.nav.github}
             </a>
-            <a href={DOWNLOAD} className={buttonVariants({ variant: "solid", size: "sm" })}>{t.nav.download}</a>
+            <a href={download} className={buttonVariants({ variant: "solid", size: "sm" })}>{t.nav.download}</a>
 
             <DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={t.nav.openMenu} className="md:hidden" />}>
