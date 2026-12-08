@@ -4,7 +4,7 @@ export const REPO = "https://github.com/Plural-Organization/Plural";
 export const WEB = "/app";
 export const DOCS = "/docs";
 export const UPDATES = "/updates";
-export const INSTALL = "curl -fsSL https://raw.githubusercontent.com/Plural-Organization/Plural/main/install.sh | sh";
+export const INSTALL = "curl -fsSL https://raw.githubusercontent.com/Plural-Organization/Plural/main/install.sh | sh -s -- --app";
 
 /** Site paths; pass them through href() from useI18n() so they keep the reader's language. */
 export const PRODUCT_HREFS = ["/#workspace", "/#features", "/#features", "/#features", "/#features", "/#surfaces"];

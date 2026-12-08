@@ -175,7 +175,7 @@ function Room({ dark }: { dark: boolean }) {
             <Avatar name="Aigerim Sadykova" size="sm" />
             <span className="text-sm font-medium text-fg">Aigerim</span>
           </div>
-          <Message from="user">{t.scenes.inbox.ask}</Message>
+          <Message from="user">{t.scenes.handoff.ask}</Message>
         </Card>
       </div>
       <div className="mp-float end-12 top-14 w-80" style={float("2.5deg", "-1.5s")}>
