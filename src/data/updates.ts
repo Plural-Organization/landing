@@ -15,6 +15,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.4.4",
+    date: "2026-12-08",
+    title: "Context, chat and connectors",
+    summary: "The team's knowledge, talk and tools move into the workspace, next to the agents.",
+    changes: {
+      new: [
+        "Pages for the organization and each channel: pinned ones reach every agent, the rest it searches.",
+        "Channel chat with topics, files and voice messages, direct messages and profiles.",
+        "Private rooms that a teammate enters on the owner's yes.",
+        "Connectors: add an MCP server once, and its key stays on the hub.",
+        "An agent can put a question to another room of the organization.",
+        "Switch channels, sessions and organizations from the keyboard.",
+      ],
+      improved: ["Rooms in the background are lighter on your computer."],
+      fixed: ["A short reconnect no longer fills the chat with joined and left lines."],
+    },
+  },
+  {
     version: "0.4.3",
     date: "2026-12-07",
     title: "Easier to install and update",

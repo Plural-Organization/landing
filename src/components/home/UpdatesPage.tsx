@@ -119,7 +119,7 @@ function Contents() {
           <li key={r.version}>
             <a href={`#${anchor(r.version)}`} className="flex min-h-8 flex-col justify-center rounded-control px-3 py-1.5 text-sm text-fg-2 no-underline hover:bg-surface hover:text-fg">
               <span className="font-mono text-fg">v{r.version}</span>
-              <span className="truncate">{r.title}</span>
+              <span className="text-pretty">{r.title}</span>
             </a>
           </li>
         ))}

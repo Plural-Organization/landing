@@ -227,3 +227,9 @@
 .lime .bubble::after { content: ""; position: absolute; bottom: -5px; inset-inline-start: 8px; width: 10px; height: 10px; background: inherit; rotate: 45deg; }
 .lime .bubble--ink { background: var(--ink); color: var(--fg-inverse); box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) { .lime .bubble { animation: pixel-bob 2.8s steps(4, end) infinite; } .lime .bubble--ink { animation-delay: -1.2s; } }
+
+/* Example conversations (Scene.tsx): each line arrives in turn, once, when the card comes into view. Without script
+   or with reduced motion they are all there from the start. */
+@media (prefers-reduced-motion: no-preference) {
+  .lime .scene[data-play] .beat { animation: lead-in .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * .65s + .15s); }
+}

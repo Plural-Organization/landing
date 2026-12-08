@@ -24,17 +24,17 @@ const STATE_WORD: Record<ToolCallStatus, string> = {running: 'Running', done: 'D
 
 function ToolCall({status, label, detail, className, ...props}: ToolCallProps) {
   return (
-    <div data-slot="tool-call" data-status={status} role="status" className={cn('flex min-h-9 items-center gap-2.5 rounded-field bg-surface px-3 py-1.5 text-sm', className)} {...props}>
+    <div data-slot="tool-call" data-status={status} role="status" className={cn('flex min-h-9 flex-wrap items-center gap-x-2.5 rounded-field bg-surface px-3 py-1.5 text-sm', className)} {...props}>
       <span className="flex size-4 shrink-0 items-center justify-center">
         {status === 'running' && <Spinner size={14} className="text-fg-2"/>}
         {status === 'done' && <Icon icon={Checkmark} size={16} className="text-success-text"/>}
         {status === 'failed' && <Icon icon={WarningFilled} size={16} className="text-danger-text"/>}
       </span>
       <span className="sr-only">{STATE_WORD[status]}: </span>
-      <span className={cn('min-w-0 truncate font-medium', status === 'failed' ? 'text-danger-text' : 'text-fg')}>{label}</span>
-      {/* The detail starts from zero width and takes only the room the label leaves, so a label that fits
-          stays whole and the detail truncates first. */}
-      {detail && <span className="min-w-0 flex-1 truncate text-end text-fg-3">{detail}</span>}
+      <span className={cn('min-w-0 font-medium break-words', status === 'failed' ? 'text-danger-text' : 'text-fg')}>{label}</span>
+      {/* Nothing is cut: a detail that does not fit beside the label moves to its own line. Changed from Lime,
+          which keeps one line and truncates; narrow cards and longer languages lost words that way. */}
+      {detail && <span className="max-w-full grow text-end break-words text-fg-3">{detail}</span>}
     </div>
   );
 }

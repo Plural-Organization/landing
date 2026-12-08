@@ -34,12 +34,12 @@ export default function Countdown({ ms }: { ms: number }) {
   const unit = (v: string, u: string, label: string) => (
     <span className="flex items-end gap-1">
       <span className="tabular-nums">{v}</span>
-      <span className="pb-1 text-sm font-medium text-fg-3" aria-hidden="true">{u}</span>
+      <span className="pb-1 text-xs font-medium text-fg-3 sm:text-sm" aria-hidden="true">{u}</span>
       <span className="sr-only">{label}</span>
     </span>
   );
   return (
-    <p role="timer" aria-label={t.time.timer(Number(d), Number(h), Number(m))} className="flex items-end gap-2 text-3xl font-semibold sm:gap-3">
+    <p role="timer" aria-label={t.time.timer(Number(d), Number(h), Number(m))} className="flex items-end gap-1 text-2xl font-semibold sm:gap-3 sm:text-3xl">
       {unit(d!, t.time.d, t.time.days)}:{unit(h!, t.time.h, t.time.hours)}:{unit(m!, t.time.m, t.time.minutes)}:{unit(s!, t.time.s, t.time.seconds)}
     </p>
   );

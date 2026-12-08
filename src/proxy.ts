@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-// English is the default language and has no prefix: /, /pricing and /updates are served from /en inside the
+// English is the default language and has no prefix: /, /pricing and the like are served from /en inside the
 // app, and /en/... redirects to the bare path so each page has one address. /ru and /kk need nothing here.
 // Nothing guesses the reader's language: everyone lands on English and picks another in the header.
 export function proxy(request: NextRequest) {
@@ -15,5 +15,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/pricing", "/updates", "/en", "/en/:path*"],
+  matcher: ["/", "/pricing", "/updates", "/use-cases", "/product/:path*", "/en", "/en/:path*"],
 };
