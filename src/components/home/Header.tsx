@@ -6,20 +6,20 @@ import LogoMark from "@/components/LogoMark";
 import { ChevronDown, Earth, Icon, LogoGithub, Menu } from "@/components/lime/icon";
 import { Badge } from "@/components/lime/ui/badge";
 import { Button, buttonVariants } from "@/components/lime/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/lime/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/lime/ui/dropdown-menu";
-import { LOCALE_NAME, LOCALE_SHORT, LOCALES, localePath, stripLocale } from "@/i18n/config";
+import { isLocalized, LOCALE_NAME, LOCALE_SHORT, LOCALES, localePath, stripLocale } from "@/i18n/config";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/lime/utils";
 import { shortLeft, useTimeLeft } from "./Countdown";
-import { AGENT_HREFS, DOCS, PRODUCT_HREFS, REPO, UPDATES } from "./links";
+import { AGENT_HREFS, DOCS, PRODUCT_HREFS, REPO, UPDATES, USE_CASES } from "./links";
 import { useDownload } from "./useDownload";
 import { PROMO } from "./promo";
 
@@ -68,6 +68,46 @@ function LanguageMenu({ path }: { path: string }) {
   );
 }
 
+/** The menu below the wide breakpoint: the whole screen, with rows a thumb can hit. */
+function MobileMenu({ product, pages, path }: { product: Link[]; pages: Link[]; path: string }) {
+  const { t, href } = useI18n();
+  const download = useDownload();
+  const row = "flex min-h-12 flex-col justify-center rounded-field px-3 py-2 text-base font-medium text-fg no-underline active:bg-surface-2 aria-[current=page]:bg-surface-2";
+  // A link to a section of the page you are on does not reload it, so the menu closes on every choice.
+  const link = (item: Link) => (
+    <li key={item.label}>
+      <DialogClose nativeButton={false} render={<a href={item.href} aria-current={item.href === href(path) ? "page" : undefined} />} className={row}>
+        {item.label}
+        {item.note && <span className="text-sm font-normal text-fg-2">{item.note}</span>}
+      </DialogClose>
+    </li>
+  );
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="ghost" size="icon" aria-label={t.nav.openMenu} className="lg:hidden" />}>
+        <Icon icon={Menu} size={20} />
+      </DialogTrigger>
+      <DialogContent className="start-0 top-0 flex h-dvh max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-4 rounded-none p-4 rtl:translate-x-0">
+        <DialogTitle className="flex min-h-8 items-center gap-2">
+          <LogoMark size={24} />
+          plural
+        </DialogTitle>
+        <nav aria-label={t.nav.main} className="flex flex-col gap-4">
+          <ul className="flex flex-col">{pages.map(link)}</ul>
+          <div className="flex flex-col gap-1 border-t border-line pt-4">
+            <p className="px-3 text-sm font-semibold text-fg-2">{t.nav.product}</p>
+            <ul className="grid sm:grid-cols-2">{product.map(link)}</ul>
+          </div>
+        </nav>
+        {/* The button's own class sets position, so the pinning is on its wrapper. */}
+        <div className="sticky -bottom-4 -mx-4 -mb-4 mt-auto flex shrink-0 flex-col bg-raised p-4">
+          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 /** The sale strip over the header, while the offer runs. */
 function PromoBar({ left }: { left: number }) {
   const { t, href } = useI18n();
@@ -89,8 +129,17 @@ export default function Header({ promo = true }: { promo?: boolean }) {
   const path = stripLocale(usePathname() ?? "/");
   const onPricing = path === "/pricing";
   const onUpdates = path === "/updates";
+  const onCases = path === USE_CASES;
   const product = t.nav.productItems.map((item, k) => ({ ...item, href: href(PRODUCT_HREFS[k]!) }));
   const agents = t.nav.agentItems.map((item, k) => ({ ...item, href: href(AGENT_HREFS[k]!) }));
+  const pages: Link[] = [
+    { label: t.nav.useCases, href: href(USE_CASES) },
+    { label: t.nav.agents, href: href("/#agents") },
+    { label: t.nav.pricing, href: href("/pricing") },
+    { label: t.nav.docs, href: DOCS },
+    { label: t.nav.updates, href: href(UPDATES) },
+    { label: t.nav.github, href: REPO },
+  ];
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     // Only crosses the threshold matter; scrolling further down does not touch React.
@@ -115,8 +164,9 @@ export default function Header({ promo = true }: { promo?: boolean }) {
             plural
           </a>
 
-          <nav aria-label={t.nav.main} className="hidden items-center gap-1 md:flex">
+          <nav aria-label={t.nav.main} className="hidden items-center gap-1 lg:flex">
             <NavMenu label={t.nav.product} items={product} />
+            <a href={href(USE_CASES)} aria-current={onCases ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onCases && "bg-surface-2 text-fg")}>{t.nav.useCases}</a>
             <NavMenu label={t.nav.agents} items={agents} />
             <a href={href("/pricing")} aria-current={onPricing ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onPricing && "bg-surface-2 text-fg")}>
               {t.nav.pricing}
@@ -127,32 +177,14 @@ export default function Header({ promo = true }: { promo?: boolean }) {
           </nav>
 
           <div className="ms-auto flex items-center gap-2">
-            <LanguageMenu path={path} />
-            <a href={REPO} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden lg:inline-flex")}>
+            {isLocalized(path) && <LanguageMenu path={path} />}
+            <a href={REPO} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden xl:inline-flex")}>
               <Icon icon={LogoGithub} size={16} />
               {t.nav.github}
             </a>
             <a href={download} className={buttonVariants({ variant: "solid", size: "sm" })}>{t.nav.download}</a>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={t.nav.openMenu} className="md:hidden" />}>
-                <Icon icon={Menu} size={20} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-60">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>{t.nav.product}</DropdownMenuLabel>
-                  {product.map((item) => (
-                    <DropdownMenuItem key={item.label} render={<a href={item.href} />}>{item.label}</DropdownMenuItem>
-                  ))}
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem render={<a href={href("/#agents")} />}>{t.nav.agents}</DropdownMenuItem>
-                <DropdownMenuItem render={<a href={href("/pricing")} aria-current={onPricing ? "page" : undefined} />}>{t.nav.pricing}</DropdownMenuItem>
-                <DropdownMenuItem render={<a href={DOCS} />}>{t.nav.docs}</DropdownMenuItem>
-                <DropdownMenuItem render={<a href={href(UPDATES)} aria-current={onUpdates ? "page" : undefined} />}>{t.nav.updates}</DropdownMenuItem>
-                <DropdownMenuItem render={<a href={REPO} />}>{t.nav.github}</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <MobileMenu product={product} pages={pages} path={path} />
           </div>
         </div>
       </header>

@@ -53,7 +53,7 @@ function Banner({ left }: { left: number | null }) {
                 <Y2KBackdrop tone="ink" className="absolute inset-0 -z-10" />
                 <p aria-label={p.offAria(PROMO.proOff)} className="giant bg-page ps-6 pe-10 pb-2 text-fg tabular-nums mix-blend-screen sm:ps-10 sm:pe-16">−{PROMO.proOff}%</p>
               </div>
-              <div className="flex flex-col items-center gap-2 rounded-panel bg-page px-6 py-4 shadow-card">
+              <div className="flex flex-col items-center gap-2 rounded-panel bg-page px-3 py-4 shadow-card sm:px-6">
                 <p className="text-lg font-semibold">{p.bannerLine(PROMO.proOff, PROMO.months)}</p>
                 <Countdown ms={left} />
               </div>

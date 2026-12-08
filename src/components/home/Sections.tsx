@@ -14,7 +14,7 @@ import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
 import MultiplayerHero from "./Multiplayer";
-import { AGENT_HREFS, DOCS, INSTALL, PRODUCT_HREFS, REPO, UPDATES, WEB } from "./links";
+import { AGENT_HREFS, DOCS, INSTALL, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
 import { useDownload } from "./useDownload";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
@@ -121,14 +121,17 @@ export function Agents() {
 
 // Small scenes for the feature list, drawn with the same parts as the app instead of screenshots.
 // They are illustrations: hidden from screen readers, since the text under each one says the same.
+// The card is at its narrowest between lg and xl: there the room names need the badge's space.
+const BADGE = "lg:max-xl:hidden";
+
 function RoomsScene() {
   const { t } = useI18n();
   const [a, b, c] = t.scenes.rooms;
   return (
-    <List variant="grouped">
-      <ListItem leading={<Avatar name="Aigerim Sadykova" size="sm" />} title={a!.title} description={a!.description} trailing={<Badge variant="accent">{t.scenes.shared}</Badge>} />
-      <ListItem leading={<Avatar name="Bek Omarov" size="sm" />} title={b!.title} description={b!.description} trailing={<Badge>{t.scenes.shared}</Badge>} />
-      <ListItem leading={<Avatar name="Dana Li" size="sm" />} title={c!.title} description={c!.description} trailing={<Badge variant="outline">{t.scenes.private}</Badge>} />
+    <List variant="grouped" className="[&_.truncate]:overflow-visible [&_.truncate]:whitespace-normal">
+      <ListItem leading={<Avatar name="Aigerim Sadykova" size="sm" />} title={a!.title} description={a!.description} trailing={<Badge variant="accent" className={BADGE}>{t.scenes.shared}</Badge>} />
+      <ListItem leading={<Avatar name="Bek Omarov" size="sm" />} title={b!.title} description={b!.description} trailing={<Badge className={BADGE}>{t.scenes.shared}</Badge>} />
+      <ListItem leading={<Avatar name="Dana Li" size="sm" />} title={c!.title} description={c!.description} trailing={<Badge variant="outline" className={BADGE}>{t.scenes.private}</Badge>} />
     </List>
   );
 }
@@ -250,7 +253,7 @@ export function HowItWorks() {
           <span className="ms-auto font-mono text-xs opacity-60">zsh</span>
         </div>
         <div className="flex items-center gap-3 py-3 ps-4 pe-3">
-          <code className="min-w-0 flex-1 truncate font-mono text-sm">
+          <code className="min-w-0 flex-1 font-mono text-sm break-all">
             <span aria-hidden="true" className="term__prompt">$ </span>{INSTALL}<span aria-hidden="true" className="term__caret" />
           </code>
           <CopyButton value={INSTALL} label={t.how.copy} variant="secondary" size="sm" />
@@ -290,7 +293,7 @@ export function Faq() {
   );
 }
 
-export function Closing() {
+export function Closing({ title, text }: { title?: string; text?: string }) {
   const { t } = useI18n();
   const download = useDownload();
   return (
@@ -305,9 +308,9 @@ export function Closing() {
           <span className="flex items-end gap-2"><PixelPerson tone="olive" size={36} bob delay={0.25} /><PixelPerson tone="grey" size={30} bob delay={0.8} /></span>
         </div>
         <h2 id="closing-title" className="max-w-xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-          <Words text={t.closing.title} />
+          <Words text={title ?? t.closing.title} />
         </h2>
-        <p className="max-w-md text-base text-fg-2">{t.closing.text}</p>
+        <p className="max-w-md text-base text-fg-2">{text ?? t.closing.text}</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
           <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
@@ -326,7 +329,8 @@ export function Footer() {
     {
       title: f.product,
       links: [
-        ...t.nav.productItems.slice(0, 5).map((l, k) => ({ label: l.label, href: href(PRODUCT_HREFS[k]!) })),
+        ...t.nav.productItems.map((l, k) => ({ label: l.label, href: href(PRODUCT_HREFS[k]!) })),
+        { label: t.nav.useCases, href: href(USE_CASES) },
         { label: t.nav.pricing, href: href("/pricing") },
         { label: t.nav.download, href: download },
       ],
@@ -337,8 +341,8 @@ export function Footer() {
   ];
   return (
     <footer className="border-t border-line">
-      <div className={`${wrap} grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-6`}>
-        <div className="flex flex-col gap-3 lg:col-span-2">
+      <div className={`${wrap} grid grid-cols-2 gap-x-4 gap-y-8 py-12 lg:grid-cols-6`}>
+        <div className="col-span-2 flex flex-col gap-3">
           <a href={href("/")} className="flex items-center gap-2 text-lg font-semibold tracking-tight text-fg no-underline">
             <LogoMark size={24} />
             plural
@@ -348,10 +352,10 @@ export function Footer() {
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-fg">{col.title}</p>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="inline-flex min-h-6 items-center text-sm text-fg-2 no-underline hover:text-fg">{l.label}</a>
+                  <a href={l.href} className="inline-flex min-h-8 items-center text-sm text-fg-2 no-underline hover:text-fg">{l.label}</a>
                 </li>
               ))}
             </ul>

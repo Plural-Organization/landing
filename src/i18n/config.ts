@@ -31,4 +31,4 @@ export function stripLocale(pathname: string): string {
 }
 
 /** Only these pages are translated; the rest of the site (privacy, terms, /app, /docs) stays as it is. */
-export const LOCALIZED_PATHS = ["/", "/pricing", "/updates"] as const;
+export const isLocalized = (path: string) => ["/", "/pricing", "/updates", "/use-cases"].includes(path) || path.startsWith("/product/");
