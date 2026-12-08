@@ -1,6 +1,6 @@
 # plural · landing
 
-The landing page for [Plural](https://github.com/Plural-Organization/Plural), the shared room for your coding agent. Built with [Next.js](https://nextjs.org) (App Router) and React.
+The landing page for [Plural](https://github.com/Plural-Organization/Plural), a workspace where a team and its agents work together. Built with [Next.js](https://nextjs.org) (App Router) and React.
 
 ## Develop
 
@@ -18,20 +18,16 @@ Node 22 or newer.
 
 ```text
 src/
-├── app/layout.tsx         html head, fonts, meta
-├── app/page.tsx           the page
-├── app/globals.css
-├── components/            server sections: nav, hero, terminal example, session log, install, footer
-├── islands/               client components ("use client") that run in the browser
-│   ├── Loader.tsx         the four people join the room, then the page appears through the glitch
-│   ├── RoleDiagram.tsx    the logo as a diagram of roles, with hover cards and dancing people
-│   └── CopyButton.tsx
-├── data/                  links, roles and the example session log
-├── lib/logo.ts            the pixel logo split into its four people
-public/favicon.svg         the logo as pixels
+├── app/(home)/[lang]/     home, pricing and updates, in en, ru and kk
+├── app/(site)/            privacy and terms
+├── components/home/       the sections of the current site
+├── i18n/                  every string; en.ts is the source
+├── data/updates*.ts       release notes
+└── v2/content.ts          plan ids and links
+public/shots/v2/           screenshots of the real app, shown in the hero
 ```
 
-Text lives in `src/data/` and the components, so most edits never touch the islands.
+The screenshots are taken from Plural's own UI (`app/` in the main repository) against its fake hub with a demo organization, at 1280×800 and 2x. Retake them when the app's layout changes.
 
 ## Deploy
 

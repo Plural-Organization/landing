@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import LogoMark from "@/components/LogoMark";
-import { Earth, Icon, Laptop, Mobile, Terminal } from "@/components/lime/icon";
+import { Earth, Icon, Laptop, Terminal } from "@/components/lime/icon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/lime/ui/accordion";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { CopyButton } from "@/components/lime/ui/copy-button";
@@ -133,32 +133,32 @@ function RoomsScene() {
   );
 }
 
-function InboxScene() {
+function HandoffScene() {
   const { t } = useI18n();
-  const x = t.scenes.inbox;
+  const x = t.scenes.handoff;
   return (
     <>
       <Message from="user">{x.ask}</Message>
-      <ToolCall status="done" label={x.sent} detail={x.sentDetail} />
-      <ToolCall status="running" label={x.opened} detail={x.openedDetail} />
+      <ToolCall status="done" label={x.took} detail={x.tookDetail} />
+      <ToolCall status="done" label={x.report} detail={x.reportDetail} />
     </>
   );
 }
 
-function PullScene() {
+function ContextScene() {
   const { t } = useI18n();
-  const x = t.scenes.pull;
+  const x = t.scenes.context;
   return (
     <>
-      <Message from="user">/pull #frontend Login screen</Message>
-      <ToolCall status="done" label={x.pulled} detail={x.tokens} />
+      <Message from="user">{x.ask}</Message>
+      <ToolCall status="done" label={x.searched} detail={x.detail} />
       <Message name={t.agents.plural}>{x.reply}</Message>
     </>
   );
 }
 
-/** The three steps of a write waiting for the host; the workspace's Approvals tab shows the same. */
-export function ApproveScene() {
+/** The three steps of a write waiting for the host. */
+function ApproveScene() {
   const { t } = useI18n();
   const x = t.scenes.approve;
   return (
@@ -170,8 +170,8 @@ export function ApproveScene() {
   );
 }
 
-const SCENES = [<RoomsScene key="rooms" />, <InboxScene key="inbox" />, <PullScene key="pull" />, <ApproveScene key="approve" />];
-const SURFACE_ICONS = [Laptop, Earth, Terminal, Mobile];
+const SCENES = [<HandoffScene key="handoff" />, <ContextScene key="context" />, <RoomsScene key="rooms" />, <ApproveScene key="approve" />];
+const SURFACE_ICONS = [Laptop, Earth, Terminal];
 
 // The feature bento: two wide cards and two narrow ones, crossing over between the rows. The last one, approvals,
 // is the ink card: it is the one promise about safety.
@@ -209,9 +209,9 @@ export function Features() {
           <h3 className="text-xl font-semibold tracking-tight text-fg">{t.features.surfacesTitle}</h3>
           <p className="text-base text-fg-2 text-pretty">{t.features.surfacesText}</p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+        <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-2">
           {t.features.surfaces.map((x, k) => (
-            <li key={x.title} className="surf flex items-center gap-4 rounded-panel bg-page p-4 shadow-card">
+            <li key={x.title} className="surf flex flex-col items-start gap-3 rounded-panel bg-page p-4 shadow-card">
               <span className="grid size-11 shrink-0 place-items-center rounded-field bg-accent-wash text-accent-line">
                 <Icon icon={SURFACE_ICONS[k]!} size={20} />
               </span>

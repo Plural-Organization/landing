@@ -15,6 +15,46 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.4.3",
+    date: "2026-12-07",
+    title: "Easier to install and update",
+    summary: "One command installs the Mac app, and the app updates itself from its own menu.",
+    changes: {
+      new: [
+        "Install the Mac app with install.sh --app: it downloads the newest build and checks it.",
+        "Update the app from Settings or the File menu.",
+      ],
+    },
+  },
+  {
+    version: "0.4.2",
+    date: "2026-12-06",
+    title: "The app carries its engine",
+    summary: "Download the Mac app and start: there is nothing else to install.",
+    changes: {
+      new: [
+        "The Mac app has the engine inside and replaces an older one that is still running.",
+        "Open Plural at login without a window, so the web app finds your computer.",
+      ],
+    },
+  },
+  {
+    version: "0.4.0",
+    date: "2026-12-05",
+    title: "Plural Workspaces",
+    summary: "Organizations, channels and shared rooms, in one app for the Mac and the browser.",
+    changes: {
+      new: [
+        "Create an organization, invite people and give each area of work a channel.",
+        "Share a room to a channel: members see it and join in one click. You choose who may share.",
+        "The web app and the Mac app are now the same app.",
+        "Attach any text file, PDFs and big screenshots.",
+      ],
+      improved: ["A new room starts faster."],
+      fixed: ["Stop ends the running command and everything it started, and a timed-out command says why."],
+    },
+  },
+  {
     version: "0.3.2",
     date: "2026-12-01",
     title: "Start like the desktop app",
