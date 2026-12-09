@@ -9,7 +9,7 @@ import { LimePortalProvider } from "@/lib/lime/portal";
 import { hasLocale, LOCALES } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/context";
 import { DICTS } from "@/i18n/dicts";
-import { alternates } from "@/i18n/meta";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 // Every page in three languages: /en is served at the bare paths through src/proxy.ts, /ru and /kk as they are.
 export const dynamicParams = false;
@@ -22,11 +22,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const { title, description } = DICTS[lang].meta;
   return {
-    title,
-    description,
+    metadataBase: new URL(SITE_URL),
     icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
-    openGraph: { title, description, type: "website", locale: lang },
-    alternates: alternates(lang, "/"),
+    ...pageMetadata(lang, "/", { title, description }),
   };
 }
 

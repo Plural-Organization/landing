@@ -6,9 +6,11 @@ import "@/components/home/game.css";
 import "@/components/home/violet.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
 import { I18nProvider } from "@/i18n/context";
+import { SITE_URL } from "@/lib/seo";
 
 // The legal pages. They are in English only, in the same design as the rest of the site.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
 };
 

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { LEGAL, REPO } from "@/data/site";
 
+// English only, so there are no language alternates, only the one address.
 export const metadata: Metadata = {
-  title: "Privacy Policy · Plural",
-  description: "What Plural keeps when your team works in it, what stays on your computer, what analytics records and how to delete your data.",
+  ...pageMetadata("en", "/privacy", {
+    title: "Privacy Policy · Plural",
+    description: "What Plural keeps when your team works in it, what stays on your computer, what analytics records and how to delete your data.",
+  }),
+  alternates: { canonical: "/privacy" },
 };
 
 const mail = <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
@@ -86,7 +91,7 @@ export default function Privacy() {
           body: (
             <>
               <p>We use PostHog, hosted in the European Union. We do not record your screen or typing, and we do not use advertising trackers. We never send message or prompt text, file names, commands, room identifiers or links.</p>
-              <p><strong>This website</strong> counts page visits: the page, when it was opened and left, the referring page, campaign tags in the address, and your browser, operating system, screen size and language. Query strings and fragments are removed from addresses. It sets no cookies. PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. If you arrive through a link with campaign tags, they are kept in your browser&apos;s session storage until you close the tab. Nothing is collected if your browser sends Do Not Track or Global Privacy Control.</p>
+              <p><strong>This website</strong> counts page visits and clicks on its download, copy, web app, GitHub and docs buttons: the page, which button and where on the page, when it was opened and left, the referring page, campaign tags in the address, and your browser, operating system, screen size and language. Query strings and fragments are removed from addresses. It sets no cookies. PostHog derives an anonymous identifier on its servers from your IP address, browser details and a value that changes daily. If you arrive through a link with campaign tags, they are kept in your browser&apos;s session storage until you close the tab. Nothing is collected if your browser sends Do Not Track or Global Privacy Control.</p>
               <p><strong>The web app</strong> at plrl.host/app asks first. If you agree, it records a fixed list of actions, such as opening the app, sending a message or joining a room, with your role and how many people were connected. They are linked to your account id when you are signed in, and to a random id kept in your browser when you are not.</p>
               <p><strong>The Mac app</strong> also asks first, and sends nothing until you agree. It records a similar list of actions, with the app version, your system and the kind of model you set up. When you are signed in, the events are linked to your account: they carry a hash of your <strong>email address</strong>, and the address itself is saved on your analytics profile. This includes what the app sent from this computer before you signed in. You can turn it off in Settings.</p>
               <p>The command line host sends no analytics. We count downloads of release files from GitHub as totals only.</p>

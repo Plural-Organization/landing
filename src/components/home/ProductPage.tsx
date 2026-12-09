@@ -3,12 +3,13 @@
 import { getImageProps } from "next/image";
 import { Badge } from "@/components/lime/ui/badge";
 import { buttonVariants } from "@/components/lime/ui/button";
-import { type PagesCopy, SLUGS, type Slug } from "@/content/pages/types";
+import { CopyButton } from "@/components/lime/ui/copy-button";
+import type { PagesCopy, ProductCopy, Slug, Story } from "@/content/pages/types";
 import { useI18n } from "@/i18n/context";
 import { Words } from "./Ambient";
 import Dither from "./Dither";
 import Header from "./Header";
-import { PRODUCT_HREFS, WEB } from "./links";
+import { AGENT_PROMPT, WEB } from "./links";
 import Scene from "./Scene";
 import { Closing, Footer } from "./Sections";
 import { useDownload } from "./useDownload";
@@ -44,12 +45,23 @@ function Shot({ slug, alt }: { slug: Slug; alt: string }) {
   );
 }
 
-export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCopy }) {
+type Props = {
+  page: ProductCopy;
+  /** Which capture of the app the page shows. */
+  shot: Slug;
+  ui: PagesCopy["ui"];
+  /** A moment of the use case page where this part shows up. */
+  story?: Story;
+  /** Links to the pages next to this one, with their language already in the address. */
+  others: { title: string; links: { href: string; label: string; note: string }[] };
+  /** The setup prompt for the reader's own agent, on the agents' pages. */
+  prompt?: { title: string; text: string; copy: string };
+};
+
+// The page of one part of the product (/product/…) or of one agent (/agents/…): the same shape, different words.
+export default function ProductPage({ page, shot, ui, story, others, prompt }: Props) {
   const { t, href } = useI18n();
   const download = useDownload();
-  const page = copy.product[slug];
-  const story = copy.cases.stories.find((s) => s.uses.includes(slug));
-  const others = SLUGS.map((s, k) => ({ slug: s, href: href(PRODUCT_HREFS[k]!), ...t.nav.productItems[k]! })).filter((o) => o.slug !== slug);
   return (
     <div className="min-h-dvh">
       <Header />
@@ -65,7 +77,7 @@ export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCop
               <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
             </div>
           </div>
-          <Scene title={page.sceneTitle} beats={page.scene} replay={copy.ui.replay} />
+          <Scene title={page.sceneTitle} beats={page.scene} replay={ui.replay} />
         </section>
 
         <section aria-labelledby="shot-title" className={`${wrap} py-8`}>
@@ -77,7 +89,7 @@ export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCop
               <h2 id="shot-title" className={h2}>{page.shotTitle}</h2>
               <p className="text-base text-fg-2 text-pretty">{page.shotText}</p>
             </div>
-            <Shot slug={slug} alt={page.shotTitle} />
+            <Shot slug={shot} alt={page.shotTitle} />
           </div>
         </section>
 
@@ -92,6 +104,17 @@ export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCop
               </li>
             ))}
           </ol>
+          {prompt && (
+            <div className="mx-auto mt-12 flex max-w-3xl flex-col gap-3 rounded-sheet bg-surface p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold text-fg">{prompt.title}</h3>
+                <CopyButton value={AGENT_PROMPT} variant="secondary" size="sm" data-track="copy_agent_prompt">{prompt.copy}</CopyButton>
+              </div>
+              <p className="text-base text-fg-2 text-pretty">{prompt.text}</p>
+              {/* The prompt is for the agent, so it stays in English in every language. */}
+              <pre lang="en" className="max-h-72 overflow-auto rounded-panel border border-line bg-page p-4 font-mono text-sm whitespace-pre-wrap text-fg">{AGENT_PROMPT}</pre>
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="details-title" className={`${wrap} py-12`}>
@@ -101,7 +124,7 @@ export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCop
               <li key={d.title} className="rise flex flex-col gap-2 rounded-sheet bg-surface p-6">
                 <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-fg">
                   {d.title}
-                  {d.soon && <Badge variant="outline">{copy.ui.soon}</Badge>}
+                  {d.soon && <Badge variant="outline">{ui.soon}</Badge>}
                 </h3>
                 <p className="text-base text-fg-2 text-pretty">{d.text}</p>
               </li>
@@ -120,22 +143,22 @@ export default function ProductPage({ slug, copy }: { slug: Slug; copy: PagesCop
 
         <section aria-labelledby="related-title" className={`${wrap} py-12`}>
           <div className="flex flex-col items-start gap-3 rounded-sheet border border-line p-6 sm:p-8">
-            <h2 id="related-title" className={h2}>{copy.ui.related}</h2>
+            <h2 id="related-title" className={h2}>{ui.related}</h2>
             {story && (
               <a href={href(`/use-cases#${story.id}`)} className="flex min-h-11 flex-col gap-1 text-fg no-underline">
                 <span className="text-lg font-semibold underline underline-offset-4">{story.title}</span>
                 <span className="max-w-prose text-base text-fg-2 text-pretty">{story.text}</span>
               </a>
             )}
-            <a href={href("/use-cases")} className={buttonVariants({ variant: "secondary" })}>{copy.ui.allUseCases}</a>
+            <a href={href("/use-cases")} className={buttonVariants({ variant: "secondary" })}>{ui.allUseCases}</a>
           </div>
         </section>
 
         <nav aria-labelledby="more-title" className={`${wrap} py-12`}>
-          <h2 id="more-title" className={h2}>{copy.ui.more}</h2>
+          <h2 id="more-title" className={h2}>{others.title}</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((o) => (
-              <li key={o.slug}>
+            {others.links.map((o) => (
+              <li key={o.href}>
                 <a href={o.href} className="surf flex h-full flex-col gap-1 rounded-panel border border-line bg-page p-4 text-fg no-underline">
                   <span className="text-base font-semibold">{o.label}</span>
                   <span className="text-sm text-fg-2">{o.note}</span>

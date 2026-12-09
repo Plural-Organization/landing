@@ -4,6 +4,10 @@
 export const SLUGS = ["handoff", "context", "rooms", "connectors", "approvals", "apps"] as const;
 export type Slug = (typeof SLUGS)[number];
 
+// The pages for each agent a team can bring, in the order of the nav's Agents menu.
+export const AGENT_SLUGS = ["claude-code", "codex", "plural", "other"] as const;
+export type AgentSlug = (typeof AGENT_SLUGS)[number];
+
 /** One line of an example conversation. */
 export type Beat =
   | { who: string; say: string }

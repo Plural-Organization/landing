@@ -256,7 +256,7 @@ export function HowItWorks() {
           <code className="min-w-0 flex-1 font-mono text-sm break-all">
             <span aria-hidden="true" className="term__prompt">$ </span>{INSTALL}<span aria-hidden="true" className="term__caret" />
           </code>
-          <CopyButton value={INSTALL} label={t.how.copy} variant="secondary" size="sm" />
+          <CopyButton value={INSTALL} label={t.how.copy} variant="secondary" size="sm" data-track="copy_curl" />
         </div>
       </div>
     </section>
