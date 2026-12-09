@@ -1,7 +1,8 @@
 // The web client lives on its own deployment; /app serves it from here. Its files are relative
 // (./assets/…), which from /app resolve to /assets/…, so that path goes to the client too. The client also references its
 // start-page pixel art by the absolute path /art/…, so that goes to the client as well.
-const WEB_CLIENT = "https://plural-room.vercel.app";
+// Built by the `plural-app` Vercel project from `app/` of the Plural repository on every push to main.
+const WEB_CLIENT = "https://plural-app-orpin.vercel.app";
 const DOCS = "https://docs-six-lilac.vercel.app";
 
 /** @type {import('next').NextConfig} */
