@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import UseCasesPage from "@/components/home/UseCasesPage";
 import { PAGES } from "@/content/pages";
 import { hasLocale } from "@/i18n/config";
-import { alternates } from "@/i18n/meta";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/use-cases">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { ...PAGES[lang].cases.meta, alternates: alternates(lang, "/use-cases") };
+  return pageMetadata(lang, "/use-cases", PAGES[lang].cases.meta);
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/use-cases">) {

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { LEGAL } from "@/data/site";
 
+// English only, so there are no language alternates, only the one address.
 export const metadata: Metadata = {
-  title: "Terms of Service · Plural",
-  description: "The terms for using Plural: accounts, organizations, the agents on your computer and the hosted service.",
+  ...pageMetadata("en", "/terms", {
+    title: "Terms of Service · Plural",
+    description: "The terms for using Plural: accounts, organizations, the agents on your computer and the hosted service.",
+  }),
+  alternates: { canonical: "/terms" },
 };
 
 const mail = <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
