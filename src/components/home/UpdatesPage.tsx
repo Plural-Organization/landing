@@ -11,7 +11,7 @@ import Header from "./Header";
 import { REPO } from "./links";
 import { PixelPerson, Sparkle } from "./Pixel";
 import { Footer } from "./Sections";
-import { useDownload } from "./useDownload";
+import { DownloadButton } from "./DownloadButton";
 import { Y2KBackdrop } from "./Y2K";
 
 // /updates on Lime: the release notes from src/data/updates.ts, newest first, with a table of contents
@@ -32,7 +32,6 @@ function Hero() {
   const { t, locale } = useI18n();
   const releases = releasesIn(locale);
   const latest = releases[0]!;
-  const download = useDownload();
   return (
     <section className="px-2 pt-2 sm:px-4">
       <div className="relative isolate overflow-hidden rounded-sheet border border-line">
@@ -47,9 +46,9 @@ function Hero() {
               {t.updates.text}
             </p>
             <p className="text-base text-fg-2">{t.updates.how}</p>
-            <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+            <DownloadButton label={t.hero.download} />
           </div>
-          <Image src="/shots/v2/room.png" alt={t.updates.shotAlt} width={2560} height={1600} sizes="(min-width: 1024px) 560px, 1px" className="hidden h-auto w-full rounded-sheet border border-line shadow-card lg:block" />
+          <Image src="/shots/v4/approval.png" alt={t.updates.shotAlt} width={2560} height={1600} sizes="(min-width: 1024px) 560px, 1px" className="hidden h-auto w-full rounded-sheet border border-line shadow-card lg:block" />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute end-6 bottom-4 hidden items-end gap-2 xl:flex">
           <Sparkle className="mb-12" tone="ink" />

@@ -15,6 +15,7 @@ import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
 import MultiplayerHero from "./Multiplayer";
 import { AGENT_HREFS, DOCS, INSTALL, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
+import { DownloadButton } from "./DownloadButton";
 import { useDownload } from "./useDownload";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
@@ -40,7 +41,6 @@ const HERO = process.env.NEXT_PUBLIC_HERO ?? "multiplayer";
 
 export function Hero() {
   const { t } = useI18n();
-  const download = useDownload();
   const stage = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
   const land = useTransform(scrollYProgress, [0, 1], ["-60px", "60px"]);
@@ -57,7 +57,7 @@ export function Hero() {
           {t.hero.text}
         </p>
         <div className="lead-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ "--d": ".5s" } as React.CSSProperties}>
-          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <DownloadButton label={t.hero.download} />
           <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>}
@@ -295,7 +295,6 @@ export function Faq() {
 
 export function Closing({ title, text }: { title?: string; text?: string }) {
   const { t } = useI18n();
-  const download = useDownload();
   return (
     <section aria-labelledby="closing-title" className={`${wrap} py-16`}>
       <div className="rise relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-sheet bg-surface px-6 pt-16 pb-44 text-center sm:pb-48">
@@ -312,7 +311,7 @@ export function Closing({ title, text }: { title?: string; text?: string }) {
         </h2>
         <p className="max-w-md text-base text-fg-2">{text ?? t.closing.text}</p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <DownloadButton label={t.hero.download} />
           <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
         </div>
       </div>

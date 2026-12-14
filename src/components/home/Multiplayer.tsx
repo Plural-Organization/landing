@@ -10,7 +10,7 @@ import { Card } from "@/components/lime/ui/card";
 import { Status } from "@/components/lime/ui/status";
 import { useI18n } from "@/i18n/context";
 import { WEB } from "./links";
-import { useDownload } from "./useDownload";
+import { DownloadButton } from "./DownloadButton";
 import { type GridOptions, NeonGrid, Orb, type OrbKind } from "./HeroBackdrops";
 import { PixelPerson } from "./Pixel";
 import { type Backdrop, VIOLET, Y2KBackdrop } from "./Y2K";
@@ -210,7 +210,6 @@ function Room({ dark }: { dark: boolean }) {
 
 export default function MultiplayerHero() {
   const { t } = useI18n();
-  const download = useDownload();
   const m = t.multiplayer;
   const still = useStill();
   const bg = useHeroBg();
@@ -250,7 +249,7 @@ export default function MultiplayerHero() {
         )}
       </p>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-        <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+        <DownloadButton label={t.hero.download} />
         <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
       </div>
     </div>

@@ -15,6 +15,142 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.4.11",
+    date: "2026-12-13",
+    title: "Long sessions stay signed in",
+    summary: "A session open for more than a day keeps working.",
+    changes: {
+      fixed: [
+        "A session open longer than a day no longer refuses commands with token expired: the host renews its tokens in time, and 0.4.9 and 0.4.10 apps get them without an update.",
+      ],
+    },
+  },
+  {
+    version: "0.4.10",
+    date: "2026-12-13",
+    title: "Your phone as the host, and a safer agent",
+    summary: "Open your own room from a paired browser and you are its host there too. Plural starts on the agent you already have. The terminal client is gone: you work in the desktop app and the browser, and plural-host is now plural.",
+    changes: {
+      new: [
+        "A browser paired with your computer joins its rooms as the host: prompt and approve from your phone too.",
+        "Clone a GitHub repository and open it as a project, next to every Open a project folder.",
+        "With nothing picked, sessions run on the agent app already on your computer: Claude Code, Codex, Gemini and others.",
+        "Pick your status emoji from a set instead of typing it.",
+        "Claude Fable 5.2 in the Claude Code and Anthropic model lists.",
+      ],
+      improved: [
+        "Setup ends with one button, Go to Plural.",
+        "Writes to files that make other programs run something, like .git, .mcp.json or CI workflows, always ask the host, in every mode.",
+        "The agent never reads credential stores in your home folder, and a workspace's MCP servers stay off until the host turns them on.",
+        "Pairing goes only through Plural's relay, and linking plural login asks you to type the code Plural showed you.",
+        "The relay holds firmer limits on message size, speed and rooms.",
+      ],
+      fixed: [
+        "A pairing link opened over a page that is already open works like on a fresh load.",
+        "The usage notice in setup no longer covers the Continue button.",
+      ],
+    },
+  },
+  {
+    version: "0.4.9",
+    date: "2026-12-12",
+    title: "Encrypted rooms, handoff and the bell",
+    shot: { src: "/shots/v4/handoff-ask.png", width: 2560, height: 1600, alt: "Bek's inbox in the Plural desktop app: from Alia Karimova a handoff, a review of fix/login-redirect and a task to switch the checkout cookie to SameSite=Lax.", frame: "Plural" },
+    summary: "What you say to a session is sealed between you and its host, work passes between colleagues, and one bell gathers all that waits for you.",
+    changes: {
+      new: [
+        "Rooms are encrypted between each person and the host, and a session shows whether the relay can read it.",
+        "Hand a task to a colleague's agent: it runs on their computer and the answer comes back to you. The sent list shows what is still out.",
+        "One bell in the title bar for all that waits: messages, mentions, approvals and tasks.",
+        "Telegram and Discord in the desktop settings.",
+        "Living wallpapers, mention alerts, a reply button, coloured tags and avatars in rooms.",
+        "Open a file from a reply in your own editor.",
+        "A search of the context also finds what was said in the channels' chats.",
+      ],
+      improved: [
+        "Idle Claude processes, the built-in browser and the warm host no longer hold memory.",
+        "A smoother mission control and easier to read replies.",
+      ],
+      fixed: [
+        "Voice messages on macOS ask for the microphone instead of recording silence.",
+        "The agent's question goes only to the person whose prompt it is answering.",
+      ],
+    },
+  },
+  {
+    version: "0.4.8",
+    date: "2026-12-11",
+    title: "Changes, from diff to push",
+    shot: { src: "/shots/v4/done.png", width: 2560, height: 1600, alt: "A Plural session after the host allowed the edit: the diff of src/auth/session.ts changes SameSite=Strict to SameSite=Lax, and the agent says the tests still pass.", frame: "Plural" },
+    summary: "Review and ship the agent's work without leaving the session, and keep a room to yourself until you share it.",
+    changes: {
+      new: [
+        "Changes works in every repository of the session's folder: read a whole repository's diff, resolve conflicts, push, stash and read the history.",
+        "A room stays on your computer until you share it, and limits count only the rooms you share.",
+        "Turn the relay on and off under a running room.",
+        "A search of the context names the section that matched and asks the channel's connectors too. Owners and admins see what was searched.",
+      ],
+      improved: [
+        "Working dots instead of spinners and no idle loops: the app asks less of your computer.",
+        "A signed-in host keeps its room while away.",
+      ],
+      fixed: [
+        "A picture sent in a channel is not lost when you leave the chat.",
+        "Attaching a file no longer empties the message box.",
+        "A preview the host opened waits for its server and loads by itself.",
+        "The Claude login is renewed instead of shown as expired.",
+      ],
+    },
+  },
+  {
+    version: "0.4.7",
+    date: "2026-12-10",
+    title: "Pick up past sessions",
+    summary: "Continue your Claude Code and Codex sessions in Plural, and answer the agent in your own words.",
+    changes: {
+      new: [
+        "Pick up past sessions by folder and read them like Plural's own.",
+        "Open the files the agent names in its replies.",
+        "Skills can be always on.",
+      ],
+      improved: [
+        "Calmer approval and question cards that show every word.",
+        "Answer the agent's question with a sentence, not only a choice.",
+      ],
+      fixed: [
+        "A session keeps its agent and permission mode.",
+        "A past session from an agent the page does not know no longer blanks the page.",
+      ],
+    },
+  },
+  {
+    version: "0.4.6",
+    date: "2026-12-10",
+    title: "Everyday fixes",
+    summary: "Bugs we found using Plural ourselves, every day.",
+    changes: {
+      fixed: [
+        "A round of small fixes across the app, found while working in Plural day to day.",
+      ],
+    },
+  },
+  {
+    version: "0.4.5",
+    date: "2026-12-09",
+    title: "Inbox, @Plural and the phone",
+    summary: "Send work to a colleague, ask @Plural in a channel, and take Plural with you on your phone.",
+    changes: {
+      new: [
+        "An inbox for work between colleagues: /ask, /task, /review and /tell send a card they can start in a new session.",
+        "Rules per sender decide which cards run by themselves.",
+        "@Plural answers in the channel chat, and a new team gets its first steps.",
+        "A phone layout, new sessions inside an organization, and back and forward.",
+        "Continue Claude Code and Codex sessions.",
+        "All settings in one window.",
+      ],
+    },
+  },
+  {
     version: "0.4.4",
     date: "2026-12-08",
     title: "Context, chat and connectors",

@@ -6,9 +6,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/lime/ui/t
 import { useI18n } from "@/i18n/context";
 
 // The real app, not a drawing of it: screenshots of the shared UI (plural/app) with a demo organization.
-// Retake them in public/shots/v2 when the app's layout changes.
+// Retake them in public/shots/v4 when the app's layout changes.
 
 const VIEWS = ["handoff", "room", "chat", "context", "mission"] as const;
+// The capture each tab shows.
+const FILE: Record<(typeof VIEWS)[number], string> = { handoff: "handoff-ask", room: "approval", chat: "chat", context: "context", mission: "mission" };
 
 export default function Workspace() {
   const { t } = useI18n();
@@ -25,7 +27,7 @@ export default function Workspace() {
         {VIEWS.map((v) => (
           <TabsContent key={v} value={v}>
             <Image
-              src={`/shots/v2/${v}.png`}
+              src={`/shots/v4/${FILE[v]}.png`}
               alt={w.shots[v]}
               width={2560}
               height={1600}
