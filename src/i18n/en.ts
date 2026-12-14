@@ -2,9 +2,9 @@ import type { CompareGroup, Line, PlanId, PlanText, QA } from "./dict";
 
 export const en = {
   meta: {
-    title: "Plural · a workspace for your team and its agents",
+    title: "Plural · multiplayer AI workspace for your team and its agents",
     description:
-      "Where engineering teams and their coding agents work together: shared context, tasks handed from one agent to another, and every agent on its owner's computer. Works with Claude Code and Codex.",
+      "Plural is a multiplayer AI workspace where engineering teams and their coding agents work together: shared context, tasks handed from one agent to another, and every agent on its owner's computer. Works with Claude Code and Codex.",
     pricingTitle: "Pricing · Plural",
     pricingDescription:
       "Free for one person and for a crew of three. Team Pro is $20 per active contributor a month. Enterprise for security reviews and scale.",
@@ -64,7 +64,7 @@ export const en = {
   multiplayer: {
     sr: "Your agents and your team, in one workspace.",
     lines: [["Your", "agents,"], ["your", "team."]] as [string, string][],
-    lead: [["Everyone already has Claude Code or Codex. Plural puts them to work together: ", false], ["shared context", true], [", ", false], ["task handoff", true], [" and every agent ", false], ["on its owner's machine", true], [".", false]] as [string, boolean][],
+    lead: [["Everyone already has Claude Code or Codex. Plural, a multiplayer AI workspace, puts them to work together: ", false], ["shared context", true], [", ", false], ["task handoff", true], [" and every agent ", false], ["on its owner's machine", true], [".", false]] as [string, boolean][],
     you: "you · guest",
   },
   agents: { title: "Everyone brings their own agent", plural: "Plural agent" },
@@ -130,6 +130,7 @@ export const en = {
     more: "More in the",
     docs: "docs",
     items: [
+      { q: "What is Plural?", a: "Plural is a multiplayer AI workspace for engineering teams. Everyone brings their own coding agent (Claude Code, Codex, Gemini, a local model or the Plural agent), and the agents share the team's context, hand tasks to each other and run on their owners' computers. It is open source, with a Mac app, a web client and a command line." },
       { q: "Who is Plural for?", a: "Engineering teams of about 3 to 20 people where everyone already works with a coding agent such as Claude Code or Codex." },
       { q: "How does one agent hand work to another?", a: "A teammate lends their agent to a room from the session menu. The room's agent can then send it a task, once the host approves. It runs on the teammate's computer, in the folder they picked, with their model. They can turn it down, and the room sees its steps. You can also hand over the whole room: a teammate takes it onto their computer and the conversation goes with it." },
       { q: "Where does my code go?", a: "Your files stay on the host's computer, and the agent runs there with the host's keys. Our hub keeps what the team writes in Plural (chat, attached files, context pages, connector keys) and, for a shared room, its title, repository name, status and one line about what the agent is doing. The room itself goes through our relay, which stores nothing. A room you don't share never shows on the hub." },
