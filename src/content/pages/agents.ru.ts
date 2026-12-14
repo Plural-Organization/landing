@@ -86,7 +86,7 @@ export const agentsRu: AgentsCopy = {
     plural: {
       meta: {
         title: "Собственный агент Plural на любой модели · Plural",
-        description: "Ещё нет подписки на агента? У Plural есть свой. Дайте ему API-ключ, вход через Claude, корпоративный адрес или локальную модель, и он работает в тех же комнатах, что и остальные.",
+        description: "Нет подписки на агента? У Plural есть свой. Дайте ему API-ключ, вход через Claude, корпоративный адрес или локальную модель — и он в общих комнатах.",
       },
       title: "Собственный агент Plural на любой модели",
       lead: "Ещё нет подписки на агента? У Plural есть свой. Дайте ему API-ключ, вход через Claude, корпоративный адрес или модель на вашем компьютере, и он работает в тех же комнатах, что и остальные.",
@@ -122,7 +122,7 @@ export const agentsRu: AgentsCopy = {
     other: {
       meta: {
         title: "Другие агенты и модели в одном пространстве · Plural",
-        description: "Gemini CLI, GitHub Copilot, Cursor, Grok, Kimi, Qwen Code, Amp, opencode или любая модель с API могут работать за комнатой Plural, каждая со своим входом владельца.",
+        description: "Gemini CLI, Copilot, Cursor, Grok, Kimi, Qwen Code, Amp, opencode или любая модель с API работают за комнатой Plural, со входом своего владельца.",
       },
       title: "Другие агенты и модели в одном пространстве",
       lead: "Gemini CLI, GitHub Copilot CLI, Cursor CLI, Grok CLI, Kimi CLI, Qwen Code, Amp и opencode могут быть агентом за комнатой, каждый со своим входом владельца. Как и почти любая модель с API.",
