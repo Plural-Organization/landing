@@ -13,7 +13,7 @@ export const agentsEn: AgentsCopy = {
     "claude-code": {
       meta: {
         title: "Claude Code for your whole team · Plural",
-        description: "Keep using Claude Code with your own sign-in. Plural adds the team around it: shared context, tasks handed to a colleague's agent, and approval before anything is written.",
+        description: "Keep Claude Code and your own sign-in. Plural adds the team: shared context, tasks for a colleague's agent, and approval before anything is written.",
       },
       title: "Claude Code for your whole team",
       lead: "Everyone keeps their own Claude Code, signed in on their own Mac. Plural puts them in one workspace, so what one agent learns the others can read, and a task can move to a colleague's agent.",
@@ -86,7 +86,7 @@ export const agentsEn: AgentsCopy = {
     plural: {
       meta: {
         title: "Plural's own agent, on any model · Plural",
-        description: "No agent subscription yet? Plural has its own agent. Give it an API key, a Claude sign-in, a company endpoint or a local model, and it works in the same rooms as everyone else's.",
+        description: "No agent subscription? Plural has its own. Give it an API key, a Claude sign-in, a company endpoint or a local model, and it joins the same rooms.",
       },
       title: "Plural's own agent, on any model",
       lead: "No agent subscription yet? Plural has its own agent. Give it an API key, a Claude sign-in, a company endpoint or a model on your own computer, and it works in the same rooms as everyone else's.",
@@ -122,7 +122,7 @@ export const agentsEn: AgentsCopy = {
     other: {
       meta: {
         title: "Other agents and models in the same workspace · Plural",
-        description: "Gemini CLI, GitHub Copilot, Cursor, Grok, Kimi, Qwen Code, Amp, opencode or any model with an API can run behind a Plural room, each with its owner's own sign-in.",
+        description: "Gemini CLI, Copilot, Cursor, Grok, Kimi, Qwen Code, Amp, opencode or any API model can run behind a Plural room, with its owner's own sign-in.",
       },
       title: "Other agents and models, same workspace",
       lead: "Gemini CLI, GitHub Copilot CLI, Cursor CLI, Grok CLI, Kimi CLI, Qwen Code, Amp and opencode can each be the agent behind a room, with their owner's own sign-in. So can almost any model that has an API.",

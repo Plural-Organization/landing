@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: "Plural · multiplayer AI workspace for your team and its agents",
     description:
-      "Plural is a multiplayer AI workspace where engineering teams and their coding agents work together: shared context, tasks handed from one agent to another, and every agent on its owner's computer. Works with Claude Code and Codex.",
+      "Plural is a multiplayer AI workspace for engineering teams and their coding agents: shared context and task handoff. Works with Claude Code and Codex.",
     pricingTitle: "Pricing · Plural",
     pricingDescription:
       "Free for one person and for a crew of three. Team Pro is $20 per active contributor a month. Enterprise for security reviews and scale.",
