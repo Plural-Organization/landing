@@ -13,6 +13,20 @@ const nextConfig = {
   images: { qualities: [75, 90] },
   // Lets a phone reach `next dev` through a Cloudflare quick tunnel; without it the page loads but never hydrates.
   allowedDevOrigins: ["*.trycloudflare.com"],
+  // No other site may show a page of this domain in a frame: in the app, a click a person means for that
+  // site could approve a command. 'self' and not 'none', because the app frames a page of its own.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/docs", destination: `${DOCS}/docs` },
