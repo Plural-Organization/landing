@@ -82,7 +82,7 @@ export default function DownloadPage() {
                   <div className="mt-auto flex flex-col gap-2">
                     <p className="text-sm text-pretty text-fg-2">{p.macNote}</p>
                     <div className="flex items-center gap-2 rounded-control border border-line bg-surface py-1 ps-3 pe-1">
-                      <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap text-fg [scrollbar-width:none]">{UNQUARANTINE}</code>
+                      <code className="min-w-0 flex-1 py-1 font-mono text-[13px] break-all text-fg">{UNQUARANTINE}</code>
                       <CopyButton value={UNQUARANTINE} label={d.copy} size="icon-sm" />
                     </div>
                   </div>
