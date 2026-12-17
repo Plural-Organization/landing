@@ -15,6 +15,51 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.4.13",
+    date: "2026-12-17",
+    title: "Plural on Windows and Linux",
+    summary: "The desktop app now runs on Windows and Linux too. The agent asks a teammate's agent questions, and the host's consent stays the host's.",
+    changes: {
+      new: [
+        "The desktop app for Windows (an .exe installer) and Linux (an AppImage and a .deb for x64 and ARM64), with the engine inside.",
+        "The room's agent can ask a teammate's agent a question. It is answered by reading only, and the lender can let questions through without being asked each time.",
+        "Every emoji with search, Plural's own stickers, formatted text and GIFs in chat. A reaction shows who put it.",
+        "Two living wallpapers, Dots and Phase table, in place of the eight painted ones.",
+      ],
+      improved: [
+        "When the agent needs the host's consent, it asks the host, not the person who sent the prompt, and the answer carries the name of who gave it.",
+        "Commands that delete or discard much at once, like git reset --hard or a forced push, always wait for the host, in every mode.",
+        "A guest's run no longer gets the team's pinned pages and channel chat in its prompt.",
+        "The agent mends a tool call's nearly right JSON, is told when it goes round in a circle, and ends a run out of steps with an account of where it stands.",
+        "Setup opens on one sentence and one button.",
+      ],
+      fixed: [
+        "A site that refuses to be framed says so in the preview, with Open in browser and Try again.",
+        "Open the page again in the desktop app opens the sign-in page.",
+      ],
+    },
+  },
+  {
+    version: "0.4.12",
+    date: "2026-12-14",
+    title: "Find a room, continue a session",
+    summary: "With many rooms in a team, the sidebar shows what waits for you and what is in progress. A new session can pick up where Claude Code or Codex left off.",
+    changes: {
+      new: [
+        "The sidebar shows the rooms waiting for you and the rooms in progress, yours first.",
+        "The channel page shows people and their live rooms beside the chat. Mission control filters by channel and groups by person.",
+        "Continue a Claude Code, Codex or pi session from this computer in a new Plural session.",
+        "A message sent while the agent is busy waits in a visible queue and goes in when the agent finishes its turn.",
+        "Sounds when the agent finishes or needs you.",
+      ],
+      improved: [
+        "A streaming reply renders once a frame instead of once a token: long answers ask much less of your computer.",
+        "Code in replies is easier to read.",
+        "Rooms connect only through Plural's relay.",
+      ],
+    },
+  },
+  {
     version: "0.4.11",
     date: "2026-12-13",
     title: "Long sessions stay signed in",
