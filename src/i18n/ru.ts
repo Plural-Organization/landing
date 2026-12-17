@@ -13,6 +13,8 @@ export const ru: Dict = {
       "Бесплатно для одного человека и для команды до трёх. Team Pro стоит $20 в месяц за активного участника. Enterprise для проверок безопасности и масштаба.",
     updatesTitle: "Обновления · Plural",
     updatesDescription: "Все релизы Plural, сначала новые: что изменилось для людей в комнате.",
+    downloadTitle: "Скачать · Plural",
+    downloadDescription: "Plural для macOS, Windows и Linux: десктопное приложение с движком внутри или браузер без установки.",
   },
   lang: { label: "Язык" },
   nav: {
@@ -61,7 +63,7 @@ export const ru: Dict = {
   hero: {
     title: "Рабочее пространство, где команда и её агенты работают вместе",
     text: "Общий контекст, передача задач и агенты на ваших машинах. Приходите со своим Claude Code или Codex.",
-    download: "Скачать для Mac",
+    download: "Скачать Plural",
     browser: "Открыть в браузере",
   },
   multiplayer: {
@@ -305,6 +307,25 @@ export const ru: Dict = {
     why: "Команда снимает только с Plural отметку, которую macOS ставит на файлы из интернета.",
     again: "Скачивание не началось? Скачать ещё раз",
     close: "Понятно",
+    for: { mac: "Скачать для Mac", windows: "Скачать для Windows", linux: "Скачать для Linux" },
+    all: "Другие платформы",
+    page: {
+      title: "Скачать Plural",
+      text: "Десктопное приложение для macOS, Windows и Linux, движок внутри. Или откройте Plural в браузере, ничего не устанавливая.",
+      recommended: "Для этого компьютера",
+      appleSilicon: "Apple silicon",
+      intel: "Intel",
+      exe: "Установщик .exe, x64",
+      appImage: "AppImage, x64",
+      deb: "Пакет .deb, x64",
+      debArm: "Пакет .deb, ARM64",
+      macNote: "Бета для Mac пока не подписана Apple. Если macOS не открывает приложение, выполните в Терминале:",
+      newNote: "Сборки для Windows и Linux появились в 0.4.13.",
+      phone: "Вы с телефона? Plural устанавливается на компьютер. Откройте эту страницу там или зайдите в комнату через браузер.",
+      browserTitle: "В браузере",
+      browserText: "Зайдите в комнату, ничего не устанавливая.",
+      releases: "Все релизы на GitHub",
+    },
   },
   updates: {
     title: "Что нового в Plural",

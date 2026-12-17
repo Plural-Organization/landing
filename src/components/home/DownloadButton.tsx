@@ -1,6 +1,6 @@
 "use client";
 
-import { AppleLogo, DownloadSimple } from "@phosphor-icons/react";
+import { AppleLogo, DownloadSimple, LinuxLogo, WindowsLogo } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Badge } from "@/components/lime/ui/badge";
 import { Button, buttonVariants } from "@/components/lime/ui/button";
@@ -10,29 +10,34 @@ import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/lime/utils";
 import { useDownload } from "./useDownload";
 
-// The Mac app's download, marked beta. The click starts the download as a plain link does and opens a short
-// guide beside it: open the disk image, start Plural, and, since the beta is not signed by Apple yet, the one
-// command that lets macOS open it.
+// The desktop app's download for the visitor's system, marked beta. On a Mac the click starts the download as a
+// plain link does and opens a short guide beside it: open the disk image, start Plural, and, since the beta is not
+// signed by Apple yet, the one command that lets macOS open it. Windows and Linux get their build without the
+// guide; a phone or a system we cannot tell goes to /download.
 
 export const UNQUARANTINE = "xattr -dr com.apple.quarantine /Applications/Plural.app";
+
+const LOGO = { mac: AppleLogo, windows: WindowsLogo, linux: LinuxLogo } as const;
 
 type Props = { label: string; variant?: "primary" | "solid"; size?: "sm" | "lg"; className?: string };
 
 export function DownloadButton({ label, variant = "primary", size = "lg", className }: Props) {
   const { t } = useI18n();
-  const download = useDownload();
+  const { platform, href: download } = useDownload();
   const [open, setOpen] = useState(false);
+  const desktop = platform === "mac" || platform === "windows" || platform === "linux" ? platform : null;
+  const Logo = desktop ? LOGO[desktop] : DownloadSimple;
   return (
     <>
-      <a href={download} onClick={() => setOpen(true)} className={cn(buttonVariants({ variant, size }), "gap-2", className)}>
-        {size === "lg" ? <AppleLogo size={18} weight="fill" aria-hidden /> : null}
-        {label}
+      <a href={download} onClick={platform === "mac" ? () => setOpen(true) : undefined} className={cn(buttonVariants({ variant, size }), "gap-2", className)}>
+        {size === "lg" ? <Logo size={18} weight="fill" aria-hidden /> : null}
+        {size === "lg" && desktop ? t.download.for[desktop] : label}
         <span className="rounded-full bg-current/15 px-1.5 text-[0.6875rem] leading-[1.125rem] font-semibold tracking-wide">
           <span className="sr-only">, </span>
           {t.download.beta}
         </span>
       </a>
-      <InstallDialog open={open} onOpenChange={setOpen} download={download} />
+      {platform === "mac" ? <InstallDialog open={open} onOpenChange={setOpen} download={download} /> : null}
     </>
   );
 }

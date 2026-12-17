@@ -14,9 +14,8 @@ import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
 import MultiplayerHero from "./Multiplayer";
-import { AGENT_HREFS, DOCS, INSTALL, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
+import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
 import { DownloadButton } from "./DownloadButton";
-import { useDownload } from "./useDownload";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
@@ -40,7 +39,7 @@ function Heading({ id, title, children }: { id: string; title: string; children:
 const HERO = process.env.NEXT_PUBLIC_HERO ?? "multiplayer";
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "end start"] });
   const land = useTransform(scrollYProgress, [0, 1], ["-60px", "60px"]);
@@ -60,6 +59,7 @@ export function Hero() {
           <DownloadButton label={t.hero.download} />
           <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
         </div>
+        <a href={href(DOWNLOAD)} className="text-sm text-fg-2 underline-offset-4 hover:text-fg hover:underline">{t.download.all}</a>
       </div>}
       <div id="workspace" className={`${wrap} lead-in mt-12 scroll-mt-20`} style={{ "--d": ".65s" } as React.CSSProperties}>
         <div ref={stage} className="relative isolate overflow-hidden rounded-sheet border border-line px-3 pt-16 pb-3 sm:px-10 sm:pt-24 sm:pb-10">
@@ -322,7 +322,6 @@ export function Closing({ title, text }: { title?: string; text?: string }) {
 
 export function Footer() {
   const { t, href } = useI18n();
-  const download = useDownload();
   const f = t.footer;
   const columns = [
     {
@@ -331,7 +330,7 @@ export function Footer() {
         ...t.nav.productItems.map((l, k) => ({ label: l.label, href: href(PRODUCT_HREFS[k]!) })),
         { label: t.nav.useCases, href: href(USE_CASES) },
         { label: t.nav.pricing, href: href("/pricing") },
-        { label: t.nav.download, href: download },
+        { label: t.nav.download, href: href(DOWNLOAD) },
       ],
     },
     { title: f.agents, links: t.nav.agentItems.map((l, k) => ({ label: l.label, href: href(AGENT_HREFS[k]!) })) },

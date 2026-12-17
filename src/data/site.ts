@@ -9,6 +9,16 @@ export const DESKTOP = {
   x64: `${DESKTOP_RELEASES}/Plural-Code-x64.dmg`,
 } as const;
 
+// Every desktop build of the newest release, for /download. Windows and Linux since 0.4.13.
+export const BUILDS = {
+  macArm: DESKTOP.arm64,
+  macIntel: DESKTOP.x64,
+  windows: `${DESKTOP_RELEASES}/Plural-Code-x64.exe`,
+  linuxAppImage: `${DESKTOP_RELEASES}/Plural-Code-x86_64.AppImage`,
+  linuxDeb: `${DESKTOP_RELEASES}/Plural-Code-amd64.deb`,
+  linuxDebArm: `${DESKTOP_RELEASES}/Plural-Code-arm64.deb`,
+} as const;
+
 export const LINKS = {
   docs: "https://plrl.host/docs",
   threatModel: "https://plrl.host/docs/security",

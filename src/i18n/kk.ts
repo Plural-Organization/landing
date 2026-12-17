@@ -12,6 +12,8 @@ export const kk: Dict = {
       "Бір адамға және үш адамға дейінгі командаға тегін. Team Pro бір белсенді қатысушыға айына $20. Enterprise қауіпсіздік тексеруі мен ауқымға арналған.",
     updatesTitle: "Жаңартулар · Plural",
     updatesDescription: "Plural-дың барлық релиздері, жаңасы бірінші: бөлмедегі адамдар үшін не өзгерді.",
+    downloadTitle: "Жүктеу · Plural",
+    downloadDescription: "macOS, Windows және Linux үшін Plural: қозғалтқышы ішіндегі десктоп қолданбасы немесе орнатусыз браузер.",
   },
   lang: { label: "Тіл" },
   nav: {
@@ -60,7 +62,7 @@ export const kk: Dict = {
   hero: {
     title: "Команда мен оның агенттері бірге жұмыс істейтін кеңістік",
     text: "Ортақ контекст, тапсырма беру және өз компьютерлеріңіздегі агенттер. Өзіңіз қолданып жүрген Claude Code немесе Codex-пен келіңіз.",
-    download: "Mac-қа жүктеу",
+    download: "Plural-ды жүктеу",
     browser: "Браузерде ашу",
   },
   multiplayer: {
@@ -304,6 +306,25 @@ export const kk: Dict = {
     why: "Команда macOS интернеттен келген файлдарға қоятын белгіні тек Plural-дан алып тастайды.",
     again: "Жүктеу басталмады ма? Қайта жүктеу",
     close: "Түсінікті",
+    for: { mac: "Mac-қа жүктеу", windows: "Windows-қа жүктеу", linux: "Linux-қа жүктеу" },
+    all: "Басқа платформалар",
+    page: {
+      title: "Plural-ды жүктеу",
+      text: "macOS, Windows және Linux үшін десктоп қолданбасы, қозғалтқышы ішінде. Немесе Plural-ды браузерде ештеңе орнатпай ашыңыз.",
+      recommended: "Осы компьютер үшін",
+      appleSilicon: "Apple silicon",
+      intel: "Intel",
+      exe: "Орнатқыш .exe, x64",
+      appImage: "AppImage, x64",
+      deb: ".deb пакеті, x64",
+      debArm: ".deb пакеті, ARM64",
+      macNote: "Mac бетасы әлі Apple қолтаңбасымен расталмаған. macOS қолданбаны ашпаса, Терминалда мынаны орындаңыз:",
+      newNote: "Windows және Linux жинақтары 0.4.13 нұсқасында пайда болды.",
+      phone: "Телефоннан кірдіңіз бе? Plural компьютерге орнатылады. Бұл бетті сол жерде ашыңыз немесе бөлмеге браузер арқылы кіріңіз.",
+      browserTitle: "Браузерде",
+      browserText: "Бөлмеге ештеңе орнатпай кіріңіз.",
+      releases: "GitHub-тағы барлық релиздер",
+    },
   },
   updates: {
     title: "Plural-да не жаңа",

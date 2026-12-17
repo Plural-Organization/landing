@@ -10,6 +10,8 @@ export const en = {
       "Free for one person and for a crew of three. Team Pro is $20 per active contributor a month. Enterprise for security reviews and scale.",
     updatesTitle: "Updates · Plural",
     updatesDescription: "Every Plural release, newest first: what changed for the people in the room.",
+    downloadTitle: "Download · Plural",
+    downloadDescription: "Plural for macOS, Windows and Linux: the desktop app with the engine inside, or the browser with nothing to install.",
   },
   lang: { label: "Language" },
   nav: {
@@ -58,7 +60,7 @@ export const en = {
   hero: {
     title: "A workspace where your team and its agents work together",
     text: "Shared context, task handoff and agents that stay on your own machines. Bring the Claude Code or Codex you already run.",
-    download: "Download for Mac",
+    download: "Download Plural",
     browser: "Open in browser",
   },
   multiplayer: {
@@ -302,6 +304,25 @@ export const en = {
     why: "It removes the mark macOS puts on files from the internet, from Plural only.",
     again: "Download did not start? Try again",
     close: "Got it",
+    for: { mac: "Download for Mac", windows: "Download for Windows", linux: "Download for Linux" },
+    all: "Other platforms",
+    page: {
+      title: "Download Plural",
+      text: "The desktop app for macOS, Windows and Linux, with the engine inside. Or open Plural in the browser with nothing to install.",
+      recommended: "For this computer",
+      appleSilicon: "Apple silicon",
+      intel: "Intel",
+      exe: "Installer .exe, x64",
+      appImage: "AppImage, x64",
+      deb: ".deb package, x64",
+      debArm: ".deb package, ARM64",
+      macNote: "The Mac beta is not signed by Apple yet. If macOS will not open it, run this in Terminal:",
+      newNote: "Windows and Linux builds are new in 0.4.13.",
+      phone: "On a phone? Plural installs on a computer. Open this page there, or join a room in the browser.",
+      browserTitle: "In the browser",
+      browserText: "Join a room with nothing to install.",
+      releases: "All releases on GitHub",
+    },
   },
   updates: {
     title: "What's new in Plural",

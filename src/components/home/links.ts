@@ -6,6 +6,7 @@ export const REPO = "https://github.com/Plural-Organization/Plural";
 export const WEB = "/app";
 export const DOCS = "/docs";
 export const UPDATES = "/updates";
+export const DOWNLOAD = "/download";
 export const USE_CASES = "/use-cases";
 export const INSTALL = "curl -fsSL https://raw.githubusercontent.com/Plural-Organization/Plural/main/install.sh | sh -s -- --app";
 
