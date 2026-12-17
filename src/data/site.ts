@@ -25,7 +25,7 @@ export const LINKS = {
   releases: `${REPO}/releases`,
 };
 
-export const LEGAL = { privacyUpdated: "December 9, 2026", termsUpdated: "December 9, 2026", email: "frichaplay@gmail.com", license: `${REPO}/blob/main/LICENSE` };
+export const LEGAL = { privacyUpdated: "December 17, 2026", termsUpdated: "December 17, 2026", email: "frichaplay@gmail.com", license: `${REPO}/blob/main/LICENSE` };
 
 /** Where "Contact sales" letters go. */
 export const SALES = { email: LEGAL.email };
