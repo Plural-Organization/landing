@@ -3,7 +3,7 @@ import type { ReleaseText } from "./updates";
 // Русский текст релизов из updates.ts, по версии. Команды, флаги и имена файлов не переводятся.
 export const RELEASES_RU: Record<string, ReleaseText> = {
   "0.4.13": {
-    title: "Plural на Windows и Linux",
+    title: "Plural на Windows и Linux, в бете",
     summary: "Десктопное приложение теперь работает и на Windows, и на Linux. Агент задаёт вопросы агенту коллеги, а согласие хоста даёт только хост.",
     changes: {
       new: [

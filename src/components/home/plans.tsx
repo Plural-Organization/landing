@@ -61,7 +61,7 @@ const SHELL = {
 };
 
 function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: boolean }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const text = t.pricing.plans[plan.id as PlanId];
   const o = offer(plan, annual, live, t);
   const kind = plan.featured ? "featured" : plan.id === "enterprise" ? "enterprise" : "plain";
@@ -89,7 +89,7 @@ function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: b
             <SalesDialog open={sales} onOpenChange={setSales} />
           </>
         ) : (
-          <a href={plan.href} className={cn(CTA, "bg-fg text-fg-inverse")}>
+          <a href={plan.id === "personal" ? href(plan.href) : plan.href} className={cn(CTA, "bg-fg text-fg-inverse")}>
             {text.cta}
             {o.deal && o.now !== 0 && <Badge variant="accent" className="absolute -end-2 -top-3">{o.deal}</Badge>}
           </a>

@@ -1,5 +1,5 @@
 // The plans' ids and links. Their words are in src/i18n, their prices in components/home/promo.ts.
-export const DOWNLOAD = "https://github.com/Plural-Organization/Plural/releases/latest";
+export const DOWNLOAD = "/download";
 export const REPO = "https://github.com/Plural-Organization/Plural";
 export const WEB = "/app";
 

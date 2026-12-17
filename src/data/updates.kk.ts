@@ -3,7 +3,7 @@ import type { ReleaseText } from "./updates";
 // updates.ts релиздерінің қазақша мәтіні, нұсқа бойынша. Командалар, жалаушалар мен файл аттары аударылмайды.
 export const RELEASES_KK: Record<string, ReleaseText> = {
   "0.4.13": {
-    title: "Plural Windows және Linux-та",
+    title: "Plural Windows және Linux-та, бета нұсқада",
     summary: "Десктоп қолданбасы енді Windows пен Linux-та да жұмыс істейді. Агент әріптесінің агентіне сұрақ қояды, ал хосттың келісімін тек хост береді.",
     changes: {
       new: [

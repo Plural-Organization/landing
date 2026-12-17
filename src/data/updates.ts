@@ -17,7 +17,7 @@ export const RELEASES: Release[] = [
   {
     version: "0.4.13",
     date: "2026-12-17",
-    title: "Plural on Windows and Linux",
+    title: "Plural on Windows and Linux, in beta",
     summary: "The desktop app now runs on Windows and Linux too. The agent asks a teammate's agent questions, and the host's consent stays the host's.",
     changes: {
       new: [
