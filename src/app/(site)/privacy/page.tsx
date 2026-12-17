@@ -63,7 +63,8 @@ export default function Privacy() {
                 <li><strong>context pages</strong> with their earlier versions;</li>
                 <li><strong>connectors</strong>: the address of each server and its key, stored encrypted and never shown again, who agreed to what, and a log of who called which tool and when, without the contents, for 90 days;</li>
                 <li>for a room you share: its title, repository name, status, link, owner, host computer, who may see it, how many people are in it and one short line about what the agent is doing, which can name a file or a command;</li>
-                <li>requests to enter a private room, with the note sent along.</li>
+                <li>requests to enter a private room, with the note sent along;</li>
+                <li>for a paid plan: which account pays, the subscription&apos;s status, period and number of places, and a log of what changed the plan and who changed it. Card details never reach us.</li>
               </ul>
               <p>Members of your organization see what is posted for the organization or its channels. Direct messages are shown to the people in them. Chat, direct messages, files and context are <strong>not end-to-end encrypted</strong>. We access them only to run the service, to fix a problem or when the law requires it.</p>
             </>
@@ -130,6 +131,7 @@ export default function Privacy() {
               <li>Vercel hosts this website and the web app, and processes ordinary request logs such as IP addresses.</li>
               <li>PostHog processes analytics in the European Union.</li>
               <li>Google handles sign-in, under Google&apos;s privacy policy.</li>
+              <li>Polar sells paid plans as merchant of record, under <a href="https://polar.sh/legal/privacy">Polar&apos;s privacy policy</a>. We send it the paying account&apos;s ID and email address, the organization&apos;s ID and the number of places. Polar and its payment processors collect the card, billing address and tax details themselves, and tell us only the subscription&apos;s status, period and number of places.</li>
             </ul>
           ),
         },

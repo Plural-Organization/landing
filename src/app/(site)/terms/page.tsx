@@ -7,7 +7,7 @@ import { LEGAL } from "@/data/site";
 export const metadata: Metadata = {
   ...pageMetadata("en", "/terms", {
     title: "Terms of Service · Plural",
-    description: "The terms for using Plural: accounts, organizations, the agents on your computer and the hosted service.",
+    description: "The terms for using Plural: accounts, organizations, paid plans, the agents on your computer and the hosted service.",
   }),
   alternates: { canonical: "/terms" },
 };
@@ -18,6 +18,7 @@ const SHORT = [
   "Your code and your team's content stay yours.",
   "An agent on your computer does what you allow. You answer for what you approve.",
   "Invite only people you trust with what they will see.",
+  "A team of up to three is free. Past three, the organization pays for every contributor, through Polar.",
   "The software is open source. These terms cover the service we host.",
 ];
 
@@ -55,7 +56,7 @@ export default function Terms() {
           body: (
             <>
               <p>An organization has an owner, admins and members. The owner and admins manage who is in it and what its channels can use, and may remove messages and pages. The owner may delete the organization. Members see what is posted for the organization and its channels. If you create an organization, you are responsible for having the right to invite its members and to bring in the content and services you connect.</p>
-              <p>Free plans have limits, such as the number of channels and shared rooms.</p>
+              <p>Free plans have limits, such as the number of contributors, channels and shared rooms. Paid plans are described in <a href="#payment">Paid plans</a>.</p>
             </>
           ),
         },
@@ -101,7 +102,17 @@ export default function Terms() {
           id: "payment",
           title: "Paid plans",
           body: (
-            <p>The pricing page describes paid plans. We do not take payment through the Service today. Before we charge you for anything, we will show you the price and the payment terms and ask you to agree.</p>
+            <>
+              <p><strong>Who is paid for.</strong> An organization pays per contributor: a member who can prompt agents in its shared rooms. Guests are free. An organization with up to 3 contributors can stay on Team Free. With more than 3, it needs Team Pro, and Team Pro is paid for every contributor, not only the ones past three. Current prices are on the <a href="/pricing">pricing page</a> and are shown again before you pay. They do not include tax.</p>
+              <p><strong>Trial.</strong> The first organization an account creates gets 14 days of Team Pro without a card, starting when a second person joins or the first room is shared. When it ends, the organization moves to Team Free unless someone has paid.</p>
+              <p><strong>Who sells it.</strong> Paid plans are sold by our reseller and merchant of record, Polar (polar.sh). Polar takes the payment, charges any sales tax or VAT, issues invoices and handles payment questions and refunds, under <a href="https://polar.sh/legal/terms">Polar&apos;s terms</a>. Only the owner of an organization can start a subscription. The account that pays manages the card, invoices and cancellation through Polar.</p>
+              <p><strong>Renewal and the number of places.</strong> A subscription renews automatically each month or year until it is cancelled. The number of places paid for follows the number of contributors and is updated within minutes of a change. On a monthly plan, a change is prorated. On a yearly plan, an added place is charged right away for the rest of the year. By adding a contributor, you agree to this charge.</p>
+              <p><strong>Cancelling.</strong> You can cancel at any time. Team Pro stays until the end of the period already paid, then the organization moves to Team Free. Except where the law or Polar&apos;s refund policy says otherwise, payments are not refunded for unused time. An organization, or the account that pays for it, cannot be deleted while its subscription renews. Cancel it first.</p>
+              <p><strong>Failed payments.</strong> If a renewal payment fails, Team Pro stays for 7 days while you update the card. After that, the organization moves to Team Free.</p>
+              <p><strong>Moving to Team Free.</strong> Nothing your team made is deleted when an organization moves to Team Free, but the free limits apply again, so some things may become read-only or unavailable until you pay again.</p>
+              <p><strong>Price changes.</strong> We will tell the paying account at least 30 days before a new price applies. It applies from the next renewal, and you can cancel before then.</p>
+              <p>We may give an organization a plan for free or at a discount, for example to early teams or partners. That does not change these terms.</p>
+            </>
           ),
         },
         {
