@@ -12,21 +12,22 @@ import Header from "./Header";
 import { AGENT_PROMPT, WEB } from "./links";
 import Scene from "./Scene";
 import { Closing, Footer } from "./Sections";
-import { useDownload } from "./useDownload";
+import { DownloadButton } from "./DownloadButton";
 
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 const h2 = "text-2xl leading-tight font-semibold tracking-tight text-balance";
 
 type Img = { src: string; width: number; height: number };
-const full = (name: string): Img => ({ src: `/shots/v2/${name}.png`, width: 2560, height: 1600 });
-const phone = (name: string): Img => ({ src: `/shots/v2/m-${name}.png`, width: 860, height: 1720 });
+const full = (name: string): Img => ({ src: `/shots/v4/${name}.png`, width: 2560, height: 1600 });
+const phone = (name: string): Img => ({ src: `/shots/v4/m-${name}.png`, width: 860, height: 1864 });
 
 // The real app: the whole window on a wide screen, a narrow window of the same view on a phone.
 const SHOTS: Record<Slug, [wide: Img, narrow: Img]> = {
-  handoff: [full("handoff"), phone("handoff")],
-  context: [full("context"), { src: "/shots/v2/m-context.png", width: 827, height: 1784 }],
-  rooms: [full("room"), phone("room")],
-  connectors: [{ src: "/shots/v2/connectors.png", width: 1024, height: 964 }, { src: "/shots/v2/m-connectors.png", width: 860, height: 984 }],
+  // No phone capture of the handoff yet: the v2 one stays until it is retaken.
+  handoff: [full("handoff"), { src: "/shots/v2/m-handoff.png", width: 860, height: 1720 }],
+  context: [full("context"), phone("context")],
+  rooms: [full("watch"), phone("watch")],
+  connectors: [full("connectors"), phone("connectors")],
   approvals: [full("mission"), phone("mission")],
   apps: [full("chat"), phone("chat")],
 };
@@ -61,7 +62,6 @@ type Props = {
 // The page of one part of the product (/product/…) or of one agent (/agents/…): the same shape, different words.
 export default function ProductPage({ page, shot, ui, story, others, prompt }: Props) {
   const { t, href } = useI18n();
-  const download = useDownload();
   return (
     <div className="min-h-dvh">
       <Header />
@@ -73,7 +73,7 @@ export default function ProductPage({ page, shot, ui, story, others, prompt }: P
             </h1>
             <p className="lead-in max-w-prose text-lg text-fg-2 text-pretty">{page.lead}</p>
             <div className="lead-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+              <DownloadButton label={t.hero.download} />
               <a href={WEB} className={buttonVariants({ variant: "outline", size: "lg" })}>{t.hero.browser}</a>
             </div>
           </div>

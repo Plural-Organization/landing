@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 
 // Every page in every language, each with its translations, so a reader is sent to the one in their language.
 // No last-modified dates: they would be the build's, not the page's, and search engines learn to ignore them.
-const PAGES = ["/", "/pricing", "/updates", "/use-cases", ...SLUGS.map((s) => `/product/${s}`), ...AGENT_SLUGS.map((s) => `/agents/${s}`)];
+const PAGES = ["/", "/pricing", "/updates", "/download", "/use-cases", ...SLUGS.map((s) => `/product/${s}`), ...AGENT_SLUGS.map((s) => `/agents/${s}`)];
 
 const url = (locale: (typeof LOCALES)[number], path: string) => `${SITE_URL}${localePath(locale, path)}`;
 

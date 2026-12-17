@@ -9,8 +9,8 @@ import { buttonVariants } from "@/components/lime/ui/button";
 import { Card } from "@/components/lime/ui/card";
 import { Status } from "@/components/lime/ui/status";
 import { useI18n } from "@/i18n/context";
-import { WEB } from "./links";
-import { useDownload } from "./useDownload";
+import { DOWNLOAD, WEB } from "./links";
+import { DownloadButton } from "./DownloadButton";
 import { type GridOptions, NeonGrid, Orb, type OrbKind } from "./HeroBackdrops";
 import { PixelPerson } from "./Pixel";
 import { type Backdrop, VIOLET, Y2KBackdrop } from "./Y2K";
@@ -209,8 +209,7 @@ function Room({ dark }: { dark: boolean }) {
 }
 
 export default function MultiplayerHero() {
-  const { t } = useI18n();
-  const download = useDownload();
+  const { t, href } = useI18n();
   const m = t.multiplayer;
   const still = useStill();
   const bg = useHeroBg();
@@ -250,9 +249,12 @@ export default function MultiplayerHero() {
         )}
       </p>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-        <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+        <DownloadButton label={t.hero.download} />
         <a href={WEB} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.hero.browser}</a>
       </div>
+      <a href={href(DOWNLOAD)} className={dark ? "text-sm text-fg-inverse opacity-80 underline-offset-4 hover:underline" : "text-sm text-fg-2 underline-offset-4 hover:text-fg hover:underline"}>
+        {t.download.all}
+      </a>
     </div>
   );
 }

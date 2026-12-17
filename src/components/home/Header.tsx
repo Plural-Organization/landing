@@ -19,8 +19,8 @@ import { isLocalized, LOCALE_NAME, LOCALE_SHORT, LOCALES, localePath, stripLocal
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/lime/utils";
 import { shortLeft, useTimeLeft } from "./Countdown";
-import { AGENT_HREFS, DOCS, PRODUCT_HREFS, REPO, UPDATES, USE_CASES } from "./links";
-import { useDownload } from "./useDownload";
+import { DOCS, DOWNLOAD, PRODUCT_HREFS, REPO, UPDATES, USE_CASES } from "./links";
+import { DownloadButton } from "./DownloadButton";
 import { PROMO } from "./promo";
 
 type Link = { label: string; note?: string; href: string };
@@ -71,7 +71,6 @@ function LanguageMenu({ path }: { path: string }) {
 /** The menu below the wide breakpoint: the whole screen, with rows a thumb can hit. */
 function MobileMenu({ product, pages, path }: { product: Link[]; pages: Link[]; path: string }) {
   const { t, href } = useI18n();
-  const download = useDownload();
   const row = "flex min-h-12 flex-col justify-center rounded-field px-3 py-2 text-base font-medium text-fg no-underline active:bg-surface-2 aria-[current=page]:bg-surface-2";
   // A link to a section of the page you are on does not reload it, so the menu closes on every choice.
   const link = (item: Link) => (
@@ -101,7 +100,7 @@ function MobileMenu({ product, pages, path }: { product: Link[]; pages: Link[]; 
         </nav>
         {/* The button's own class sets position, so the pinning is on its wrapper. */}
         <div className="sticky -bottom-4 -mx-4 -mb-4 mt-auto flex shrink-0 flex-col bg-raised p-4">
-          <a href={download} className={buttonVariants({ size: "lg" })}>{t.hero.download}</a>
+          <DownloadButton label={t.hero.download} />
         </div>
       </DialogContent>
     </Dialog>
@@ -123,18 +122,17 @@ function PromoBar({ left }: { left: number }) {
 /** Flat sticky header. It gets its bottom line only once the page scrolls under it. */
 export default function Header({ promo = true }: { promo?: boolean }) {
   const { t, href } = useI18n();
-  const download = useDownload();
   const left = useTimeLeft();
   const live = PROMO.on && left !== null && left > 0;
   const path = stripLocale(usePathname() ?? "/");
   const onPricing = path === "/pricing";
   const onUpdates = path === "/updates";
   const onCases = path === USE_CASES;
+  const onDownload = path === DOWNLOAD;
   const product = t.nav.productItems.map((item, k) => ({ ...item, href: href(PRODUCT_HREFS[k]!) }));
-  const agents = t.nav.agentItems.map((item, k) => ({ ...item, href: href(AGENT_HREFS[k]!) }));
   const pages: Link[] = [
     { label: t.nav.useCases, href: href(USE_CASES) },
-    { label: t.nav.agents, href: href("/#agents") },
+    { label: t.nav.download, href: href(DOWNLOAD) },
     { label: t.nav.pricing, href: href("/pricing") },
     { label: t.nav.docs, href: DOCS },
     { label: t.nav.updates, href: href(UPDATES) },
@@ -167,7 +165,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
           <nav aria-label={t.nav.main} className="hidden items-center gap-1 lg:flex">
             <NavMenu label={t.nav.product} items={product} />
             <a href={href(USE_CASES)} aria-current={onCases ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onCases && "bg-surface-2 text-fg")}>{t.nav.useCases}</a>
-            <NavMenu label={t.nav.agents} items={agents} />
+            <a href={href(DOWNLOAD)} aria-current={onDownload ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onDownload && "bg-surface-2 text-fg")}>{t.nav.download}</a>
             <a href={href("/pricing")} aria-current={onPricing ? "page" : undefined} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), onPricing && "bg-surface-2 text-fg")}>
               {t.nav.pricing}
               {live && <Badge variant="accent">−{PROMO.proOff}%</Badge>}
@@ -182,7 +180,7 @@ export default function Header({ promo = true }: { promo?: boolean }) {
               <Icon icon={LogoGithub} size={16} />
               {t.nav.github}
             </a>
-            <a href={download} className={buttonVariants({ variant: "solid", size: "sm" })}>{t.nav.download}</a>
+            <DownloadButton label={t.nav.download} variant="solid" size="sm" />
 
             <MobileMenu product={product} pages={pages} path={path} />
           </div>

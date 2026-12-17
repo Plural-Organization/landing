@@ -33,12 +33,12 @@ const TILES: Tile[] = [
   {
     tag: "Control", span: 4,
     title: "Writes wait for the host", body: "Reads are free. Every write and shell command asks the host first, and a guest's run can never be waved through by a rule.",
-    shot: { src: "/shots/approval.png", width: 1604, height: 944, alt: "Bek's prompt asks the agent to apply the fix. A card asks the host: the agent asks to use edit on src/auth/session.ts. Buttons: Allow once, For the session, Reject, Block." },
+    shot: { src: "/shots/v4/approval-card.png", width: 1500, height: 690, alt: "Alia asks the agent to apply the fix. A card asks her first: the agent wants to edit src/auth/session.ts. Buttons: Allow once, For the session, Reject, Block." },
   },
   {
     tag: "Any device", span: 2,
     title: "Join from a phone", body: "Open the room link in any browser, type a name and you are in. Same session, same diff, no install.",
-    shot: { src: "/shots/phone-room.png", width: 780, height: 1688, fit: "phone", alt: "The same room on a phone: Bek's prompt, the diff of the edit, the host's approval and the agent's summary." },
+    shot: { src: "/shots/v4/m-done.png", width: 860, height: 1864, fit: "phone", alt: "The same session on a phone: the prompt, the edit of src/auth/session.ts and the agent's summary." },
   },
   {
     tag: "Keys", span: 2,
@@ -48,27 +48,27 @@ const TILES: Tile[] = [
   {
     tag: "Teams", span: 4,
     title: "Several rooms, one team", body: "When everyone runs their own agent, the team's rooms sit in one list. Open a teammate's room to read it live from the first message, and ask the host when you want to write.",
-    shot: { src: "/shots/team-watch.png", width: 2224, height: 844, alt: "The team Backend in the web client: rooms of Alia, Bek and Cleo in the left rail. Bek's room is open as a viewer; his agent waits for the host's permission to edit src/auth/session.ts." },
+    shot: { src: "/shots/v4/watch.png", width: 2560, height: 1600, alt: "Bek opens Alia's session from the #web channel and reads it live as a viewer: the bug, the fix and the diff. A button asks to write." },
   },
   {
     tag: "Teams", span: 4,
-    title: "Catch the same file twice", body: "Two agents changed one file? The approval card says who, when and on which branch, before the edit lands. Nothing is blocked.",
-    shot: { src: "/shots/same-file.png", width: 1604, height: 864, alt: "An approval card in Bek's room with a warning: src/auth/session.ts was also changed by Alia moments ago on fix/login-redirect." },
+    title: "Pages every agent reads", body: "Write down how the team ships, who owns what and which rules hold. Pin a page in a channel and every agent there starts from it.",
+    shot: { src: "/shots/v4/context.png", width: 2560, height: 1600, alt: "The pages of the #web channel: How we ship to staging is pinned, next to Auth and sessions and Cookie rules." },
   },
   {
     tag: "Teams", span: 2,
     title: "See who needs a person", body: "Working, idle, or waiting on its host: the status of every room, next to the agent that runs it.",
-    shot: { src: "/shots/team-rail.png", width: 578, height: 584, fit: "contain", alt: "The team rail: Alia idle, Bek marked as waiting for a person, Cleo working." },
+    shot: { src: "/shots/v4/rail.png", width: 674, height: 640, fit: "contain", alt: "The sidebar of Alia's sessions: one still working, one waiting for her approval, one done." },
   },
   {
     tag: "Shared context", span: 3,
-    title: "Hand context to another agent", body: "/ask @bek, and Bek's agent writes a short briefing of its session for yours, across models. Nothing reaches your agent until you give it.",
-    shot: { src: "/shots/terminal-briefing.png", width: 1416, height: 750, terminal: true, alt: "The terminal client showing an answer from Bek's session: goal, what is done, what is in progress, and a warning that both agents touch the same file. Actions: copy, give to my agent." },
+    title: "Hand work to a teammate", body: "Ask Bek for a handoff and his own agent reads his session and writes what is done, in progress and left. Nothing is sent until he sends it.",
+    shot: { src: "/shots/v4/handoff.png", width: 2560, height: 1600, alt: "Bek's inbox: Alia asks for a handoff of checkout v2, and his agent has written one. Buttons: Cancel, Send." },
   },
   {
     tag: "Commands", span: 3,
-    title: "Everything is a slash away", body: "Invite, switch who may prompt, ask to write, open a shared board, import a chat from Claude or ChatGPT. The same commands in the browser and the terminal.",
-    shot: { src: "/shots/commands.png", width: 1604, height: 988, alt: "The command list above the composer: /help, /who, /draw, /team, /invite, /import, /brief, /access, /preview, /kick, each with a one-line description." },
+    title: "Everything is a slash away", body: "Invite, switch who may prompt, ask to write, open a shared board, import a chat from Claude or ChatGPT. ",
+    shot: { src: "/shots/v4/commands-card.png", width: 1504, height: 738, alt: "The command list above the composer, each command with a one-line description." },
   },
 ];
 

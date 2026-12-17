@@ -36,7 +36,7 @@ export function siteSchema(locale: Locale, text: { description: string }) {
       description: text.description,
       url: abs(locale, "/"),
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Web",
+      operatingSystem: "macOS, Windows, Linux, Web",
       downloadUrl: `${REPO}/releases/latest`,
       license: LEGAL.license,
       publisher: { "@id": `${SITE_URL}/#organization` },
