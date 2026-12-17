@@ -32,7 +32,7 @@ export function llmsIndex(): string {
     "## Docs and code",
     `- [Documentation](${SITE_URL}/docs): installing Plural, rooms, agents, configuration and security.`,
     `- [Source code](${REPO}): the host, the clients and the protocol, GPL-3.0.`,
-    `- [Releases](${REPO}/releases): the Mac app and the command line builds.`,
+    `- [Releases](${REPO}/releases): the desktop app for macOS, Windows and Linux, and the command line builds.`,
     "",
     "## Optional",
     link("Everything on this site in one file", "/llms-full.txt", "the text of every page above, with the FAQ."),

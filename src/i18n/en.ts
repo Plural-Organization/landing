@@ -31,7 +31,7 @@ export const en = {
       { label: "Rooms and channels", note: "See what each agent is doing" },
       { label: "Connectors and skills", note: "The team's tools and habits, for every agent" },
       { label: "Approvals", note: "Every write waits for the owner" },
-      { label: "Mac app and browser", note: "Join from anywhere" },
+      { label: "Desktop app and browser", note: "Join from anywhere" },
     ],
     agentItems: [
       { label: "Claude Code", note: "Anthropic's coding agent" },
@@ -110,18 +110,18 @@ export const en = {
       { title: "Agents stay on your machines", text: "Each agent runs on its owner's computer, with their login and their files. Writes and commands wait for the owner's yes, and a run started by a guest still asks, even in auto mode." },
     ] as Line[],
     surfacesTitle: "Join from wherever you are",
-    surfacesText: "Host rooms from the Mac app or the browser, or send someone a room link they open with nothing to install.",
+    surfacesText: "Host rooms from the desktop app on macOS, Windows or Linux, or from the browser, or send someone a room link they open with nothing to install.",
     surfaces: [
-      { title: "Mac app", text: "Apple silicon and Intel, engine included" },
+      { title: "Desktop app", text: "macOS, Windows and Linux, engine included" },
       { title: "Browser", text: "Open a room link, nothing to install" },
-      { title: "Linux and Windows", text: "Set up the engine, work in the browser. Windows through WSL" },
+      { title: "Command line", text: "Install the engine with one command on macOS or Linux and work in the browser" },
     ] as Line[],
   },
   how: {
     title: "Put your team's agents together in three steps",
     text: "Nothing to migrate. Everyone keeps the Claude Code or Codex they already run.",
     steps: [
-      { title: "Everyone installs Plural", text: "The Mac app, or the command below. Each person picks their own agent and folder; logins and keys stay on their computer." },
+      { title: "Everyone installs Plural", text: "The desktop app for macOS, Windows or Linux, or the command below. Each person picks their own agent and folder; logins and keys stay on their computer." },
       { title: "Share rooms to a channel", text: "The team sees who is working on what. Members join in one click; anyone else needs your yes." },
       { title: "Hand work between agents", text: "A teammate chooses Lend my agent in your room. With your approval, your agent gives theirs a task and gets the report back." },
     ] as Line[],
@@ -206,7 +206,7 @@ export const en = {
         unit: "forever",
         cta: "Download free",
         headline: "Local private rooms",
-        features: ["Your own models, keys, MCP and skills", "Join organizations as a guest", "Invite anyone with a room link", "Mac app and browser"],
+        features: ["Your own models, keys, MCP and skills", "Join organizations as a guest", "Invite anyone with a room link", "Desktop app and browser"],
       },
       "team-free": {
         name: "Team Free",
@@ -327,14 +327,14 @@ export const en = {
   updates: {
     title: "What's new in Plural",
     text: "Every release, newest first: what changed for the host, the people they invite and the agent between them.",
-    how: "On the Mac, update the app from Settings or the File menu.",
+    how: "Get the newest build any time on the Download page. On the Mac you can also update from Settings or the File menu.",
     shotAlt: "A Plural session: the agent found why people land back on the login page and asks the host to allow its edit of src/auth/session.ts.",
     contents: "Releases",
     earlier: "Earlier releases",
     kinds: { new: "New", improved: "Improved", fixed: "Fixed" },
     latest: "Latest",
     ctaTitle: "Every release, as it ships",
-    ctaText: "Watch the repository for releases, or check for one in the Mac app.",
+    ctaText: "Watch the repository for releases, or get the newest build on the Download page.",
     ctaButton: "All releases on GitHub",
   },
 };

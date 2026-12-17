@@ -197,11 +197,11 @@ export const en: PagesCopy = {
     },
     apps: {
       meta: {
-        title: "Mac app and browser · Plural",
-        description: "Host rooms from the Mac app, or run the engine on Linux and Windows and work in the browser. Guests need nothing installed.",
+        title: "Desktop app and browser · Plural",
+        description: "Host rooms from the desktop app on macOS, Windows or Linux. Guests need nothing installed: a room link opens in the browser.",
       },
       title: "Host from your machine, join from a link",
-      lead: "The Mac app carries its own engine. On Linux and Windows you install the engine and work in the browser. A teammate who only needs to look opens a link.",
+      lead: "The desktop app for macOS, Windows and Linux carries its own engine. On a machine without the app, install the engine with one command and work in the browser. A teammate who only needs to look opens a link.",
       sceneTitle: "Joining without installing anything",
       scene: [
         { who: "Aigerim", say: "Here's the room link, come look at this." },
@@ -210,10 +210,10 @@ export const en: PagesCopy = {
         { who: "Dana", say: "Check the staging config too." },
       ],
       shotTitle: "The same app everywhere",
-      shotText: "One interface for the Mac and the browser: channels, rooms, chat and approvals.",
+      shotText: "One interface for the desktop app and the browser: channels, rooms, chat and approvals.",
       stepsTitle: "Getting started",
       steps: [
-        { title: "Install", text: "One command puts the Mac app in Applications, or sets up the engine on Linux and WSL." },
+        { title: "Install", text: "Download the app for macOS, Windows or Linux, or set up the engine with one command." },
         { title: "Choose your agent", text: "Claude Code, Codex, another coding CLI, an API key or a local model." },
         { title: "Open a project folder", text: "Start a room there and share it when you want company." },
       ],
@@ -227,7 +227,7 @@ export const en: PagesCopy = {
       limitsTitle: "Good to know",
       limits: [
         "The Mac app is not notarized by Apple yet. Install it with the command, which checks the download's checksum.",
-        "There is no native Windows app. Windows works through WSL and the browser.",
+        "The Windows and Linux apps are new in 0.4.13 and still in beta.",
         "A room link opens on a phone, but the layout is made for a computer screen.",
       ],
     },
