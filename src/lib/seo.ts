@@ -8,7 +8,7 @@ export const SITE_URL = "https://plrl.host";
 export const SITE_NAME = "Plural";
 
 // A fixed card (public/og.png), the same in every language: the title is the brand and what it is.
-export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Plural: a workspace where a team and its agents work together" };
+export const OG_IMAGE = { url: "/og.png?v=2", width: 1200, height: 630, alt: "Plural, the multiplayer AI workspace, in dark mode, next to the line Your agents, your team." };
 
 // hreflang takes a language alone (en, ru, kk); the region adds nothing here.
 export function alternates(locale: Locale, path: string) {
