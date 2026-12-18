@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LogoMark from "@/components/LogoMark";
@@ -111,7 +112,7 @@ function MobileMenu({ product, pages, path }: { product: Link[]; pages: Link[]; 
 function PromoBar({ left }: { left: number }) {
   const { t, href } = useI18n();
   return (
-    <a href={href("/pricing")} className="flex min-h-10 items-center justify-center gap-2 bg-ink px-4 py-2 text-center text-sm text-fg-inverse no-underline">
+    <a href={href("/pricing")} className="flex min-h-10 items-center justify-center gap-2 ink-panel bg-ink px-4 py-2 text-center text-sm text-fg-inverse no-underline">
       <Badge variant="accent">−{PROMO.proOff}%</Badge>
       <span>{t.promo.bar(PROMO.proOff, PROMO.months, shortLeft(left, t))}</span>
       <span className="hidden font-medium underline underline-offset-4 sm:inline">{t.promo.see}</span>
@@ -176,11 +177,12 @@ export default function Header({ promo = true }: { promo?: boolean }) {
 
           <div className="ms-auto flex items-center gap-2">
             {isLocalized(path) && <LanguageMenu path={path} />}
+            <ThemeToggle />
             <a href={REPO} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden xl:inline-flex")}>
               <Icon icon={LogoGithub} size={16} />
               {t.nav.github}
             </a>
-            <DownloadButton label={t.nav.download} variant="solid" size="sm" />
+            <DownloadButton label={t.nav.download} variant="solid" size="sm" className="max-sm:hidden" />
 
             <MobileMenu product={product} pages={pages} path={path} />
           </div>

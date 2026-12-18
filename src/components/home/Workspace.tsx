@@ -11,6 +11,8 @@ import { useI18n } from "@/i18n/context";
 const VIEWS = ["handoff", "room", "chat", "context", "mission"] as const;
 // The capture each tab shows.
 const FILE: Record<(typeof VIEWS)[number], string> = { handoff: "handoff-ask", room: "approval", chat: "chat", context: "context", mission: "mission" };
+// On a phone the wide capture is a strip of the app nobody can read, so each tab shows the app's own phone screen.
+const PHONE: Record<(typeof VIEWS)[number], string> = { handoff: "m-done", room: "m-watch", chat: "m-chat", context: "m-context", mission: "m-mission" };
 
 export default function Workspace() {
   const { t } = useI18n();
@@ -22,8 +24,7 @@ export default function Workspace() {
         {VIEWS.map((v) => <TabsTrigger key={v} value={v} className="shrink-0">{w.views[v]}</TabsTrigger>)}
       </TabsList>
 
-      {/* On a phone the picture keeps a readable size and scrolls sideways. */}
-      <div className="overflow-x-auto rounded-sheet border border-line bg-page shadow-card">
+      <div className="overflow-hidden rounded-sheet border border-line bg-page shadow-card max-sm:mx-auto max-sm:w-full max-sm:max-w-[15rem]">
         {VIEWS.map((v) => (
           <TabsContent key={v} value={v}>
             <Image
@@ -31,9 +32,18 @@ export default function Workspace() {
               alt={w.shots[v]}
               width={2560}
               height={1600}
-              sizes="(min-width: 1152px) 1050px, (min-width: 704px) 92vw, 704px"
+              sizes="(min-width: 1152px) 1050px, 92vw"
               loading={v === "handoff" ? "eager" : "lazy"}
-              className="block h-auto w-full min-w-[44rem]"
+              className="hidden h-auto w-full sm:block"
+            />
+            <Image
+              src={`/shots/v4/${PHONE[v]}.png`}
+              alt={w.views[v]}
+              width={860}
+              height={1864}
+              sizes="320px"
+              loading="lazy"
+              className="shot-phone block h-[24rem] w-full object-cover object-top sm:hidden"
             />
           </TabsContent>
         ))}

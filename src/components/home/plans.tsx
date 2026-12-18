@@ -57,7 +57,7 @@ const CTA = "relative mt-auto flex h-(--control-lg) items-center justify-center 
 const SHELL = {
   plain: "bg-surface text-fg",
   featured: "glow glow-accent glow-still bg-accent text-on-accent",
-  enterprise: "bg-ink text-fg-inverse",
+  enterprise: "ink-panel bg-ink text-fg-inverse",
 };
 
 function PlanCard({ plan, annual, live }: { plan: Plan; annual: boolean; live: boolean }) {
