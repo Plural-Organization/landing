@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "@/components/lime/styles.css";
 import { Ambient } from "@/components/home/Ambient";
+import { THEME_SCRIPT } from "@/components/home/ThemeToggle";
 import "@/components/home/game.css";
-import "@/components/home/violet.css";
+import "@/components/home/navy.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
 import { hasLocale, LOCALES } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/context";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "light" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "light dark" };
 
 // The site is built on Lime (design.how): a white page, warm greys and one accent action, in the desktop app's
 // Violet (see violet.css). It has its own root layout so the dark theme of the legal pages never reaches it.
@@ -36,8 +37,9 @@ export default async function HomeLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <body className="lime min-h-dvh bg-page text-fg antialiased">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <I18nProvider locale={lang}>
           <Ambient />
           <LimePortalProvider>{children as ReactNode}</LimePortalProvider>

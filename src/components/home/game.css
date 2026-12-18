@@ -30,8 +30,8 @@
 .lime .mp-slot--wide .mp-slot__tile { width: 1.4em; margin-left: -.7em; }
 .lime .mp-slot__layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; filter: blur(7px); transform: scale(.78); transition: opacity .42s, filter .42s, transform .42s cubic-bezier(.16,1,.3,1); }
 .lime .mp-slot__layer[data-active="true"] { opacity: 1; filter: none; transform: none; }
-.lime .mp-slot__glyph { width: 100%; height: 100%; rotate: var(--slot-tilt); background: linear-gradient(var(--accent-hover), var(--accent)); -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; filter: drop-shadow(0 6px 12px rgb(81 31 162 / .28)); }
-.lime .mp-cursor { display: inline-flex; align-items: flex-start; rotate: var(--slot-tilt); filter: drop-shadow(0 6px 12px rgb(81 31 162 / .22)); }
+.lime .mp-slot__glyph { width: 100%; height: 100%; rotate: var(--slot-tilt); background: linear-gradient(var(--accent-hover), var(--accent)); -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; filter: drop-shadow(0 6px 12px rgb(20 50 160 / .28)); }
+.lime .mp-cursor { display: inline-flex; align-items: flex-start; rotate: var(--slot-tilt); filter: drop-shadow(0 6px 12px rgb(20 50 160 / .22)); }
 .lime .mp-cursor svg { height: .5em; width: auto; fill: var(--c); stroke: var(--page); stroke-width: 1.4; stroke-linejoin: round; }
 .lime .mp-cursor i { margin: .3em 0 0 -.06em; padding: .1em .42em .13em; border-radius: 999px; background: var(--c); color: var(--page); font: 600 .19em/1.2 var(--font-mono, ui-monospace, monospace); font-style: normal; letter-spacing: 0; }
 .lime .mp-scrim { background: radial-gradient(46% 34% at 50% 50%, var(--page) 35%, transparent 100%); }
@@ -39,7 +39,7 @@
 /* The Y2K backdrops frame the headline: full at the edges, gone in the middle and fading out at the bottom. */
 .lime .mp-backdrop--ring { mask-image: radial-gradient(90% 38% at 50% 42%, transparent 60%, black 100%), linear-gradient(to bottom, black 70%, transparent 100%); mask-composite: intersect; }
 @media (min-width: 640px) { .lime .mp-backdrop--ring { mask-image: radial-gradient(50% 46% at 50% 48%, transparent 45%, black 100%), linear-gradient(to bottom, black 70%, transparent 100%); } }
-.lime .mp-you { position: absolute; top: 0; left: 0; z-index: 20; pointer-events: none; transform: translate(var(--x, 0), var(--y, 0)); border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: .2rem .6rem; font: 600 .7rem/1.2 var(--font-mono, ui-monospace, monospace); opacity: 0; transition: opacity .2s; box-shadow: 0 6px 14px -6px rgb(81 31 162 / .5); }
+.lime .mp-you { position: absolute; top: 0; left: 0; z-index: 20; pointer-events: none; transform: translate(var(--x, 0), var(--y, 0)); border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: .2rem .6rem; font: 600 .7rem/1.2 var(--font-mono, ui-monospace, monospace); opacity: 0; transition: opacity .2s; box-shadow: 0 6px 14px -6px rgb(20 50 160 / .5); }
 .lime .mp-you[data-on="true"] { opacity: 1; }
 @keyframes mp-open-before { from { transform: translateX(.36em); } }
 @keyframes mp-open-after { from { transform: translateX(-.36em); } }
@@ -55,10 +55,10 @@
 
 /* The neon grid hero backdrop (?bg=grid): ink, a violet floor and ceiling in perspective meeting at a lit horizon,
    and light trails crossing it. The only dark surface on the site, so its colours are set here, not from tokens. */
-.lime .mp-grid { overflow: hidden; background: var(--ink); --neon: 142 102 241; }
+.lime .mp-grid { overflow: hidden; background: var(--ink); --neon: 116 161 255; }
 .lime .mp-grid__glow { position: absolute; inset: 0; background:
   radial-gradient(60% 9% at 50% 50%, rgb(var(--neon) / .75), transparent 70%),
-  radial-gradient(70% 40% at 50% 50%, rgb(116 62 216 / .35), transparent 75%); }
+  radial-gradient(70% 40% at 50% 50%, rgb(52 107 241 / .35), transparent 75%); }
 .lime .mp-grid__glow::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgb(var(--neon)); box-shadow: 0 0 18px 4px rgb(var(--neon) / .8); }
 .lime .mp-grid__plane { position: absolute; left: 0; right: 0; top: 50%; bottom: 0; overflow: hidden; perspective: 300px; perspective-origin: 50% 0; }
 .lime .mp-grid__plane::before { content: ""; position: absolute; left: -100%; right: -100%; top: 0; height: 300%; transform-origin: top center; transform: rotateX(75deg);
@@ -80,7 +80,7 @@
 @media (prefers-reduced-motion: reduce) { .lime .mp-grid__plane::before, .lime .mp-trail { animation: none; } .lime .mp-trail { display: none; } }
 
 /* More hero backdrops (HeroBackdrops.tsx). */
-.lime .mp-grid--light { background: var(--page); --neon: 116 62 216; }
+.lime .mp-grid--light { background: var(--page); --neon: 52 107 241; }
 .lime .mp-grid--light .mp-grid__glow { background: radial-gradient(60% 8% at 50% 50%, rgb(var(--neon) / .35), transparent 70%); }
 .lime .mp-grid--light .mp-grid__glow::after { height: 1px; box-shadow: 0 0 10px 2px rgb(var(--neon) / .35); }
 .lime .mp-grid--light .mp-grid__plane::before { opacity: .45; }
@@ -88,7 +88,7 @@
 .lime .mp-grid--light .mp-trail { box-shadow: 0 0 10px 1px rgb(var(--neon) / .5); }
 /* A striped sun sitting on the horizon over a starry sky. */
 .lime .mp-sun { position: absolute; left: 50%; top: 50%; width: min(36rem, 70vw); aspect-ratio: 2; translate: -50% -100%; border-radius: 999px 999px 0 0;
-  background: linear-gradient(to bottom, #e9e2ff, rgb(var(--neon)) 45%, #511fa2);
+  background: linear-gradient(to bottom, #e3ebff, rgb(var(--neon)) 45%, #173fb0);
   mask-image: linear-gradient(to bottom, black 48%, transparent 48% 53%, black 53% 64%, transparent 64% 70%, black 70% 79%, transparent 79% 86%, black 86% 92%, transparent 92% 97%, black 97%);
   filter: drop-shadow(0 0 30px rgb(var(--neon) / .7)); }
 .lime .mp-stars { position: absolute; inset: 0 0 50% 0; opacity: .7;
@@ -109,11 +109,11 @@
 /* A dark disc in front of a turning violet corona. */
 .lime .mp-eclipse { background: var(--ink); display: grid; place-items: center; overflow: hidden; }
 .lime .mp-eclipse__corona { position: absolute; width: min(48rem, 96vw); aspect-ratio: 1; border-radius: 999px; filter: blur(28px);
-  background: conic-gradient(from 0deg, #511fa2, #8e66f1, #dfd9fd, #743ed8, #511fa2, #8e66f1, #511fa2); animation: mp-spin 14s linear infinite; }
-.lime .mp-eclipse__disc { position: absolute; width: min(42rem, 88vw); aspect-ratio: 1; border-radius: 999px; background: var(--ink); box-shadow: 0 0 0 2px rgb(223 217 253 / .5); }
+  background: conic-gradient(from 0deg, #173fb0, #74a1ff, #d6e2ff, #346bf1, #173fb0, #74a1ff, #173fb0); animation: mp-spin 14s linear infinite; }
+.lime .mp-eclipse__disc { position: absolute; width: min(42rem, 88vw); aspect-ratio: 1; border-radius: 999px; background: var(--ink); box-shadow: 0 0 0 2px rgb(214 226 255 / .5); }
 /* A lit planet with people on three tilted orbits. */
 .lime .mp-halo { display: grid; place-items: center; overflow: hidden; }
-.lime .mp-halo__planet { position: absolute; width: min(26rem, 60vw); aspect-ratio: 1; border-radius: 999px; translate: 0 -12%; background: radial-gradient(circle at 40% 35%, var(--page), var(--accent-wash) 55%, rgb(142 102 241 / .3) 85%, rgb(116 62 216 / .45)); box-shadow: 0 30px 80px -20px rgb(81 31 162 / .45); }
+.lime .mp-halo__planet { position: absolute; width: min(26rem, 60vw); aspect-ratio: 1; border-radius: 999px; translate: 0 -12%; background: radial-gradient(circle at 40% 35%, var(--page), var(--accent-wash) 55%, rgb(116 161 255 / .3) 85%, rgb(52 107 241 / .45)); box-shadow: 0 30px 80px -20px rgb(20 50 160 / .45); }
 .lime .mp-orbit { position: absolute; aspect-ratio: 1; border-radius: 999px; border: 1.5px solid var(--accent-line); opacity: .85; transform: rotateX(70deg) rotateZ(var(--tilt, 0deg)); }
 .lime .mp-orbit i { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .lime .mp-orbit { animation: mp-orbit 16s linear infinite; }
@@ -124,8 +124,8 @@
 @keyframes mp-orbit { to { transform: rotateX(70deg) rotateZ(calc(var(--tilt, 0deg) + 1turn)); } }
 /* Two soft orbs in opposite corners, drifting. */
 .lime .mp-twin { position: absolute; width: min(34rem, 70vw); aspect-ratio: 1; border-radius: 999px; filter: blur(8px); animation: mp-drift 12s ease-in-out infinite; }
-.lime .mp-twin--a { left: -8%; top: -18%; background: radial-gradient(circle at 40% 40%, var(--accent-wash), rgb(142 102 241 / .8) 60%, transparent 72%); }
-.lime .mp-twin--b { right: -10%; bottom: -22%; background: radial-gradient(circle at 60% 60%, var(--accent-wash), rgb(116 62 216 / .85) 58%, transparent 72%); animation-delay: -6s; }
+.lime .mp-twin--a { left: -8%; top: -18%; background: radial-gradient(circle at 40% 40%, var(--accent-wash), rgb(116 161 255 / .8) 60%, transparent 72%); }
+.lime .mp-twin--b { right: -10%; bottom: -22%; background: radial-gradient(circle at 60% 60%, var(--accent-wash), rgb(52 107 241 / .85) 58%, transparent 72%); animation-delay: -6s; }
 @keyframes mp-drift { 50% { translate: 3% 4%; scale: 1.06; } }
 @media (prefers-reduced-motion: reduce) { .lime .mp-ring, .lime .mp-beam, .lime .mp-eclipse__corona, .lime .mp-orbit, .lime .mp-twin { animation: none; } }
 
@@ -203,7 +203,7 @@
 @media (prefers-reduced-motion: reduce) { .lime .feat__scene, .lime .surf { transition: none; } .lime .feat:hover .feat__scene, .lime .surf:hover { translate: none; } }
 
 /* How it works: numbered stops on one line that fills in as the steps scroll past. */
-.lime .how__num { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.125rem; box-shadow: 0 0 0 6px var(--page), 0 10px 24px -8px rgb(81 31 162 / .6); }
+.lime .how__num { position: relative; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 1.125rem; box-shadow: 0 0 0 6px var(--page), 0 10px 24px -8px rgb(20 50 160 / .6); }
 @media (min-width: 768px) {
   .lime .how::before, .lime .how::after { content: ""; position: absolute; top: 1.375rem; inset-inline-start: 1.375rem; inset-inline-end: calc((100% - 3rem) / 3 - 1.375rem); height: 2px; }
   .lime .how::before { background: repeating-linear-gradient(to right, var(--line-strong) 0 6px, transparent 6px 12px); }
@@ -223,7 +223,7 @@
 @keyframes caret { 50% { opacity: 0; } }
 
 /* FAQ: the mascots asking. */
-.lime .bubble { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-field); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.125rem; box-shadow: 0 8px 18px -8px rgb(81 31 162 / .6); }
+.lime .bubble { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-field); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.125rem; box-shadow: 0 8px 18px -8px rgb(20 50 160 / .6); }
 .lime .bubble::after { content: ""; position: absolute; bottom: -5px; inset-inline-start: 8px; width: 10px; height: 10px; background: inherit; rotate: 45deg; }
 .lime .bubble--ink { background: var(--ink); color: var(--fg-inverse); box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) { .lime .bubble { animation: pixel-bob 2.8s steps(4, end) infinite; } .lime .bubble--ink { animation-delay: -1.2s; } }

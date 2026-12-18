@@ -93,7 +93,7 @@ export default function DownloadPage() {
         </section>
 
         <section className={`${wrap} pb-16`}>
-          <div className="flex flex-col items-start gap-6 rounded-sheet bg-ink p-8 text-fg-inverse sm:p-12 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col items-start gap-6 ink-panel rounded-sheet bg-ink p-8 text-fg-inverse sm:p-12 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col gap-2">
               <h2 className="text-2xl leading-tight font-semibold tracking-tight">{p.browserTitle}</h2>
               <p className="text-base opacity-75">{p.browserText}</p>
