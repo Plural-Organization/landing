@@ -15,6 +15,58 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.4.15",
+    date: "2026-12-23",
+    title: "Worktrees, a terminal and visible steps",
+    summary: "A session can work in a git worktree of its own, the host has a terminal beside the chat, and everyone in the session sees which step the agent is on.",
+    changes: {
+      new: [
+        "Start a session in a git worktree of its own from the desktop app: it works on a separate branch, and the Changes tab merges or discards it.",
+        "A terminal beside the chat in the desktop app, for the host only: guests do not see it and the agent does not read it.",
+        "For longer work the agent keeps a list of steps above the message box, open to everyone in the session.",
+        "Put files back: under a message, the host returns the files the agent has changed since. What commands changed is not undone.",
+        "Review in the Changes tab: a built-in sub-agent looks for bugs, regressions, missing tests and leaked secrets, and changes nothing.",
+        "Copy link gives a link to watch the session for 24 hours, and whoever opens it can ask to write. An organization has an invite link too, good for 7 days.",
+        "The agent reads notebooks from the project, and keeps notes about it for later sessions once the host approves them.",
+        "Sandboxed commands on the Mac: a permission mode where commands run without asking, with no network and no changes outside the project.",
+        "Ask the agent to connect an MCP server, and it does once the host approves. Telegram is in the MCP store.",
+        "plural run does one task without a window, for scripts and CI.",
+        "Settings has pages for shortcuts, short lessons and the plans of your organizations. The model menu sets the effort.",
+      ],
+      improved: [
+        "Long conversations are summarized later and by the model's real window, and the meter shows what fills the context.",
+        "A message sent while the agent works reaches it after its current step, not at the end of the run.",
+        "The agent is told when a command it left in the background ends, and goes on by itself. The host can stop each one.",
+        "Teammates' sessions sit under their channel in the sidebar, and replies stream smoothly.",
+        "The app opens without an intro. The first window asks who will do the work and offers the projects Claude Code and Codex worked in.",
+        "An imported Claude Code or Codex session takes the turns added there since.",
+        "On the Mac an update downloads in the background and waits for you to restart. You can report a problem from the app, and nothing is sent until you press Send.",
+      ],
+      fixed: [
+        "Summarizing a long conversation again no longer loses the earlier summary.",
+        "Joining by a link no longer adds a second participant or spends a second invite.",
+        "A plugin that adds an MCP server no longer stops the host.",
+        "A linked account always sees the organizations rail.",
+      ],
+    },
+  },
+  {
+    version: "0.4.14",
+    date: "2026-12-17",
+    title: "The organization's plan in one place",
+    summary: "Whoever manages an organization sees its plan in the settings, and a room you have already checked stays checked.",
+    changes: {
+      new: [
+        "A Plan section in the organization's settings, for its managers: which plan it has, until when, and the price for everyone who shares.",
+        "The invite dialog says when an invitation adds a paid place.",
+      ],
+      fixed: [
+        "A room you have just checked no longer turns to Finished, not seen again by itself.",
+        "Stacked avatars in a channel have a round ring instead of a square one.",
+      ],
+    },
+  },
+  {
     version: "0.4.13",
     date: "2026-12-17",
     title: "Plural on Windows and Linux, in beta",

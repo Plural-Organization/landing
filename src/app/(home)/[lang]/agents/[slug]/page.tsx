@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 const hasSlug = (value: string): value is AgentSlug => (AGENT_SLUGS as readonly string[]).includes(value);
 
 // Which capture of the app each agent's page shows: the one where that kind of agent is at work.
-const SHOT: Record<AgentSlug, Slug> = { "claude-code": "handoff", codex: "rooms", plural: "apps", other: "approvals" };
+const SHOT: Record<AgentSlug, Slug> = { "claude-code": "rooms", codex: "rooms", plural: "approvals", other: "approvals" };
 
 export const dynamicParams = false;
 export function generateStaticParams() {

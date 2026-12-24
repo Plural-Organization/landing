@@ -12,7 +12,7 @@ const VIEWS = ["handoff", "room", "chat", "context", "mission"] as const;
 // The capture each tab shows.
 const FILE: Record<(typeof VIEWS)[number], string> = { handoff: "handoff-ask", room: "approval", chat: "chat", context: "context", mission: "mission" };
 // On a phone the wide capture is a strip of the app nobody can read, so each tab shows the app's own phone screen.
-const PHONE: Record<(typeof VIEWS)[number], string> = { handoff: "m-done", room: "m-watch", chat: "m-chat", context: "m-context", mission: "m-mission" };
+const PHONE: Record<(typeof VIEWS)[number], string> = { handoff: "m-handoff", room: "m-watch", chat: "m-chat", context: "m-context", mission: "m-mission" };
 
 export default function Workspace() {
   const { t } = useI18n();

@@ -23,8 +23,7 @@ const phone = (name: string): Img => ({ src: `/shots/v4/m-${name}.png`, width: 8
 
 // The real app: the whole window on a wide screen, a narrow window of the same view on a phone.
 const SHOTS: Record<Slug, [wide: Img, narrow: Img]> = {
-  // No phone capture of the handoff yet: the v2 one stays until it is retaken.
-  handoff: [full("handoff"), { src: "/shots/v2/m-handoff.png", width: 860, height: 1720 }],
+  handoff: [full("handoff"), phone("handoff")],
   context: [full("context"), phone("context")],
   rooms: [full("watch"), phone("watch")],
   connectors: [full("connectors"), phone("connectors")],
