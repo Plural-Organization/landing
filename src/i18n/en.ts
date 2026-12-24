@@ -318,7 +318,7 @@ export const en = {
       deb: ".deb package, x64",
       debArm: ".deb package, ARM64",
       macNote: "The Mac beta is not signed by Apple yet. If macOS will not open it, run this in Terminal:",
-      newNote: "Windows and Linux builds are new in 0.4.13.",
+      newNote: "Windows and Linux builds have been available since 0.4.13.",
       phone: "On a phone? Plural installs on a computer. Open this page there, or join a room in the browser.",
       browserTitle: "In the browser",
       browserText: "Join a room with nothing to install.",

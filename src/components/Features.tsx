@@ -48,7 +48,7 @@ const TILES: Tile[] = [
   {
     tag: "Teams", span: 4,
     title: "Several rooms, one team", body: "When everyone runs their own agent, the team's rooms sit in one list. Open a teammate's room to read it live from the first message, and ask the host when you want to write.",
-    shot: { src: "/shots/v4/watch.png", width: 2560, height: 1600, alt: "Bek opens Alia's session from the #web channel and reads it live as a viewer: the bug, the fix and the diff. A button asks to write." },
+    shot: { src: "/shots/v4/watch.png", width: 2560, height: 1600, alt: "Bek opens Alia's session from the #web channel and reads it live as a viewer: the bug, the edited file and the summary. A button asks to write." },
   },
   {
     tag: "Teams", span: 4,
@@ -58,7 +58,7 @@ const TILES: Tile[] = [
   {
     tag: "Teams", span: 2,
     title: "See who needs a person", body: "Working, idle, or waiting on its host: the status of every room, next to the agent that runs it.",
-    shot: { src: "/shots/v4/rail.png", width: 674, height: 640, fit: "contain", alt: "The sidebar of Alia's sessions: one still working, one waiting for her approval, one done." },
+    shot: { src: "/shots/v4/rail.png", width: 674, height: 640, fit: "contain", alt: "The sidebar of Alia's sessions: three in the shop project, and Mission control counts one that waits for her." },
   },
   {
     tag: "Shared context", span: 3,
