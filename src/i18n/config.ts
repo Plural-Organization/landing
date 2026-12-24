@@ -4,6 +4,9 @@ export const LOCALES = ["en", "ru", "kk"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
+/** The request header src/proxy.ts puts the language of a /ru or /kk address in, for the 404 page. */
+export const LOCALE_HEADER = "x-plural-locale";
+
 export const hasLocale = (value: string): value is Locale => (LOCALES as readonly string[]).includes(value);
 
 /** BCP 47 tags for Intl formatting and <html lang>. */

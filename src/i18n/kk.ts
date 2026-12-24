@@ -16,6 +16,13 @@ export const kk: Dict = {
     downloadDescription: "macOS, Windows және Linux үшін Plural: қозғалтқышы ішіндегі десктоп қолданбасы немесе орнатусыз браузер.",
   },
   lang: { label: "Тіл" },
+  notFound: {
+    metaTitle: "Бет табылмады · Plural",
+    title: "Мұндай бет жоқ",
+    text: "Мекенжайда қате болуы мүмкін немесе бет басқа жерге көшкен.",
+    home: "Басты бетке өту",
+    download: "Plural жүктеу",
+  },
   nav: {
     main: "Негізгі мәзір",
     product: "Өнім",
