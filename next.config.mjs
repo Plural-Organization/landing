@@ -9,6 +9,8 @@ const DOCS = "https://docs-six-lilac.vercel.app";
 const nextConfig = {
   // Lets several dev servers run side by side, each with its own build folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The 404 page is src/app/global-not-found.tsx: the site has two root layouts, so no single layout can hold it.
+  experimental: { globalNotFound: true },
   // The screenshots are text-heavy, so they use quality 90 (Next allows only 75 unless listed).
   images: { qualities: [75, 90] },
   // Lets a phone reach `next dev` through a Cloudflare quick tunnel; without it the page loads but never hydrates.

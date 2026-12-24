@@ -14,6 +14,13 @@ export const en = {
     downloadDescription: "Plural for macOS, Windows and Linux: the desktop app with the engine inside, or the browser with nothing to install.",
   },
   lang: { label: "Language" },
+  notFound: {
+    metaTitle: "Page not found · Plural",
+    title: "This page does not exist",
+    text: "The address may have a typo, or the page has moved.",
+    home: "Go to the home page",
+    download: "Download Plural",
+  },
   nav: {
     main: "Main",
     product: "Product",
