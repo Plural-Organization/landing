@@ -191,3 +191,7 @@ html:not([data-theme="dark"]) .lime .how-banner__art { filter: invert(1) hue-rot
 
 /* The app's phone screen in the workspace tabs: its top, fading out, so the block stays a glance and not a scroll. */
 .lime .shot-phone { mask-image: linear-gradient(to bottom, black 78%, transparent); }
+
+/* A capture of the app is in the page in both themes, and the one that matches the page's is shown. */
+[data-theme="dark"] .lime .on-light,
+html:not([data-theme="dark"]) .lime .on-dark { display: none; }

@@ -24,7 +24,7 @@ src/
 ├── i18n/                  every string; en.ts is the source
 ├── data/updates*.ts       release notes
 └── v2/content.ts          plan ids and links
-public/shots/v4/           screenshots of the real app, shown across the site
+public/shots/v4/           screenshots of the real app, shown across the site; the same in the dark theme in dark/
 ```
 
 The screenshots are taken from Plural's own UI (`app/` in the main repository) against its fake hub with a demo organization, at 1280×800 and 2x. Retake them when the app's layout changes.

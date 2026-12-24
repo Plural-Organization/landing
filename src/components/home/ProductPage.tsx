@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/lime/ui/copy-button";
 import type { PagesCopy, ProductCopy, Slug, Story } from "@/content/pages/types";
 import { useI18n } from "@/i18n/context";
 import { Words } from "./Ambient";
+import { darkShot } from "./AppShot";
 import Dither from "./Dither";
 import Header from "./Header";
 import { AGENT_PROMPT, WEB } from "./links";
@@ -31,14 +32,26 @@ const SHOTS: Record<Slug, [wide: Img, narrow: Img]> = {
   apps: [full("chat"), phone("chat")],
 };
 
+const inDark = (img: Img): Img => ({ ...img, src: darkShot(img.src) ?? img.src });
+
 function Shot({ slug, alt }: { slug: Slug; alt: string }) {
   const [wide, narrow] = SHOTS[slug];
-  const common = { alt, sizes: "(min-width: 1152px) 1040px, 92vw", loading: "eager" as const };
+  return (
+    <>
+      <Picture wide={wide} narrow={narrow} alt={alt} theme="on-light" />
+      <Picture wide={inDark(wide)} narrow={inDark(narrow)} alt={alt} theme="on-dark" />
+    </>
+  );
+}
+
+function Picture({ wide, narrow, alt, theme }: { wide: Img; narrow: Img; alt: string; theme: "on-light" | "on-dark" }) {
+  // Lazy, so the one of the other theme, which is not displayed, is not downloaded.
+  const common = { alt, sizes: "(min-width: 1152px) 1040px, 92vw", loading: "lazy" as const };
   const { props: { srcSet: desktop } } = getImageProps({ ...common, ...wide });
   const { props: img } = getImageProps({ ...common, ...narrow });
   return (
     // Never wider than half the capture's pixels, so it stays sharp on a dense screen.
-    <picture className="mx-auto block w-full" style={{ maxWidth: wide.width / 2 }}>
+    <picture className={`mx-auto block w-full ${theme}`} style={{ maxWidth: wide.width / 2 }}>
       <source media="(min-width: 640px)" srcSet={desktop} width={wide.width} height={wide.height} />
       <img {...img} alt={alt} className="block h-auto w-full rounded-panel border border-line shadow-overlay" />
     </picture>

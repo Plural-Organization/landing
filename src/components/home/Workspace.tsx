@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/lime/ui/tabs";
 import { useI18n } from "@/i18n/context";
+import { AppShot } from "./AppShot";
 
 // The real app, not a drawing of it: screenshots of the shared UI (plural/app) with a demo organization.
-// Retake them in public/shots/v4 when the app's layout changes.
+// Retake them in public/shots/v4, and in its dark folder, when the app's layout changes.
 
 const VIEWS = ["handoff", "room", "chat", "context", "mission"] as const;
 // The capture each tab shows.
@@ -27,22 +27,20 @@ export default function Workspace() {
       <div className="overflow-hidden rounded-sheet border border-line bg-page shadow-card max-sm:mx-auto max-sm:w-full max-sm:max-w-[15rem]">
         {VIEWS.map((v) => (
           <TabsContent key={v} value={v}>
-            <Image
+            <AppShot
               src={`/shots/v4/${FILE[v]}.png`}
               alt={w.shots[v]}
               width={2560}
               height={1600}
               sizes="(min-width: 1152px) 1050px, 92vw"
-              loading={v === "handoff" ? "eager" : "lazy"}
               className="hidden h-auto w-full sm:block"
             />
-            <Image
+            <AppShot
               src={`/shots/v4/${PHONE[v]}.png`}
               alt={w.views[v]}
               width={860}
               height={1864}
               sizes="320px"
-              loading="lazy"
               className="shot-phone block h-[24rem] w-full object-cover object-top sm:hidden"
             />
           </TabsContent>

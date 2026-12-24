@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { Badge } from "@/components/lime/ui/badge";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { type ChangeKind, dayOf, type Release } from "@/data/updates";
 import { earlierIn, releasesIn } from "@/data/updates.i18n";
 import { LOCALE_TAG } from "@/i18n/config";
 import { useI18n } from "@/i18n/context";
+import { AppShot } from "./AppShot";
 import Header from "./Header";
 import { REPO } from "./links";
 import { PixelPerson, Sparkle } from "./Pixel";
@@ -48,7 +48,7 @@ function Hero() {
             <p className="text-base text-fg-2">{t.updates.how}</p>
             <DownloadButton label={t.hero.download} />
           </div>
-          <Image src="/shots/v4/approval.png" alt={t.updates.shotAlt} width={2560} height={1600} sizes="(min-width: 1024px) 560px, 1px" className="hidden h-auto w-full rounded-sheet border border-line shadow-card lg:block" />
+          <AppShot src="/shots/v4/approval.png" alt={t.updates.shotAlt} width={2560} height={1600} sizes="(min-width: 1024px) 560px, 1px" className="hidden h-auto w-full rounded-sheet border border-line shadow-card lg:block" />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute end-6 bottom-4 hidden items-end gap-2 xl:flex">
           <Sparkle className="mb-12" tone="ink" />
@@ -70,7 +70,7 @@ function Shot({ shot }: { shot: NonNullable<Release["shot"]> }) {
         </span>
         <span className="truncate">{shot.frame}</span>
       </figcaption>
-      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1152px) 760px, 92vw" className="block h-auto w-full" />
+      <AppShot src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1152px) 760px, 92vw" className="block h-auto w-full" />
     </figure>
   );
 }
