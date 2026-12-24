@@ -20,7 +20,7 @@ export default function NotFoundPage() {
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <a href={href("/")} className={buttonVariants({ variant: "primary", size: "lg" })}>{n.home}</a>
-          <a href={href(DOWNLOAD)} className={buttonVariants({ variant: "outline", size: "lg" })}>{n.downloads}</a>
+          <a href={href(DOWNLOAD)} className={buttonVariants({ variant: "outline", size: "lg" })}>{n.download}</a>
         </div>
       </main>
       <Footer />
