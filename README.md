@@ -26,6 +26,7 @@ src/
 └── v2/content.ts          plan ids and links
 public/shots/v4/           screenshots of the real app, the originals; the same in the dark theme in dark/
 public/shots/v5/           the WebP files the site serves, made from v4 by scripts/shots.sh
+public/video/              the picture shown before the demo plays (home/Demo.tsx); a new one gets a new number
 ```
 
 The screenshots are taken from Plural's own UI (`app/` in the main repository) against its fake hub with a demo organization, at 1280×800 and 2x. Retake them when the app's layout changes, then run `sh scripts/shots.sh`; the files are cached for good, so raise the folder's number.

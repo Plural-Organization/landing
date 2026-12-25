@@ -168,18 +168,9 @@ export const en = {
     terms: "Terms",
     license: "License, GPL-3.0",
   },
+  demo: { title: "Plural demo", play: "Watch the demo", length: "1:20" },
   workspace: {
-    tabs: "Parts of the app",
     working: "Bek's Claude Code working",
-    views: { tasks: "Tasks", chapters: "By chapter", handoff: "Inbox", room: "Room", context: "Context", mission: "Mission control" },
-    shots: {
-      tasks: "The tasks of a channel: what is up next, what is in progress and with whom, and what waits for a review.",
-      chapters: "A change read by chapter: the agent tells what each part does, with its code beside it.",
-      handoff: "Bek's inbox: his session waits for his approval, and from Alia came a handoff of checkout v2, a review and a task. Nothing runs until he starts it.",
-      room: "A Plural session: the agent found why people land back on the login page, and its edit of src/auth/session.ts waits for Alia's yes.",
-      context: "The pages of the #web channel: How we ship to staging is pinned, so every agent in the channel reads it.",
-      mission: "Mission control: every session of yours and what it is doing, in one place.",
-    },
     room: {
       read: "Read checkout/client.ts",
       readDetail: "64 lines",

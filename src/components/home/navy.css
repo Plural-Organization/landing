@@ -181,9 +181,6 @@ html:not([data-theme="dark"]) .lime .how-banner__art { filter: invert(1) hue-rot
 .lime .how-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(var(--wash) / .15), rgb(var(--wash) / .6) 45%, rgb(var(--wash) / .96)); }
 .lime .how-step__num { font: 500 2.5rem/1 var(--font-display); letter-spacing: -0.04em; color: var(--accent-line); }
 
-/* The app's phone screen in the workspace tabs: its top, fading out, so the block stays a glance and not a scroll. */
-@media (max-width: 639px) { .lime .shot-phone { height: 24rem; object-fit: cover; object-position: top; mask-image: linear-gradient(to bottom, black 78%, transparent); } }
-
 /* A capture of the app is in the page in both themes, and the one that matches the page's is shown. */
 [data-theme="dark"] .lime .on-light,
 html:not([data-theme="dark"]) .lime .on-dark { display: none; }

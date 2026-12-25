@@ -28,7 +28,7 @@ const nextConfig = {
         ],
       },
       // Files whose folder or name changes when they do, so a browser keeps them and never asks again.
-      ...["/shots/v5/:path*", "/fonts/:path*"].map((source) => ({
+      ...["/shots/v5/:path*", "/video/:path*", "/fonts/:path*"].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       })),

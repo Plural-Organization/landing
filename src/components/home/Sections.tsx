@@ -20,7 +20,7 @@ import { DownloadButton } from "./DownloadButton";
 import { type Provider, ProviderMark } from "./ProviderMark";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
-import Workspace from "./Workspace";
+import Demo from "./Demo";
 import { cn } from "@/lib/lime/utils";
 import { Words } from "./Ambient";
 
@@ -64,10 +64,10 @@ export function Hero() {
         </div>
         <a href={href(DOWNLOAD)} className="text-sm text-fg-2 underline-offset-4 hover:text-fg hover:underline">{t.download.all}</a>
       </div>}
-      <div id="workspace" className={`${wrap} lead-in mt-12 scroll-mt-20`} style={{ "--d": ".65s" } as React.CSSProperties}>
+      <div id="demo" className={`${wrap} lead-in mt-12 scroll-mt-20`} style={{ "--d": ".65s" } as React.CSSProperties}>
         <div ref={stage} className="shot-stage relative isolate overflow-hidden rounded-sheet border border-line bg-surface p-3 sm:p-6">
           <motion.div style={{ "--py": win } as never} className="plx translate-y-(--py)">
-            <Workspace />
+            <Demo />
           </motion.div>
         </div>
       </div>

@@ -21,7 +21,7 @@
    - One declaration per line: --name: value; followed by a comment of the form job | used by.
    - A line that starts with == opens a token group. Keep both formats when you retune.
 
-   Font: Hanken Grotesk, SIL OFL; violet.css loads it for the pages that show it. */
+   Font: the pages use Inter, set in home/navy.css over the --font-sans below. */
 
 
 [data-system="lime"], .lime {
