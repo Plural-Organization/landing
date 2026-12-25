@@ -17,6 +17,13 @@ export const ru: Dict = {
     downloadDescription: "Plural для macOS, Windows и Linux: десктопное приложение с движком внутри или браузер без установки.",
   },
   lang: { label: "Язык" },
+  notFound: {
+    metaTitle: "Страница не найдена · Plural",
+    title: "Такой страницы нет",
+    text: "Возможно, в адресе опечатка или страница переехала.",
+    home: "Перейти на главную",
+    download: "Скачать Plural",
+  },
   nav: {
     main: "Главное меню",
     product: "Продукт",
