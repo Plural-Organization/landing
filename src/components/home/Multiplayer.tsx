@@ -9,14 +9,15 @@ import { Status } from "@/components/lime/ui/status";
 import { useI18n } from "@/i18n/context";
 import { DOWNLOAD, WEB } from "./links";
 import { DownloadButton } from "./DownloadButton";
+import { type Provider, ProviderMark } from "./ProviderMark";
 import { DotBackdrop } from "@/components/fx/dot-cut/backdrop";
 
 // The first landing's hero, "Multiplayer for coding agents.", moved onto Lime: white page, ink type and the Violet
 // accent instead of the dark theme. A tile set into each line of the headline flips between the models Plural drives
-// and the people in a room; the pixel logo sits behind it, dithered; a "you" tag follows the pointer, since the
+// and the people in a room, by itself and on a click; the pixel logo sits behind it, dithered; a "you" tag follows the pointer, since the
 // visitor is joining the room too. The default hero; NEXT_PUBLIC_HERO=lime picks the plain one instead.
 
-const MODELS = ["claude", "openai", "gemini", "ollama", "openrouter", "deepseek"];
+const MODELS: Provider[] = ["claude", "openai", "gemini", "ollama", "openrouter", "deepseek"];
 // Each person wears one of the page's tokens, so the cursors stay inside the palette.
 const PEOPLE = [
   { name: "aigerim", tone: "var(--accent)" },
@@ -34,26 +35,33 @@ function useStill() {
 function Slot({ set, delay = 0, tilt }: { set: "models" | "people"; delay?: number; tilt: number }) {
   const count = set === "models" ? MODELS.length : PEOPLE.length;
   const [active, setActive] = useState(0);
+  // Counts the clicks: each one starts the wait over, so the mark a person picked is not flipped away at once.
+  const [clicks, setClicks] = useState(0);
   const still = useStill();
   useEffect(() => {
     if (still) return;
     let timer = 0;
     const start = window.setTimeout(() => {
       timer = window.setInterval(() => setActive((i) => (i + 1) % count), 2600);
-    }, delay);
+    }, clicks ? 0 : delay);
     return () => {
       window.clearTimeout(start);
       window.clearInterval(timer);
     };
-  }, [count, delay, still]);
+  }, [count, delay, still, clicks]);
+  const next = () => {
+    setActive((i) => (i + 1) % count);
+    setClicks((n) => n + 1);
+  };
   return (
     <span className={set === "people" ? "mp-slot mp-slot--wide" : "mp-slot"} style={{ "--slot-tilt": `${tilt}deg` } as CSSProperties}>
       {" "}
-      <span aria-hidden="true" className="mp-slot__tile">
+      {/* A toy for the pointer: the headline is read out in full above, so the keyboard and screen readers pass it by. */}
+      <button type="button" tabIndex={-1} aria-hidden="true" onClick={next} className="mp-slot__tile">
         {set === "models"
           ? MODELS.map((id, i) => (
               <span key={id} className="mp-slot__layer" data-active={i === active}>
-                <span className="mp-slot__glyph" style={{ "--glyph": `url(/providers/${id}.svg)` } as CSSProperties} />
+                <ProviderMark id={id} className="mp-slot__glyph" />
               </span>
             ))
           : PEOPLE.map((p, i) => (
@@ -64,7 +72,7 @@ function Slot({ set, delay = 0, tilt }: { set: "models" | "people"; delay?: numb
                 </span>
               </span>
             ))}
-      </span>
+      </button>
     </span>
   );
 }

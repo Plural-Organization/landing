@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import ProductPage from "@/components/home/ProductPage";
-import { AGENT_PAGES, AGENT_SLUGS, type AgentSlug, PAGES, type Slug } from "@/content/pages";
+import AgentPage from "@/components/home/AgentPage";
+import { AGENT_PAGES, AGENT_SLUGS, type AgentSlug, PAGES } from "@/content/pages";
 import { hasLocale, localePath } from "@/i18n/config";
 import { DICTS } from "@/i18n/dicts";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 const hasSlug = (value: string): value is AgentSlug => (AGENT_SLUGS as readonly string[]).includes(value);
 
 // Which capture of the app each agent's page shows: the one where that kind of agent is at work.
-const SHOT: Record<AgentSlug, Slug> = { "claude-code": "rooms", codex: "rooms", plural: "approvals", other: "approvals" };
+const SHOT = { "claude-code": ["watch", "m-watch"], codex: ["watch", "m-watch"], plural: ["mission", "m-mission"], other: ["mission", "m-mission"] } as const satisfies Record<AgentSlug, unknown>;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -34,9 +34,9 @@ export default async function Page({ params }: PageProps<"/[lang]/agents/[slug]"
   return (
     <>
       <JsonLd data={breadcrumbSchema(lang, [{ name: "Plural", path: "/" }, { name: nav.agentItems[k]!.label, path: `/agents/${slug}` }])} />
-      <ProductPage
+      <AgentPage
         page={agents.pages[slug]}
-        shot={SHOT[slug]}
+        shot={[...SHOT[slug]]}
         ui={PAGES[lang].ui}
         story={PAGES[lang].cases.stories.find((s) => s.uses.includes("handoff"))}
         others={{ title: agents.more, links: others }}

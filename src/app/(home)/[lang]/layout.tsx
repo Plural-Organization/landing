@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
 import "@/components/lime/styles.css";
 import { Ambient } from "@/components/home/Ambient";
-import { THEME_SCRIPT } from "@/components/home/ThemeToggle";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "@/components/home/game.css";
 import "@/components/home/navy.css";
 import { LimePortalProvider } from "@/lib/lime/portal";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "light dark" };
 
 // The site is built on Lime (design.how): a white page, warm greys and one accent action, in the desktop app's
-// Violet (see violet.css). It has its own root layout so the dark theme of the legal pages never reaches it.
+// colours, light and dark (see navy.css). The legal pages have a root layout of their own because they have no language.
 export default async function HomeLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

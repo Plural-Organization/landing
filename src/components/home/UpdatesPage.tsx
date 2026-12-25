@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Badge } from "@/components/lime/ui/badge";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { type ChangeKind, dayOf, type Release } from "@/data/updates";
@@ -48,7 +49,7 @@ function Hero() {
             <p className="text-base text-fg-2">{t.updates.how}</p>
             <DownloadButton label={t.hero.download} />
           </div>
-          <AppShot src="/shots/v4/approval.png" alt={t.updates.shotAlt} width={2560} height={1600} sizes="(min-width: 1024px) 560px, 1px" className="hidden h-auto w-full rounded-sheet border border-line shadow-card lg:block" />
+          <div className="hidden lg:block"><AppShot name="approval" alt={t.updates.shotAlt} sizes="560px" className="rounded-sheet border border-line shadow-card" /></div>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute end-6 bottom-4 hidden items-end gap-2 xl:flex">
           <Sparkle className="mb-12" tone="ink" />
@@ -58,6 +59,8 @@ function Hero() {
     </section>
   );
 }
+
+const SHOT_SIZES = "(min-width: 1152px) 760px, 92vw";
 
 function Shot({ shot }: { shot: NonNullable<Release["shot"]> }) {
   return (
@@ -70,7 +73,9 @@ function Shot({ shot }: { shot: NonNullable<Release["shot"]> }) {
         </span>
         <span className="truncate">{shot.frame}</span>
       </figcaption>
-      <AppShot src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1152px) 760px, 92vw" className="block h-auto w-full" />
+      {"name" in shot
+        ? <AppShot name={shot.name} alt={shot.alt} sizes={SHOT_SIZES} />
+        : <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={SHOT_SIZES} className="block h-auto w-full" />}
     </figure>
   );
 }

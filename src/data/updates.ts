@@ -1,6 +1,8 @@
 // Release notes for /updates, newest first. Written from the merged pull requests of each release on GitHub,
 // in people's words: what you can do now, not how it was built. Keep `version` and `date` as on the release.
 
+import type { ShotName } from "@/lib/shots";
+
 export type ChangeKind = "new" | "improved" | "fixed";
 
 export interface Release {
@@ -9,11 +11,44 @@ export interface Release {
   title: string;
   summary: string;
   changes: Partial<Record<ChangeKind, string[]>>;
-  // A capture that shows the headline change, from public/shots.
-  shot?: { src: string; width: number; height: number; alt: string; frame: string; kind?: "browser" | "terminal" };
+  // A capture that shows the headline change: one of today's (src/lib/shots.ts), or an old file kept as it was.
+  shot?: { alt: string; frame: string } & ({ name: ShotName } | { src: string; width: number; height: number });
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: "0.4.16",
+    date: "2026-12-25",
+    title: "Tasks for the whole team, and changes you can read",
+    summary: "A channel has tasks a colleague can take or hand over, big changes read by chapter, and files live in the channel.",
+    changes: {
+      new: [
+        "Tasks in a channel. Take one, and your agent works on it in a session and a branch of its own, away from the files you have open.",
+        "Turn what was said into a task: ask the agent in any session. When you write one yourself, your agent can read the code first and ask what is missing.",
+        "Send a task for review: Plural opens the pull request, watches its checks and lets the agent repair a failed one, twice at most. A merge closes the task.",
+        "Hand a task over halfway to a colleague, or to whoever takes it first. The branch and your note go with it, the conversation with the agent does not.",
+        "Read a change by chapter: the agent tells what each part does with its code beside it, and what the story leaves out is listed apart.",
+        "Files in a channel, with versions and notes on the text or on a point of a picture. The desktop app can start a session that fixes a file by its notes.",
+        "Ask the agent to run Plural: open the terminal, a file or your inbox, or write to a channel. Whatever others will see waits for your yes.",
+        "Use a model server of your own: the app now has fields for its address, its model and its key.",
+      ],
+      improved: [
+        "One panel beside the chat: Changes, People and Agent, with the preview, the terminal and the documents in tabs next to them.",
+        "Replies are written at an even pace, and sessions open faster.",
+        "Sessions get a short name after the first prompt, and hovering shows the long one whole.",
+        "Auto mode and trust now cover reading the web, and a permission for the session covers a whole site instead of one page.",
+        "A shared link opened in the browser asks for the installed app by itself. In Safari there is a button for it.",
+        "With no agent at work the app uses far less of the processor when you have many Claude Code sessions.",
+        "The Computers page in Settings is now called Devices.",
+      ],
+      fixed: [
+        "The agent sees the pictures and PDFs it reads from the project.",
+        "Files the chat names open on a click, also from outside the session's folder.",
+        "In a problem report the box that lets us write to you starts unticked, and no location is worked out from your IP address.",
+      ],
+    },
+    shot: { name: "tasks", alt: "The tasks of a channel: what is up next, what is in progress and with whom, and what waits for a review.", frame: "Tasks" },
+  },
   {
     version: "0.4.15",
     date: "2026-12-23",
@@ -152,7 +187,7 @@ export const RELEASES: Release[] = [
     version: "0.4.9",
     date: "2026-12-12",
     title: "Encrypted rooms, handoff and the bell",
-    shot: { src: "/shots/v4/handoff-ask.png", width: 2560, height: 1600, alt: "Bek's inbox in the Plural desktop app: from Alia Karimova a handoff, a review of fix/login-redirect and a task to switch the checkout cookie to SameSite=Lax.", frame: "Plural" },
+    shot: { name: "handoff-ask", alt: "Bek's inbox in the Plural desktop app: from Alia Karimova a handoff, a review of fix/login-redirect and a task to switch the checkout cookie to SameSite=Lax.", frame: "Plural" },
     summary: "What you say to a session is sealed between you and its host, work passes between colleagues, and one bell gathers all that waits for you.",
     changes: {
       new: [
@@ -178,7 +213,7 @@ export const RELEASES: Release[] = [
     version: "0.4.8",
     date: "2026-12-11",
     title: "Changes, from diff to push",
-    shot: { src: "/shots/v4/done.png", width: 2560, height: 1600, alt: "A Plural session after the host allowed the edit: the diff of src/auth/session.ts changes SameSite=Strict to SameSite=Lax, and the agent says the tests still pass.", frame: "Plural" },
+    shot: { name: "done", alt: "A Plural session after the host allowed the edit: the diff of src/auth/session.ts changes SameSite=Strict to SameSite=Lax, and the agent says the tests still pass.", frame: "Plural" },
     summary: "Review and ship the agent's work without leaving the session, and keep a room to yourself until you share it.",
     changes: {
       new: [

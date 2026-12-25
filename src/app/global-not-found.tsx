@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import "@fontsource-variable/inter";
 import "@/components/lime/styles.css";
 import { Ambient } from "@/components/home/Ambient";
 import NotFoundPage from "@/components/home/NotFoundPage";
-import { THEME_SCRIPT } from "@/components/home/ThemeToggle";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "@/components/home/game.css";
 import "@/components/home/navy.css";
 import { DEFAULT_LOCALE, hasLocale, LOCALE_HEADER, type Locale } from "@/i18n/config";

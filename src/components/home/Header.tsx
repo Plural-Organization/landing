@@ -88,9 +88,11 @@ function MobileMenu({ product, pages, path }: { product: Link[]; pages: Link[]; 
         <Icon icon={Menu} size={20} />
       </DialogTrigger>
       <DialogContent className="start-0 top-0 flex h-dvh max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-4 rounded-none p-4 rtl:translate-x-0">
-        <DialogTitle className="flex min-h-8 items-center gap-2">
-          <LogoMark size={24} />
-          plural
+        <DialogTitle className="flex min-h-8 items-center">
+          <DialogClose nativeButton={false} render={<a href={href("/")} />} className="flex min-h-8 items-center gap-2 rounded-md text-fg no-underline">
+            <LogoMark size={24} />
+            plural
+          </DialogClose>
         </DialogTitle>
         <nav aria-label={t.nav.main} className="flex flex-col gap-4">
           <ul className="flex flex-col">{pages.map(link)}</ul>
