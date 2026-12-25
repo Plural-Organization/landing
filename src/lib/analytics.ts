@@ -1,5 +1,5 @@
 import posthog, { type CaptureResult } from "posthog-js";
-import { DESKTOP, REPO } from "@/data/site";
+import { BUILDS, REPO } from "@/data/site";
 import { hasLocale, stripLocale } from "@/i18n/config";
 import { campaignProperties, getCampaign, type Campaign } from "./campaign";
 
@@ -19,14 +19,18 @@ const HOST = DRY_RUN ? "http://127.0.0.1:9" : "https://eu.i.posthog.com";
 export type CtaLocation = "hero" | "header" | "menu" | "install" | "footer" | "page";
 export type DesktopArch = "arm64" | "x64";
 type CampaignTags = Pick<Campaign, "utm_source" | "utm_medium" | "utm_campaign">;
-type Cta = "download_mac" | "copy_curl" | "copy_agent_prompt" | "open_web" | "github" | "docs";
+type DownloadCta = "download_mac" | "download_windows" | "download_linux";
+type Cta = DownloadCta | "copy_curl" | "copy_agent_prompt" | "open_web" | "github" | "docs";
 // The page an event came from, without its language, and the language apart: one funnel per page, any language.
 type Where = { page: string; locale: string };
+
+// What was downloaded, by the names the count of release files uses (release_downloads in the Plural repository).
+type Build = { os: "darwin" | "windows" | "linux"; arch: DesktopArch; format: "dmg" | "exe" | "appimage" | "deb" };
 
 type Events = {
   command_copied: { command: string };
   cta_clicked: { cta: Cta; location: CtaLocation };
-  desktop_download_clicked: { arch: DesktopArch; location: CtaLocation };
+  desktop_download_clicked: Build & { location: CtaLocation };
 };
 
 // An address can carry a secret in its query or fragment (a room invite is ?join=…), and the web client shares
@@ -116,15 +120,25 @@ function locate(el: Element): CtaLocation {
   return section && section === document.querySelector("main section") ? "hero" : "page";
 }
 
+const DOWNLOADS: Record<string, { cta: DownloadCta; build: Build }> = {
+  [BUILDS.macArm]: { cta: "download_mac", build: { os: "darwin", arch: "arm64", format: "dmg" } },
+  [BUILDS.macIntel]: { cta: "download_mac", build: { os: "darwin", arch: "x64", format: "dmg" } },
+  [BUILDS.windows]: { cta: "download_windows", build: { os: "windows", arch: "x64", format: "exe" } },
+  [BUILDS.linuxAppImage]: { cta: "download_linux", build: { os: "linux", arch: "x64", format: "appimage" } },
+  [BUILDS.linuxDeb]: { cta: "download_linux", build: { os: "linux", arch: "x64", format: "deb" } },
+  [BUILDS.linuxDebArm]: { cta: "download_linux", build: { os: "linux", arch: "arm64", format: "deb" } },
+};
+
 /** What a link or button is, or null for every other click. */
-function ctaOf(el: Element): { cta: Cta; arch?: DesktopArch } | null {
+function ctaOf(el: Element): { cta: Cta; build?: Build } | null {
   const copy = el.closest("[data-track]")?.getAttribute("data-track");
   if (copy && COPIES[copy]) return { cta: COPIES[copy] };
   const a = el.closest("a[href]");
   if (!a) return null;
   const href = a.getAttribute("href") ?? "";
-  if (href === DESKTOP.arm64) return { cta: "download_mac", arch: "arm64" };
-  if (href === DESKTOP.x64) return { cta: "download_mac", arch: "x64" };
+  // Before GitHub: the builds are files of its releases.
+  const download = DOWNLOADS[href];
+  if (download) return download;
   if (href === "/app" || href.startsWith("/app/") || href.startsWith("/app?")) return { cta: "open_web" };
   if (href.startsWith(REPO)) return { cta: "github" };
   if (href === "/docs" || href.startsWith("/docs/") || href.startsWith("https://plrl.host/docs")) return { cta: "docs" };
@@ -145,7 +159,7 @@ export function trackClicks(): void {
       if (!el || !found) return;
       const location = locate(el);
       track("cta_clicked", { cta: found.cta, location });
-      if (found.arch) track("desktop_download_clicked", { arch: found.arch, location });
+      if (found.build) track("desktop_download_clicked", { ...found.build, location });
     },
     { capture: true },
   );
