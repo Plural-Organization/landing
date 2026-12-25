@@ -98,7 +98,7 @@ export const en: PagesCopy = {
       block: "Block for good",
       results: {
         once: "It ran this one time. The next migration will ask again.",
-        session: "This command won't ask again until the session ends.",
+        session: "Your own runs won't ask about it until the session ends. A run with a guest's prompt still will.",
         reject: "It did not run. The agent was told no and looks for another way.",
         block: "It did not run and never will, in any mode.",
       },

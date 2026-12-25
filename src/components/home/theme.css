@@ -1,0 +1,18 @@
+/* The theme change (theme.ts): the new page opens as a circle from the switch, over a still of the old one. The mask's
+   edge is soft, a wave of light and not a cut-out. */
+@property --theme-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+::view-transition-group(root) { animation-duration: .7s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  mask-image: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 0%), black calc(var(--theme-r) - 14rem), transparent var(--theme-r));
+  animation: theme-open .7s cubic-bezier(.45,.05,.25,1) both;
+}
+::view-transition-old(root) { animation: theme-leave .7s cubic-bezier(.45,.05,.25,1) both; }
+@keyframes theme-open { to { --theme-r: var(--theme-end, 200vmax); } }
+@keyframes theme-leave { to { filter: brightness(var(--theme-dim, 1)); } }
+/* The switch itself: the sun turns out of sight as the moon turns in. */
+.sky { position: relative; display: grid; place-items: center; }
+.sky > * { grid-area: 1 / 1; transition: rotate .6s cubic-bezier(.3,1.4,.5,1), scale .6s cubic-bezier(.3,1.4,.5,1), opacity .25s; }
+.sky > .sky__sun, [data-theme="dark"] .sky > .sky__moon { rotate: -100deg; scale: .3; opacity: 0; }
+[data-theme="dark"] .sky > .sky__sun { rotate: none; scale: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sky > * { transition: none; } }

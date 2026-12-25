@@ -35,7 +35,11 @@ export default function TasksStage({ copy, people }: { copy: StagesCopy["tasks"]
             <p key={s.label} aria-hidden={k !== at} className={cn("col-start-1 row-start-1 text-lg text-fg text-pretty transition-opacity duration-300 sm:text-xl", k === at ? "opacity-100" : "opacity-0")}>{s.note}</p>
           ))}
         </div>
-        <div aria-hidden="true" className="flex min-h-60 flex-col justify-center">
+        <div aria-hidden="true" className="grid items-center *:col-start-1 *:row-start-1">
+          {/* The fullest stop holds the height, so the page below never moves. */}
+          <div className="invisible flex flex-col gap-3 rounded-panel border p-5">
+            <Card copy={copy} bek={people.bek} at={3} />
+          </div>
           <AnimatePresence mode="wait" initial={false}>
             {at === 0 ? (
               <motion.div key="said" exit={{ opacity: 0, y: -24 }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex items-start gap-3">
@@ -44,23 +48,31 @@ export default function TasksStage({ copy, people }: { copy: StagesCopy["tasks"]
               </motion.div>
             ) : (
               <motion.div key="card" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="flex flex-col gap-3 rounded-panel border border-line-strong bg-page p-5 shadow-overlay">
-                <p className="text-lg font-semibold text-balance text-fg">{copy.task}</p>
-                <p className="text-sm text-fg-2">{copy.done}</p>
-                <ul className="flex flex-col gap-2 border-t border-line pt-3 text-sm text-fg">
-                  {at === 1 && <li className="self-start rounded-control bg-accent px-3 py-1.5 font-medium text-on-accent">{copy.add}</li>}
-                  {at >= 2 && <Row><Avatar name={people.bek} size="xs" />{copy.took}</Row>}
-                  {at >= 2 && <Row><Icon icon={Branch} size={16} className="text-fg-3" /><span className="font-mono text-xs">plural/t1-email-the-receipt</span></Row>}
-                  {at === 3 && <Row><Icon icon={ErrorFilled} size={16} className="text-danger-text" /><s className="text-fg-3">{copy.failed}</s></Row>}
-                  {at >= 3 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.fixed}</Row>}
-                  {at === 3 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.opened}</Row>}
-                  {at === 4 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.merged}. {copy.closed}</Row>}
-                </ul>
+                <Card copy={copy} bek={people.bek} at={at} />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
     </div>
+  );
+}
+
+function Card({ copy, bek, at }: { copy: StagesCopy["tasks"]; bek: string; at: number }) {
+  return (
+    <>
+      <p className="text-lg font-semibold text-balance text-fg">{copy.task}</p>
+      <p className="text-sm text-fg-2">{copy.done}</p>
+      <ul className="flex flex-col gap-2 border-t border-line pt-3 text-sm text-fg">
+        {at === 1 && <li className="self-start rounded-control bg-accent px-3 py-1.5 font-medium text-on-accent">{copy.add}</li>}
+        {at >= 2 && <Row><Avatar name={bek} size="xs" />{copy.took}</Row>}
+        {at >= 2 && <Row><Icon icon={Branch} size={16} className="text-fg-3" /><span className="font-mono text-xs">plural/t1-email-the-receipt</span></Row>}
+        {at === 3 && <Row><Icon icon={ErrorFilled} size={16} className="text-danger-text" /><s className="text-fg-3">{copy.failed}</s></Row>}
+        {at >= 3 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.fixed}</Row>}
+        {at === 3 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.opened}</Row>}
+        {at === 4 && <Row><Icon icon={CheckmarkFilled} size={16} className="text-success-text" />{copy.merged}. {copy.closed}</Row>}
+      </ul>
+    </>
   );
 }
 

@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/lime/ui/button";
 import { useI18n } from "@/i18n/context";
 import { cn } from "@/lib/lime/utils";
 import { prepareTheme, switchTheme, useTheme } from "./theme";
+import "./theme.css";
 
 /** Light or dark, as the desktop app offers. The choice is kept in this browser; the first visit follows the system. */
 export function ThemeToggle() {

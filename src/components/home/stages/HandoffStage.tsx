@@ -33,7 +33,7 @@ export default function HandoffStage({ copy }: { copy: StagesCopy["handoff"] }) 
           {at === "mine" ? card : <p className="m-auto max-w-56 text-center text-base text-fg-2">{at === "sent" ? copy.waiting : copy.free}</p>}
           {at === "mine" && <Button variant="primary" size="lg" onClick={() => setAt("sent")}>{copy.give}</Button>}
         </Desk>
-        <span aria-hidden="true" className="grid place-items-center text-fg-3 max-md:rotate-90"><Icon icon={ArrowRight} size={24} /></span>
+        <span aria-hidden="true" className="grid place-items-center text-fg-3"><Icon icon={ArrowRight} size={24} className="max-md:rotate-90" /></span>
         <Desk name={copy.to}>
           {at === "mine" ? <p className="m-auto text-base text-fg-2">{copy.empty}</p> : card}
           {at === "sent" && <Button variant="primary" size="lg" onClick={() => setAt("theirs")}>{copy.take}</Button>}
