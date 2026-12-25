@@ -27,7 +27,7 @@ export function Ambient() {
       }
     });
     document.querySelectorAll(".words:not(.words--load), .rise, .how").forEach((n) => once.observe(n));
-    document.querySelectorAll(".pixel-bob, .bubble, .marquee__row, .term__caret").forEach((n) => loops.observe(n));
+    document.querySelectorAll(".pixel-bob, .bubble, .marquee__row").forEach((n) => loops.observe(n));
     return () => { once.disconnect(); loops.disconnect(); html.classList.remove("reveal"); };
   }, []);
   useEffect(() => {

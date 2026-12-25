@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
 import "@/components/lime/styles.css";
 import { Ambient } from "@/components/home/Ambient";
-import { THEME_SCRIPT } from "@/components/home/ThemeToggle";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "@/components/home/game.css";
 import "@/components/home/navy.css";
 import { LimePortalProvider } from "@/lib/lime/portal";

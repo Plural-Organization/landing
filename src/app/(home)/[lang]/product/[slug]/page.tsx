@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import ProductPage from "@/components/home/ProductPage";
+import ProductStory from "@/components/home/ProductStory";
 import { PAGES, SLUGS, type Slug } from "@/content/pages";
 import { hasLocale, localePath } from "@/i18n/config";
 import { DICTS } from "@/i18n/dicts";
@@ -31,11 +31,12 @@ export default async function Page({ params }: PageProps<"/[lang]/product/[slug]
   return (
     <>
       <JsonLd data={breadcrumbSchema(lang, [{ name: "Plural", path: "/" }, { name: nav.productItems[SLUGS.indexOf(slug)]!.label, path: `/product/${slug}` }])} />
-      <ProductPage
+      <ProductStory
         page={page}
-        shot={slug}
+        slug={slug}
+        stages={copy.stages}
         ui={copy.ui}
-        story={copy.cases.stories.find((s) => s.uses.includes(slug))}
+        stories={copy.cases.stories.filter((s) => s.uses.includes(slug))}
         others={{ title: copy.ui.more, links: others }}
       />
     </>

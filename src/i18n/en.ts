@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: "Plural · multiplayer AI workspace for your team and its agents",
     description:
-      "Plural is a multiplayer AI workspace for engineering teams and their coding agents: shared context and task handoff. Works with Claude Code and Codex.",
+      "Plural is a multiplayer AI workspace for engineering teams and their coding agents: tasks, shared context and review. Works with Claude Code and Codex.",
     pricingTitle: "Pricing · Plural",
     pricingDescription:
       "Free for one person and for a crew of three. Past three, Team Pro is $20 a month for every contributor. Enterprise for security reviews and scale.",
@@ -13,6 +13,7 @@ export const en = {
     downloadTitle: "Download · Plural",
     downloadDescription: "Plural for macOS, Windows and Linux: the desktop app with the engine inside, or the browser with nothing to install.",
   },
+  theme: { light: "Switch to the light theme", dark: "Switch to the dark theme" },
   lang: { label: "Language" },
   notFound: {
     metaTitle: "Page not found · Plural",
@@ -33,12 +34,13 @@ export const en = {
     download: "Download",
     openMenu: "Open menu",
     productItems: [
-      { label: "Task handoff", note: "One agent passes work to another" },
+      { label: "Tasks", note: "From a line in the chat to a pull request" },
+      { label: "Handing work over", note: "Go on where a colleague stopped" },
       { label: "Shared context", note: "Pages every agent reads" },
       { label: "Rooms and channels", note: "See what each agent is doing" },
       { label: "Connectors and skills", note: "The team's tools and habits, for every agent" },
       { label: "Approvals", note: "Every write waits for the owner" },
-      { label: "Desktop app and browser", note: "Join from anywhere" },
+      { label: "Desktop, browser and phone", note: "The same session everywhere" },
     ],
     agentItems: [
       { label: "Claude Code", note: "Anthropic's coding agent" },
@@ -66,14 +68,14 @@ export const en = {
   },
   hero: {
     title: "A workspace where your team and its agents work together",
-    text: "Shared context, task handoff and agents that stay on your own machines. Bring the Claude Code or Codex you already run.",
+    text: "Tasks, shared context and agents that stay on your own machines. Bring the Claude Code or Codex you already run.",
     download: "Download Plural",
     browser: "Open in browser",
   },
   multiplayer: {
     sr: "Your agents and your team, in one workspace.",
     lines: [["Your", "agents,"], ["your", "team."]] as [string, string][],
-    lead: [["Everyone already has Claude Code or Codex. Plural, a multiplayer AI workspace, puts them to work together: ", false], ["shared context", true], [", ", false], ["task handoff", true], [" and every agent ", false], ["on its owner's machine", true], [".", false]] as [string, boolean][],
+    lead: [["Everyone already has Claude Code or Codex. Plural, a multiplayer AI workspace, puts them to work together: ", false], ["shared context", true], [", ", false], ["tasks", true], [" and every agent ", false], ["on its owner's machine", true], [".", false]] as [string, boolean][],
     you: "you · guest",
   },
   agents: { title: "Everyone brings their own agent", plural: "Plural agent" },
@@ -110,43 +112,46 @@ export const en = {
   features: {
     title: "What a team full of agents is missing",
     text: "Everyone has an agent. What's missing is a place where the agents share what the team knows, pass work along and stay in sight.",
+    tasks: { title: "Tasks your agents can finish", text: "Turn a line in the chat into a task. A colleague takes it, their agent works in a branch of its own and opens the pull request. A person merges.", link: "How tasks work", columns: [{ title: "Up next", cards: [["Email the receipt after payment", ""], ["Dark theme for the letters", ""]] }, { title: "In progress", cards: [["Checkout remembers the address", "Bek Omarov"], ["Sign-in loops in Safari", "Aigerim Sadykova"]] }, { title: "In review", cards: [["Totals in cents", "Dana Li"]] }] },
+    chapters: { title: "Read a big change by chapter", text: "The agent sorts 40 files into a story. The code comes from git, and what didn't fit is listed apart.", list: [["The address form", "6 files"], ["Saving the address", "4 files"], ["Can be skimmed", "28 files"], ["Not in the story", "2 files"]] },
     items: [
-      { title: "Task handoff between agents", text: "A teammate lends their agent to your room. Your agent gives it a task, it runs on their computer with their model, and the report comes back. They see the task first and can turn it down." },
+      { title: "Hand work over halfway", text: "A task goes to a colleague with its branch and your note, a room with its whole conversation. Or their agent does one errand for yours and reports back. Nothing starts until they take it." },
       { title: "Context every agent reads", text: "Write pages for the organization and for each channel. Pinned pages go to every agent; the rest it searches when it needs them." },
       { title: "Rooms and channels", text: "Share a room to a channel and the team sees what each agent is doing. Join in one click, prompt it, and talk it over in channel chat or direct messages." },
       { title: "Agents stay on your machines", text: "Each agent runs on its owner's computer, with their login and their files. Writes and commands wait for the owner's yes, and a run started by a guest still asks, even in auto mode." },
     ] as Line[],
     surfacesTitle: "Join from wherever you are",
-    surfacesText: "Host rooms from the desktop app on macOS, Windows or Linux, or from the browser, or send someone a room link they open with nothing to install.",
+    surfacesText: "Host from the desktop app on macOS, Windows or Linux. A colleague opens a link in the browser, and you answer the agent from your phone.",
     surfaces: [
       { title: "Desktop app", text: "macOS, Windows and Linux, engine included" },
       { title: "Browser", text: "Open a room link, nothing to install" },
-      { title: "Command line", text: "Install the engine with one command on macOS or Linux and work in the browser" },
+      { title: "Phone", text: "Open Plural in the phone's browser and pair it with your computer" },
     ] as Line[],
   },
   how: {
     title: "Put your team's agents together in three steps",
     text: "Nothing to migrate. Everyone keeps the Claude Code or Codex they already run.",
     steps: [
-      { title: "Everyone installs Plural", text: "The desktop app for macOS, Windows or Linux, or the command below. Each person picks their own agent and folder; logins and keys stay on their computer." },
+      { title: "Everyone installs Plural", text: "The desktop app for macOS, Windows or Linux. Each person picks their own agent and folder; logins and keys stay on their computer." },
       { title: "Share rooms to a channel", text: "The team sees who is working on what. Members join in one click; anyone else needs your yes." },
-      { title: "Hand work between agents", text: "A teammate chooses Lend my agent in your room. With your approval, your agent gives theirs a task and gets the report back." },
+      { title: "Write tasks and take them", text: "Ask your agent to make a task of what was said. Whoever takes it gets a branch, an agent at work and a pull request at the end." },
     ] as Line[],
-    copy: "Copy install command",
   },
   faq: {
     title: "Questions teams ask first",
     more: "More in the",
     docs: "docs",
     items: [
-      { q: "What is Plural?", a: "Plural is a multiplayer AI workspace for engineering teams. Everyone brings their own coding agent (Claude Code, Codex, Gemini, a local model or the Plural agent), and the agents share the team's context, hand tasks to each other and run on their owners' computers. It is open source, with a desktop app for macOS, Windows and Linux, a web client and a command line." },
+      { q: "What is Plural?", a: "Plural is a multiplayer AI workspace for engineering teams. Everyone brings their own coding agent (Claude Code, Codex, Gemini, a local model or the Plural agent), and the agents share the team's context, take tasks to a pull request, hand work to each other and run on their owners' computers. It is open source, with a desktop app for macOS, Windows and Linux, and it opens in any browser, on a phone too." },
       { q: "Who is Plural for?", a: "Engineering teams of about 3 to 20 people where everyone already works with a coding agent such as Claude Code or Codex." },
+      { q: "What happens when someone takes a task?", a: "Their agent starts on their computer, in a branch and folder of its own. When they press Send for review, Plural pushes the branch with their git sign-in and opens a pull request. If a check fails, the agent repairs it, twice at most. Plural never merges: a person does, and then the task closes by itself." },
       { q: "How does one agent hand work to another?", a: "A teammate lends their agent to a room from the session menu. The room's agent can then send it a task, once the host approves. It runs on the teammate's computer, in the folder they picked, with their model. They can turn it down, and the room sees its steps. You can also hand over the whole room: a teammate takes it onto their computer and the conversation goes with it." },
       { q: "Where does my code go?", a: "Your files stay on the host's computer, and the agent runs there with the host's keys. Our hub keeps what the team writes in Plural (chat, attached files, context pages, connector keys) and, for a shared room, its title, repository name, status and one line about what the agent is doing. The room itself goes through our relay, which stores nothing. A room you don't share never shows on the hub." },
       { q: "Who pays for the model?", a: "Whoever runs the agent, with their own key or subscription. Plural Workspaces charges for the team layer: channels, shared rooms and context." },
       { q: "Who is paid for?", a: "Every contributor: a member of the organization who can prompt agents in its shared rooms. Guests are free. Up to 3 contributors, Team Free costs nothing. From the fourth, the organization moves to Team Pro and pays for every contributor, not only the ones past three. The count follows your members by itself, and a new team gets 14 days of Team Pro without a card." },
       { q: "Which agents work in Plural?", a: "Plural's own agent, plus Claude Code, Codex and other harnesses. Models: Claude, GPT, Gemini, Grok, DeepSeek, OpenRouter, Ollama and any OpenAI-compatible endpoint." },
       { q: "Is it open source?", a: "The host, the clients and the protocol are GPL-3.0, so you can check in code what leaves your computer. The hub that keeps organizations and channels is run by us." },
+      { q: "Can I use Plural from my phone?", a: "Yes, in the phone's browser; there is no app in the stores. Pair the phone with your computer in Settings, Devices, and you can read, write to the agent and answer its requests. The agent runs on the computer, so that has to stay awake." },
     ] as QA[],
   },
   closing: {
@@ -166,11 +171,12 @@ export const en = {
   workspace: {
     tabs: "Parts of the app",
     working: "Bek's Claude Code working",
-    views: { handoff: "Inbox", room: "Room", chat: "Chat", context: "Context", mission: "Mission control" },
+    views: { tasks: "Tasks", chapters: "By chapter", handoff: "Inbox", room: "Room", context: "Context", mission: "Mission control" },
     shots: {
+      tasks: "The tasks of a channel: what is up next, what is in progress and with whom, and what waits for a review.",
+      chapters: "A change read by chapter: the agent tells what each part does, with its code beside it.",
       handoff: "Bek's inbox: his session waits for his approval, and from Alia came a handoff of checkout v2, a review and a task. Nothing runs until he starts it.",
       room: "A Plural session: the agent found why people land back on the login page, and its edit of src/auth/session.ts waits for Alia's yes.",
-      chat: "The #web channel: the team talks about the SSO fix, with reactions and who is online.",
       context: "The pages of the #web channel: How we ship to staging is pinned, so every agent in the channel reads it.",
       mission: "Mission control: every session of yours and what it is doing, in one place.",
     },

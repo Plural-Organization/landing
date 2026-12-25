@@ -8,7 +8,6 @@ export const DOCS = "/docs";
 export const UPDATES = "/updates";
 export const DOWNLOAD = "/download";
 export const USE_CASES = "/use-cases";
-export const INSTALL = "curl -fsSL https://raw.githubusercontent.com/Plural-Organization/Plural/main/install.sh | sh -s -- --app";
 
 /** Site paths; pass them through href() from useI18n() so they keep the reader's language. */
 export const PRODUCT_HREFS = SLUGS.map((slug) => `/product/${slug}`);

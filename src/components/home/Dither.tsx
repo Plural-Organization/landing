@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/lime/utils";
+import { useTheme } from "./theme";
 
 // A pixel landscape drawn with 4x4 ordered dithering, in Lime's colours read from the tokens at run time:
 // page white, lime wash, lime, olive, then ink at the bottom. The hills drift slowly; it stops when
@@ -16,6 +17,7 @@ function hex(v: string): [number, number, number] {
 
 export default function Dither({ className, pixel = 4 }: { className?: string; pixel?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const theme = useTheme();
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
@@ -70,6 +72,6 @@ export default function Dither({ className, pixel = 4 }: { className?: string; p
     };
     if (!still) raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("scroll", onScroll); };
-  }, [pixel]);
+  }, [pixel, theme]);
   return <canvas ref={ref} aria-hidden="true" className={cn("block size-full [image-rendering:pixelated]", className)} />;
 }

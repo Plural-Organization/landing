@@ -5,10 +5,9 @@ import PixelThresholdCard from "@/components/fx/pixel-threshold/card";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import LogoMark from "@/components/LogoMark";
-import { ArrowsHorizontal, Earth, Events, Icon, Laptop, type LimeIcon, Locked, Terminal } from "@/components/lime/icon";
+import { ArrowsHorizontal, Earth, Events, Icon, Laptop, type LimeIcon, Locked, Mobile } from "@/components/lime/icon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/lime/ui/accordion";
 import { buttonVariants } from "@/components/lime/ui/button";
-import { CopyButton } from "@/components/lime/ui/copy-button";
 import { List, ListItem } from "@/components/lime/ui/list";
 import { Message } from "@/components/lime/ai/message";
 import { ToolCall } from "@/components/lime/ai/tool-call";
@@ -16,8 +15,9 @@ import { Avatar } from "@/components/lime/ui/avatar";
 import { Badge } from "@/components/lime/ui/badge";
 import { useI18n } from "@/i18n/context";
 import MultiplayerHero from "./Multiplayer";
-import { AGENT_HREFS, DOCS, DOWNLOAD, INSTALL, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
+import { AGENT_HREFS, DOCS, DOWNLOAD, PRODUCT_HREFS, REPO, UPDATES, USE_CASES, WEB } from "./links";
 import { DownloadButton } from "./DownloadButton";
+import { type Provider, ProviderMark } from "./ProviderMark";
 import Dither from "./Dither";
 import { PixelPerson, Sparkle } from "./Pixel";
 import Workspace from "./Workspace";
@@ -75,24 +75,24 @@ export function Hero() {
   );
 }
 
-const MODELS = [
-  { name: "Claude Code", logo: "/providers/claude.svg" },
-  { name: "Codex", logo: "/providers/openai.svg" },
-  { name: "Gemini", logo: "/providers/gemini.svg" },
-  { name: "DeepSeek", logo: "/providers/deepseek.svg" },
-  { name: "OpenRouter", logo: "/providers/openrouter.svg" },
-  { name: "Ollama", logo: "/providers/ollama.svg" },
+const MODELS: { name: string; logo: Provider }[] = [
+  { name: "Claude Code", logo: "claude" },
+  { name: "Codex", logo: "openai" },
+  { name: "Gemini", logo: "gemini" },
+  { name: "DeepSeek", logo: "deepseek" },
+  { name: "OpenRouter", logo: "openrouter" },
+  { name: "Ollama", logo: "ollama" },
 ];
 
 export function Agents() {
   const { t } = useI18n();
-  const chips = [{ name: t.agents.plural, logo: "" }, ...MODELS];
+  const chips: { name: string; logo?: Provider }[] = [{ name: t.agents.plural }, ...MODELS];
   // Each row holds the list twice so it is always wider than the screen; the second row is the seamless copy.
   const row = (copy: boolean) => (
     <ul aria-hidden={copy || undefined} className="marquee__row">
       {[0, 1].flatMap((n) => chips.map((m) => (
         <li key={`${n}-${m.name}`} aria-hidden={n === 1 || undefined} className="flex shrink-0 items-center gap-2 rounded-control border border-line bg-page px-4 py-2 text-base font-medium text-fg shadow-card">
-          {m.logo ? <img src={m.logo} alt="" width={20} height={20} className="size-5" /> : <LogoMark size={20} />}
+          {m.logo ? <ProviderMark id={m.logo} className="size-5" /> : <LogoMark size={20} />}
           {m.name}
         </li>
       )))}
@@ -164,11 +164,37 @@ function ApproveScene() {
 }
 
 const SCENES = [<HandoffScene key="handoff" />, <ContextScene key="context" />, <RoomsScene key="rooms" />, <ApproveScene key="approve" />];
-const SURFACE_ICONS = [Laptop, Earth, Terminal];
+const SURFACE_ICONS = [Laptop, Earth, Mobile];
 
-// The feature bento: three narrow cards over two wide ones on a six-column grid. Each card is a quiet panel with
+// The feature bento: tasks and reading by chapter on top, then three narrow cards over two wide ones, on a six-column grid. Each card is a quiet panel with
 // its idea drawn inside it: a ringed mark, a list from the app, or a small window of the app cut off at the corner.
 const BENTO = "rise spot relative isolate flex min-w-0 flex-col overflow-hidden rounded-sheet border border-line bg-surface p-6 text-fg shadow-card";
+
+/** A channel's tasks, as the app lays them out: three columns, and whose agent is on what. */
+function BoardScene() {
+  const { t } = useI18n();
+  return (
+    <div aria-hidden="true" className="grid gap-3 sm:grid-cols-3">
+      {t.features.tasks.columns.map((col, k) => (
+        <div key={col.title} className={cn("flex flex-col gap-2 rounded-panel bg-surface-2 p-2.5", k !== 1 && "max-sm:hidden")}>
+          <p className="px-1 text-xs font-semibold text-fg-2">{col.title}</p>
+          {col.cards.map(([title, who]) => (
+            <div key={title} className="flex min-h-20 flex-col justify-between gap-2 rounded-control border border-line bg-page p-3 shadow-card">
+              <span className="text-sm leading-snug font-medium text-fg">{title}</span>
+              {who && (
+                <span className="flex items-center gap-2 text-xs text-fg-2">
+                  <Avatar name={who} size="xs" />
+                  {who.split(" ")[0]}
+                  {k === 1 && <span className="ms-auto size-2 animate-pulse rounded-full bg-accent-line motion-reduce:animate-none" />}
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** A mark set in two rings, the bento's way of drawing an idea that has no screen. */
 function Ringed({ icon, big = false }: { icon: LimeIcon; big?: boolean }) {
@@ -199,7 +225,7 @@ function Copy({ title, text, center = false }: { title: string; text: string; ce
 }
 
 export function Features() {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const [handoff, context, rooms, machines] = t.features.items as [Line2, Line2, Line2, Line2];
   return (
     <section id="features" aria-labelledby="features-title" className={`${wrap} scroll-mt-20 py-16 sm:py-24`}>
@@ -207,6 +233,27 @@ export function Features() {
         {t.features.text}
       </Heading>
       <div className="mt-12 grid grid-cols-6 gap-3">
+        {/* Tasks: the board, the widest card of all. */}
+        <article className={cn(BENTO, "col-span-full justify-between gap-8 lg:col-span-4")}>
+          <BoardScene />
+          <div className="flex flex-col items-start gap-3">
+            <Copy title={t.features.tasks.title} text={t.features.tasks.text} />
+            <a href={href(PRODUCT_HREFS[0]!)} className={buttonVariants({ variant: "secondary", size: "sm" })}>{t.features.tasks.link}</a>
+          </div>
+        </article>
+        {/* Reading by chapter: forty files as a short list of parts. */}
+        <article className={cn(BENTO, "col-span-full justify-between gap-8 lg:col-span-2")}>
+          <ol aria-hidden="true" className="bento__scene flex flex-col">
+            {t.features.chapters.list.map(([name, files], k) => (
+              <li key={name} className={cn("flex items-center gap-3 border-b border-line px-1 py-2.5 text-sm last:border-b-0", k > 1 && "text-fg-3")}>
+                <span className={cn("w-4 font-semibold tabular-nums", k < 2 ? "text-accent-line" : "text-fg-3")}>{k < 2 ? k + 1 : ""}</span>
+                <span className="flex-1 font-medium">{name}</span>
+                <span className="text-xs">{files}</span>
+              </li>
+            ))}
+          </ol>
+          <Copy title={t.features.chapters.title} text={t.features.chapters.text} />
+        </article>
         {/* Rooms: the app's own list of shared rooms. */}
         <article className={cn(BENTO, "col-span-full gap-6 sm:col-span-3 lg:col-span-2")}>
           <div aria-hidden="true" className="bento__scene"><RoomsScene /></div>
@@ -277,18 +324,6 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-      <div className="term ink-panel rise mx-auto mt-3 max-w-none overflow-hidden rounded-panel bg-ink text-fg-inverse shadow-overlay">
-        <div aria-hidden="true" className="term__bar flex items-center gap-2 px-4 py-3">
-          <span className="term__dot" /><span className="term__dot" /><span className="term__dot" />
-          <span className="ms-auto font-mono text-xs opacity-60">zsh</span>
-        </div>
-        <div className="flex items-center gap-3 py-3 ps-4 pe-3">
-          <code className="min-w-0 flex-1 font-mono text-sm break-all">
-            <span aria-hidden="true" className="term__prompt">$ </span>{INSTALL}<span aria-hidden="true" className="term__caret" />
-          </code>
-          <CopyButton value={INSTALL} label={t.how.copy} variant="secondary" size="sm" data-track="copy_curl" />
-        </div>
-      </div>
     </section>
   );
 }

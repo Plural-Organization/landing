@@ -1,13 +1,13 @@
 "use client";
 
-import { getImageProps } from "next/image";
 import { Badge } from "@/components/lime/ui/badge";
 import { buttonVariants } from "@/components/lime/ui/button";
 import { CopyButton } from "@/components/lime/ui/copy-button";
-import type { PagesCopy, ProductCopy, Slug, Story } from "@/content/pages/types";
+import type { PagesCopy, ProductCopy, Story } from "@/content/pages/types";
 import { useI18n } from "@/i18n/context";
+import type { ShotName } from "@/lib/shots";
 import { Words } from "./Ambient";
-import { darkShot } from "./AppShot";
+import { AppShot, type PhoneName } from "./AppShot";
 import Dither from "./Dither";
 import Header from "./Header";
 import { AGENT_PROMPT, WEB } from "./links";
@@ -18,50 +18,10 @@ import { DownloadButton } from "./DownloadButton";
 const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 const h2 = "text-2xl leading-tight font-semibold tracking-tight text-balance";
 
-type Img = { src: string; width: number; height: number };
-const full = (name: string): Img => ({ src: `/shots/v4/${name}.png`, width: 2560, height: 1600 });
-const phone = (name: string): Img => ({ src: `/shots/v4/m-${name}.png`, width: 860, height: 1864 });
-
-// The real app: the whole window on a wide screen, a narrow window of the same view on a phone.
-const SHOTS: Record<Slug, [wide: Img, narrow: Img]> = {
-  handoff: [full("handoff"), phone("handoff")],
-  context: [full("context"), phone("context")],
-  rooms: [full("watch"), phone("watch")],
-  connectors: [full("connectors"), phone("connectors")],
-  approvals: [full("mission"), phone("mission")],
-  apps: [full("chat"), phone("chat")],
-};
-
-const inDark = (img: Img): Img => ({ ...img, src: darkShot(img.src) ?? img.src });
-
-function Shot({ slug, alt }: { slug: Slug; alt: string }) {
-  const [wide, narrow] = SHOTS[slug];
-  return (
-    <>
-      <Picture wide={wide} narrow={narrow} alt={alt} theme="on-light" />
-      <Picture wide={inDark(wide)} narrow={inDark(narrow)} alt={alt} theme="on-dark" />
-    </>
-  );
-}
-
-function Picture({ wide, narrow, alt, theme }: { wide: Img; narrow: Img; alt: string; theme: "on-light" | "on-dark" }) {
-  // Lazy, so the one of the other theme, which is not displayed, is not downloaded.
-  const common = { alt, sizes: "(min-width: 1152px) 1040px, 92vw", loading: "lazy" as const };
-  const { props: { srcSet: desktop } } = getImageProps({ ...common, ...wide });
-  const { props: img } = getImageProps({ ...common, ...narrow });
-  return (
-    // Never wider than half the capture's pixels, so it stays sharp on a dense screen.
-    <picture className={`mx-auto block w-full ${theme}`} style={{ maxWidth: wide.width / 2 }}>
-      <source media="(min-width: 640px)" srcSet={desktop} width={wide.width} height={wide.height} />
-      <img {...img} alt={alt} className="block h-auto w-full rounded-panel border border-line shadow-overlay" />
-    </picture>
-  );
-}
-
 type Props = {
   page: ProductCopy;
   /** Which capture of the app the page shows. */
-  shot: Slug;
+  shot: [wide: ShotName, phone: PhoneName];
   ui: PagesCopy["ui"];
   /** A moment of the use case page where this part shows up. */
   story?: Story;
@@ -71,8 +31,8 @@ type Props = {
   prompt?: { title: string; text: string; copy: string };
 };
 
-// The page of one part of the product (/product/…) or of one agent (/agents/…): the same shape, different words.
-export default function ProductPage({ page, shot, ui, story, others, prompt }: Props) {
+// The page of one agent (/agents/…). The parts of the product have pages of their own shape: ProductStory.
+export default function AgentPage({ page, shot, ui, story, others, prompt }: Props) {
   const { t, href } = useI18n();
   return (
     <div className="min-h-dvh">
@@ -101,7 +61,7 @@ export default function ProductPage({ page, shot, ui, story, others, prompt }: P
               <h2 id="shot-title" className={h2}>{page.shotTitle}</h2>
               <p className="text-base text-fg-2 text-pretty">{page.shotText}</p>
             </div>
-            <Shot slug={shot} alt={page.shotTitle} />
+            <div className="mx-auto w-full max-w-5xl"><AppShot name={shot[0]} phone={shot[1]} alt={page.shotTitle} sizes="(min-width: 1152px) 1040px, 92vw" className="rounded-panel border border-line shadow-overlay" /></div>
           </div>
         </section>
 

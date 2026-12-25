@@ -1,6 +1,8 @@
 // Release notes for /updates, newest first. Written from the merged pull requests of each release on GitHub,
 // in people's words: what you can do now, not how it was built. Keep `version` and `date` as on the release.
 
+import type { ShotName } from "@/lib/shots";
+
 export type ChangeKind = "new" | "improved" | "fixed";
 
 export interface Release {
@@ -9,8 +11,8 @@ export interface Release {
   title: string;
   summary: string;
   changes: Partial<Record<ChangeKind, string[]>>;
-  // A capture that shows the headline change, from public/shots.
-  shot?: { src: string; width: number; height: number; alt: string; frame: string; kind?: "browser" | "terminal" };
+  // A capture that shows the headline change: one of today's (src/lib/shots.ts), or an old file kept as it was.
+  shot?: { alt: string; frame: string } & ({ name: ShotName } | { src: string; width: number; height: number });
 }
 
 export const RELEASES: Release[] = [
@@ -152,7 +154,7 @@ export const RELEASES: Release[] = [
     version: "0.4.9",
     date: "2026-12-12",
     title: "Encrypted rooms, handoff and the bell",
-    shot: { src: "/shots/v4/handoff-ask.png", width: 2560, height: 1600, alt: "Bek's inbox in the Plural desktop app: from Alia Karimova a handoff, a review of fix/login-redirect and a task to switch the checkout cookie to SameSite=Lax.", frame: "Plural" },
+    shot: { name: "handoff-ask", alt: "Bek's inbox in the Plural desktop app: from Alia Karimova a handoff, a review of fix/login-redirect and a task to switch the checkout cookie to SameSite=Lax.", frame: "Plural" },
     summary: "What you say to a session is sealed between you and its host, work passes between colleagues, and one bell gathers all that waits for you.",
     changes: {
       new: [
@@ -178,7 +180,7 @@ export const RELEASES: Release[] = [
     version: "0.4.8",
     date: "2026-12-11",
     title: "Changes, from diff to push",
-    shot: { src: "/shots/v4/done.png", width: 2560, height: 1600, alt: "A Plural session after the host allowed the edit: the diff of src/auth/session.ts changes SameSite=Strict to SameSite=Lax, and the agent says the tests still pass.", frame: "Plural" },
+    shot: { name: "done", alt: "A Plural session after the host allowed the edit: the diff of src/auth/session.ts changes SameSite=Strict to SameSite=Lax, and the agent says the tests still pass.", frame: "Plural" },
     summary: "Review and ship the agent's work without leaving the session, and keep a room to yourself until you share it.",
     changes: {
       new: [

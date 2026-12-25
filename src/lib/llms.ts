@@ -32,7 +32,7 @@ export function llmsIndex(): string {
     "## Docs and code",
     `- [Documentation](${SITE_URL}/docs): installing Plural, rooms, agents, configuration and security.`,
     `- [Source code](${REPO}): the host, the clients and the protocol, GPL-3.0.`,
-    `- [Releases](${REPO}/releases): the desktop app for macOS, Windows and Linux, and the command line builds.`,
+    `- [Releases](${REPO}/releases): the desktop app for macOS, Windows and Linux.`,
     "",
     "## Optional",
     link("Everything on this site in one file", "/llms-full.txt", "the text of every page above, with the FAQ."),
@@ -50,6 +50,7 @@ function section(page: ProductCopy, path: string) {
     "",
     page.lead,
     "",
+    ...(page.extra ? [`### ${page.extra.title}`, "", page.extra.text, ""] : []),
     `### ${page.stepsTitle}`,
     ...page.steps.map((s, k) => `${k + 1}. ${s.title}. ${s.text}`),
     "",
@@ -84,6 +85,6 @@ export function llmsFull(): string {
     "",
     pages.cases.lead,
     "",
-    ...pages.cases.stories.flatMap((s) => [`### ${s.time} ${s.title}`, "", s.text, ""]),
+    ...pages.cases.stories.flatMap((s) => [`### ${s.pain}`, "", s.text, "", ...s.steps.map((x, k) => `${k + 1}. ${x}`), "", s.result, ""]),
   ].join("\n");
 }

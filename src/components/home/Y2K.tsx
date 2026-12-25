@@ -3,6 +3,7 @@
 import { Dithering, DotGrid, GrainGradient, MeshGradient, Warp } from "@paper-design/shaders-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/lime/utils";
+import { useTheme } from "./theme";
 
 // A Y2K backdrop that moves like a looping video without being one: liquid chrome-and-lime stripes
 // (Warp). The colours are Lime's tokens, read at run time.
@@ -13,12 +14,13 @@ type Palette = { page: string; wash: string; accent: string; grey: string; olive
 
 function usePalette(ref: React.RefObject<HTMLElement | null>) {
   const [p, setP] = useState<Palette | null>(null);
+  const theme = useTheme();
   useEffect(() => {
     if (!ref.current) return;
     const css = getComputedStyle(ref.current);
     const t = (name: string) => css.getPropertyValue(name).trim();
     setP({ page: t("--page"), wash: t("--accent-wash"), accent: t("--accent"), grey: t("--surface-3"), olive: t("--accent-line"), ink: t("--ink"), inkSoft: t("--ink-active"), surface: t("--surface"), surface2: t("--surface-2") });
-  }, [ref]);
+  }, [ref, theme]);
   return p;
 }
 
