@@ -15,6 +15,7 @@ import Header from "./Header";
 import { WEB } from "./links";
 import Scene from "./Scene";
 import { Closing, Footer } from "./Sections";
+import StoryField from "./StoryField";
 import ApprovalsStage from "./stages/ApprovalsStage";
 import AppsStage from "./stages/AppsStage";
 import ConnectorsStage from "./stages/ConnectorsStage";
@@ -66,7 +67,7 @@ function Stage({ slug, stages, alt }: { slug: Slug; stages: StagesCopy; alt: str
   }
 }
 
-function Hero({ page, plan, children }: { page: ProductCopy; plan: Plan; children: React.ReactNode }) {
+function Hero({ slug, page, plan, children }: { slug: Slug; page: ProductCopy; plan: Plan; children: React.ReactNode }) {
   const { t } = useI18n();
   const over = plan.hero === "over";
   const beside = plan.hero === "beside";
@@ -85,7 +86,9 @@ function Hero({ page, plan, children }: { page: ProductCopy; plan: Plan; childre
     </>
   );
   return (
-    <section aria-labelledby="page-title" className={cn(wrap, "py-12 sm:py-20", beside && "grid items-center gap-12 lg:grid-cols-2 lg:gap-14")}>
+    <section aria-labelledby="page-title" className="relative isolate">
+      <StoryField slug={slug} className="-top-24 h-[calc(100%+10rem)]" />
+      <div className={cn(wrap, "py-12 sm:py-20", beside && "grid items-center gap-12 lg:grid-cols-2 lg:gap-14")}>
       {plan.hero === "split" ? (
         <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-14">
           {title}
@@ -94,7 +97,8 @@ function Hero({ page, plan, children }: { page: ProductCopy; plan: Plan; childre
       ) : (
         <div className={cn("flex flex-col gap-6", over ? "mx-auto max-w-3xl items-center text-center" : "items-start")}>{title}{rest}</div>
       )}
-      <div className={cn("lead-in min-w-0", !beside && "mt-12 sm:mt-16")}>{children}</div>
+      <div data-stage className={cn("lead-in min-w-0", !beside && "mt-12 sm:mt-16")}>{children}</div>
+      </div>
     </section>
   );
 }
@@ -194,10 +198,12 @@ function Steps({ page, look, replay }: { page: ProductCopy; look: Plan["steps"];
   );
 }
 
-function Details({ page, look, soon }: { page: ProductCopy; look: Plan["details"]; soon: string }) {
+function Details({ slug, page, look, soon }: { slug: Slug; page: ProductCopy; look: Plan["details"]; soon: string }) {
   const cards = look === "cards";
   return (
-    <section aria-labelledby="details-title" className={cn(wrap, "py-12 sm:py-20", !cards && "grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14")}>
+    <section aria-labelledby="details-title" className="relative isolate">
+      <StoryField slug={slug} strength={0.7} className="-top-16 h-[calc(100%+8rem)]" />
+      <div className={cn(wrap, "py-12 sm:py-20", !cards && "grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14")}>
       <h2 id="details-title" className={h2}><Words text={page.detailsTitle} /></h2>
       <ul className={cn("grid sm:grid-cols-2", cards ? "mt-8 gap-3" : "gap-x-10 gap-y-8")}>
         {page.details.map((d) => (
@@ -210,6 +216,7 @@ function Details({ page, look, soon }: { page: ProductCopy; look: Plan["details"
           </li>
         ))}
       </ul>
+      </div>
     </section>
   );
 }
@@ -231,13 +238,13 @@ export default function ProductStory({ slug, page, stages, ui, stories, others }
     shot: <Shot key="shot" id="shot-title" title={page.shotTitle} text={page.shotText} capture={plan.shot} frame={plan.frame} />,
     extra: page.extra && plan.extra && <Shot key="extra" id="extra-title" title={page.extra.title} text={page.extra.text} capture={plan.extra} frame="beside" flip={plan.frame === "beside"} />,
     steps: <Steps key="steps" page={page} look={plan.steps} replay={ui.replay} />,
-    details: <Details key="details" page={page} look={plan.details} soon={ui.soon} />,
+    details: <Details key="details" slug={slug} page={page} look={plan.details} soon={ui.soon} />,
   };
   return (
     <div className="min-h-dvh">
       <Header />
       <main>
-        <Hero page={page} plan={plan}><Stage slug={slug} stages={stages} alt={page.shotTitle} /></Hero>
+        <Hero slug={slug} page={page} plan={plan}><Stage slug={slug} stages={stages} alt={page.shotTitle} /></Hero>
         {plan.order.map((s) => sections[s])}
 
         <section aria-labelledby="related-title" className={cn(wrap, "py-12")}>

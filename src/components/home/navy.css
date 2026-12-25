@@ -188,6 +188,9 @@ html:not([data-theme="dark"]) .lime .how-banner__art { filter: invert(1) hue-rot
 [data-theme="dark"] .lime .on-light,
 html:not([data-theme="dark"]) .lime .on-dark { display: none; }
 
+/* The field behind a product page (StoryField.tsx) comes in and goes out without an edge. */
+.lime .story-field { mask-image: linear-gradient(to bottom, transparent, black 8rem, black calc(100% - 12rem), transparent); }
+
 /* The rooms page: a door that turns to show the session behind it. */
 .lime .door { perspective: 900px; min-height: 11rem; display: grid; }
 .lime .door__leaf { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.9,.3,1); }
